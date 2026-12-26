@@ -126,7 +126,7 @@ def build():
 <h2>Churches in {e(zh)} 本區教會名單（{cnt}）</h2>
 <p class="note">Each church is counted in the district of its address, as on the map. 教會按地址所屬分區計算，與地圖相同。</p>
 <div class="tw"><table><tr><th>Church 教會</th><th>Denomination 宗派</th><th>Address 地址</th><th>MTR 港鐵</th></tr>{trs}</table></div>
-<p class="note">Figures as of {e(asof)}. Sources and method: <a href="https://github.com/Freddylaw17/hk">github.com/Freddylaw17/hk</a>.</p>"""
+<p class="note">Figures as of {e(asof)}. Sources and method: <a href="https://github.com/Freddylaw17/churchmaps/tree/main/hk">github.com/Freddylaw17/churchmaps/tree/main/hk</a>.</p>"""
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "url": url, "name": title, "description": desc, "inLanguage": ["en", "zh-Hant-HK"], "dateModified": rev,
              "isPartOf": {"@type": "WebSite", "name": "ChurchMaps 教會地圖", "url": "https://churchmaps.org/"},
@@ -155,7 +155,7 @@ def build():
 <p class="note">Ranked by churches per 10,000 people, fewest first: churches in the district ÷ 2025 population × 10,000, as on the map. 按每萬人教會數排列，由少至多：區內教會數 ÷ 2025 年人口 × 10,000，與地圖相同。</p>
 <div class="tw"><table><tr><th>Rank</th><th>District 地區</th><th>Churches 教會</th><th>Population 2025 人口</th><th>Per 10,000 每萬人</th><th>&gt;15 min walk 步行15分鐘外</th></tr>{trs}</table></div>
 <p><a class="btn" href="{BASE}">Open the map 打開地圖</a><a class="btn" href="{BASE}facts/" style="background:#fff;color:#3b2a8f;border:1px solid #3b2a8f">Key facts 數據重點</a></p>
-<p class="note">Figures as of {e(asof)}. Sources and method: <a href="https://github.com/Freddylaw17/hk">github.com/Freddylaw17/hk</a>.</p>"""
+<p class="note">Figures as of {e(asof)}. Sources and method: <a href="https://github.com/Freddylaw17/churchmaps/tree/main/hk">github.com/Freddylaw17/churchmaps/tree/main/hk</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": f"{fz} {fe}",
           "inLanguage": ["en", "zh-Hant-HK"], "dateModified": rev, "isPartOf": {"@type": "WebSite", "name": "ChurchMaps 教會地圖", "url": "https://churchmaps.org/"}}
     out["district/index.html"] = page(title, f"{fz} {fe}", url, body, ld)

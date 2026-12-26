@@ -98,7 +98,10 @@ async function check(b,base,pg,[w,h]){
         c.forEach(x=>ok(false,tag+' '+x));}
       // choosing a church in the list must show its card on screen
       const row=await p.evaluate(()=>{const r=document.querySelector('#list .rowb');if(!r)return false;r.scrollIntoView({block:'center'});return true});
-      if(row){await p.waitForTimeout(300);await p.locator('#list .rowb').first().tap({timeout:5000}).catch(()=>{});await p.waitForTimeout(1200);
+      if(row){await p.waitForTimeout(300);await p.locator('#list .rowb').first().tap({timeout:5000}).catch(()=>{});
+        // The page scrolls smoothly to the map. On a busy machine that took longer than a fixed 1.2 s wait (the check then failed
+        // now and then with "top -580 px" although the page was right), so wait for the card to arrive, 8 s at most.
+        await p.waitForFunction(()=>{const c=document.getElementById('card'),q=c&&c.getBoundingClientRect();return q&&q.height&&q.top>=-2&&q.top<innerHeight-60},null,{timeout:8000}).catch(()=>{});await p.waitForTimeout(300);
         const seen=await p.evaluate(()=>{const c=document.getElementById('card');if(!c||!c.innerHTML.trim())return 'no card opened';const q=c.getBoundingClientRect();
           return q.height&&q.top>=-2&&q.top<innerHeight-60?'':'card opened off screen (top '+Math.round(q.top)+' px)'});
         if(seen)ok(false,tag+' list choice: '+seen);}

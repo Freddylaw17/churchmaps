@@ -1378,7 +1378,7 @@
       "url": "https://churchmaps.org/hk/exports/units.csv"
      }
     ],
-    "source_code": "https://github.com/Freddylaw17/hk"
+    "source_code": "https://github.com/Freddylaw17/churchmaps/tree/main/hk"
    },
    "citation": "Freddy Law, Hong Kong 1500 Churches and Community Data, version 1.0.1 (2026). ChurchMaps. https://doi.org/10.5281/zenodo.25258060"
   },
@@ -2172,7 +2172,7 @@
       "url": "https://churchmaps.org/london/data/ward_boundaries.geojson"
      }
     ],
-    "source_code": "https://github.com/Freddylaw17/london"
+    "source_code": "https://github.com/Freddylaw17/churchmaps/tree/main/london"
    },
    "citation": "Freddy Law, 5000 London Churches and London Data, version 1.0.1 (2026). ChurchMaps. https://doi.org/10.5281/zenodo.25258058"
   },
