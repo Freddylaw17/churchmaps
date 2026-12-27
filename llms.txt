@@ -349,8 +349,8 @@ Key facts (December 2026):
 
 ## Method and source code
 
-- [London: README, method and sources](https://github.com/Freddylaw17/london)
-- [Hong Kong: README, method and sources](https://github.com/Freddylaw17/hk)
+- [London: README, method and sources](https://github.com/Freddylaw17/churchmaps/tree/main/london)
+- [Hong Kong: README, method and sources](https://github.com/Freddylaw17/churchmaps/tree/main/hk)
 - [New York: README, method and sources](https://github.com/Freddylaw17/nyc)
 - [Tokyo research review, Shinjuku and Setagaya, 13 Dec 2026](https://churchmaps.org/tokyo/research/) · [Leader briefs PDF](https://churchmaps.org/tokyo/research/Tokyo-Leaders.pdf) · [Research data ZIP](https://churchmaps.org/tokyo/research/Tokyo-Data.zip)
 - [Tokyo methods and sources](https://churchmaps.org/tokyo/#v=about) · [Source code](https://github.com/Freddylaw17/freddylaw17.github.io/tree/main/tokyo)

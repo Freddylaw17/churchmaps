@@ -1342,7 +1342,10 @@ $('#uxlang').addEventListener('click',e=>{e.currentTarget.href=OTHER+location.ha
  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('.side button, .side a, aside button');fromList=t?Date.now():0},true);
  if(card&&mapBox)new MutationObserver(function(){
    if(!mq.matches||!fromList||Date.now()-fromList>1500)return; fromList=0;
-   setTimeout(function(){var r=mapBox.getBoundingClientRect(); if(r.top<-4||r.bottom>innerHeight+4)mapBox.scrollIntoView({block:'start',behavior:'smooth'})},60);
+   var off=function(){var r=mapBox.getBoundingClientRect(); return r.top<-4||r.bottom>innerHeight+4};
+   setTimeout(function(){if(!off())return; var y=scrollY; mapBox.scrollIntoView({block:'start',behavior:'smooth'});
+     // a browser now and then drops a smooth scroll (seen 26 Dec 2026): if nothing has moved, jump there
+     setTimeout(function(){if(off()&&Math.abs(scrollY-y)<2)mapBox.scrollIntoView({block:'start'})},900)},60);
  }).observe(card,{childList:true,attributes:true,attributeFilter:['class','hidden','style']});
 
  // 14. small legend on the map while the full legend is closed (phones)

@@ -7,7 +7,7 @@
   "doi": "10.5281/zenodo.25258058",
   "spatial": "Greater London, United Kingdom",
   "temporal": "2011/2026",
-  "source_code": "https://github.com/Freddylaw17/london",
+  "source_code": "https://github.com/Freddylaw17/churchmaps/tree/main/london",
   "facts": "https://churchmaps.org/london/facts/",
   "churches": null,
   "downloads": [
@@ -24,7 +24,7 @@
   "doi": "10.5281/zenodo.25258060",
   "spatial": "Hong Kong",
   "temporal": "2021/2026",
-  "source_code": "https://github.com/Freddylaw17/hk",
+  "source_code": "https://github.com/Freddylaw17/churchmaps/tree/main/hk",
   "facts": "https://churchmaps.org/hk/facts/",
   "churches": null,
   "downloads": [

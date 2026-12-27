@@ -258,7 +258,7 @@ The briefing rejected a model yielding around 388,000 attenders as a reliable Lo
 
 **Evidence:** Limited; sample size, median, below-150 count and Anglican share recalculated from the published-attendance JSON and church table. Source reports have not been re-audited.
 
-**Sources and version:** December 2026 London Church Index; Brierley, Capital Growth (2013). [Reported attendance and sources](https://github.com/Freddylaw17/london/blob/main/data/attendance_reported.json) · [Independent historical research](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://churchmaps.org/london/methodology/).
+**Sources and version:** December 2026 London Church Index; Brierley, Capital Growth (2013). [Reported attendance and sources](https://github.com/Freddylaw17/churchmaps/blob/main/london/data/attendance_reported.json) · [Independent historical research](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://churchmaps.org/london/methodology/).
 
 ## Implications for mission
 
@@ -329,11 +329,11 @@ The location test used approximate ward centres. The repository also documents t
 
 **Evidence:** Mixed; official statistics can be checked externally, but the directory and models have not received a full independent audit.
 
-**Sources and version:** ONS Census 2021 and ChurchMaps project checks, December 2026. [ONS statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Known issues and checks](https://github.com/Freddylaw17/london/blob/main/README.md) · [Method](https://churchmaps.org/london/methodology/).
+**Sources and version:** ONS Census 2021 and ChurchMaps project checks, December 2026. [ONS statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Known issues and checks](https://github.com/Freddylaw17/churchmaps/blob/main/london/README.md) · [Method](https://churchmaps.org/london/methodology/).
 
 ## Sources, methods and citation
 
-[Method and sources](https://churchmaps.org/london/methodology/) · [Existing build checks and research code](https://github.com/Freddylaw17/london/blob/main/scripts/findings_page.py) · [Data and citations](https://churchmaps.org/research/#london) · [Church data CSV](https://churchmaps.org/london/data/churches.csv) · [Ward data CSV](https://churchmaps.org/london/data/wards.csv).
+[Method and sources](https://churchmaps.org/london/methodology/) · [Existing build checks and research code](https://github.com/Freddylaw17/churchmaps/blob/main/london/scripts/findings_page.py) · [Data and citations](https://churchmaps.org/research/#london) · [Church data CSV](https://churchmaps.org/london/data/churches.csv) · [Ward data CSV](https://churchmaps.org/london/data/wards.csv).
 
 The [Zenodo deposit](https://doi.org/10.5281/zenodo.25258058) is a separate aggregate archive; check its version and scope before using it as evidence for an individual finding.
 

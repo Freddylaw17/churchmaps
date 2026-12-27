@@ -138,7 +138,7 @@ def build():
 <div><b>{v['idx']:.1f}</b><span>Church Presence Gap Index · {ordinal(v['rk_idx'])} of {nb}</span></div></div>
 <p class="note">The Church Presence Gap Index (0–100) combines four ward measures: residents who are not Christian,
 deprivation, people per nearby church and population growth. Borough figures are ward figures averaged, weighted by residents.
-Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>
+Method: <a href="https://github.com/Freddylaw17/churchmaps/tree/main/london">github.com/Freddylaw17/churchmaps/tree/main/london</a>.</p>
 <h2>Wards in {e(b)} with the biggest gaps</h2>
 <ol>{tops}</ol>
 {PROF[b][0]}
@@ -178,7 +178,7 @@ Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/l
 Christian share and the Gap Index are ward figures averaged, weighted by residents; the Gap Index rank (1 = biggest gap) is in brackets.</p>
 <div class="tw"><table><tr><th>Rank</th><th>Borough</th><th>Churches</th><th>Residents 2021</th><th>Per 10,000</th><th>Christian 2021</th><th>Gap Index (rank)</th></tr>{trs}</table></div>
 <p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}facts/">Key facts</a></p>
-<p class="note">Sources and method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>"""
+<p class="note">Sources and method: <a href="https://github.com/Freddylaw17/churchmaps/tree/main/london">github.com/Freddylaw17/churchmaps/tree/main/london</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": fact,
           "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "ChurchMaps", "url": "https://churchmaps.org/"}}
     out["borough/index.html"] = page(title, short(fact), url, body, ld)
