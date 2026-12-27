@@ -225,6 +225,16 @@ compares the summary with an independent sum of the area data and with the page'
 the public-buildings wording, the rank-1 area card, the area search and the prayer sheet, and fails on any JavaScript error.
 `.github/workflows/check-mission.yml` runs it on every pull request.
 
+## Approximate places (rule set 27 Dec 2026)
+
+A sample audit (26 Dec 2026) found that some points sit at the centre of a locality or at a contact address, and the map did not show it.
+
+- **Template cities**: `tools/place_fix.py` draws a church as a faint dot (thin ring, pale fill) when the city's own "Placed" wording calls its kind of point approximate, and adds an "approximate place" key to the legend in the page language. 23 cities have such points. The downloadable PNG still draws every dot solid. Run it after `mission_fix.py`, `inclusion_fix.py` and `phone_fix.py`; `tests/place_check.js` checks every page that has it.
+- **London**: a broken outline marks a church placed at its charity register contact address; a hollow dot still means the address is withheld. Each contact-address record was checked against OpenStreetMap (`london/data/review/london_contact_address_check.csv`, `london/scripts/migrations/2026_12_27_contact_address_check.py`).
+- **Mumbai**: 14 of the 39 approximate parishes were moved on OpenStreetMap evidence (`build/mumbai/relocate.py`, decisions in `build/mumbai/relocation_2026_12_27.csv`); no two churches share a point any more. Ward figures and the ward pages' nearest-church lists were not recomputed. Two parishes duplicate an existing OpenStreetMap row and still need merging.
+- **Shenzhen** uses the same page frame as the other city maps since 27 Dec 2026 (`<style id="cm-align">` in `shenzhen/index.html`): panel flush left, map to the window edges, yellow notice band, buttons at the bottom left, one horizontal colour ramp in the site's yellow-to-red colours.
+- The legend wording in languages other than English has not been reviewed by a native speaker.
+
 ## One definition of a church (rule set 24 Dec 2026)
 
 Freddy chose one rule for every map (24 Dec 2026): a church is a congregation that confesses Christ and the

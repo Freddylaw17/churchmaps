@@ -231,7 +231,44 @@ body>header nav button small{color:inherit!important}
 body>header nav button[aria-selected=true]{background:#F7F6EF!important;color:#10263F!important}
 body>header .hbtn,body>header h1 button{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:6px!important}
 body>header :focus-visible{outline-color:#FFBD58!important}
-</style><!-- /brand:map --></head><body>
+</style><!-- /brand:map --><style id="cm-align">
+/* Same page frame as the other city maps (27 Dec 2026): panel flush to the left edge, map to the edges of the window,
+   the yellow notice band, map buttons at the bottom left, one horizontal colour ramp. Content, both languages and the dark theme are kept. */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--sea:#c9d6e6;--line:#D5DCE3}}
+:root[data-theme="light"]{--sea:#c9d6e6;--line:#D5DCE3}
+#mapcol>.caveat{background:#fff3d1;color:#402a00;border-left:0;border-radius:0;border-bottom:1px solid #ecd28a;padding:7px 18px;font-size:13px}
+#mapcol>.caveat a{color:#10263F}
+#map{border:0;border-radius:0}
+#mapcol{gap:0!important}
+#mapbtns{right:auto;top:auto;left:14px;bottom:34px;flex-wrap:wrap}
+#mapbtns button,#sidetog{border-radius:6px}
+#maplegend{left:14px;bottom:84px;border-radius:8px}
+#maplegend:not([open]){border-radius:6px}
+.lgramp{display:flex;height:24px;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.lgramp button.legend-row{flex:1;min-height:0;height:100%;margin:0;padding:0;border-radius:0;font-size:0;gap:0}
+.lgramp button.legend-row i{width:100%;height:100%;border:0;border-radius:0}
+.lgramp button.legend-row[aria-pressed=true]{outline-offset:-2px}
+.lgends{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.lgends b{color:var(--ink)}
+.lgends span{white-space:nowrap}
+@media (min-width:821px){
+ #v-map.view{padding:0;gap:0;grid-template-columns:minmax(300px,350px) 1fr;height:calc(100dvh - var(--hh,93px))}
+ #side{background:var(--panel);border-right:1px solid var(--line);padding:14px 16px 0;gap:0}
+ #side .box{border:0;border-radius:0;background:none;padding:14px 0;border-bottom:1px solid var(--line)}
+ #sidetog{left:0;top:14px;border-radius:0 8px 8px 0;border-left:0;z-index:1200}
+ #stabs button{white-space:nowrap;padding:4px 2px;border-radius:6px}
+ #maplegend{max-width:min(290px,60%)}
+}
+@media (max-width:820px){
+ #v-map.view{padding-inline:0;padding-top:0}
+ #side{padding-inline:max(12px,env(safe-area-inset-left,0px))}
+ #mapcol>.caveat{order:-1;padding:7px 12px}
+ #cavmore{order:-1!important;margin:0 12px 4px!important}
+ #mapbtns{left:8px;bottom:30px}
+ #maplegend{left:8px;bottom:78px}
+}
+</style>
+</head><body>
 
 <a class="skip" href="#cq">Skip to church search 跳至教堂搜索</a>
 <header>
@@ -335,7 +372,7 @@ function bivFn(m,lv){const b=m2();if(!b)return null;const T=k=>{const q=breaks(r
 function bivLegend(m){const b=m2();let g='';for(let y=2;y>=0;y--)for(let x=0;x<3;x++)g+=`<i style="background:${BIV[y][x]}"></i>`;
  return `<div class="bivhead" style="font-size:.82rem"><div><b>Two measures compared</b><br><span style="color:var(--muted)">两个指标比较</span></div><span class="hb" style="display:flex;gap:6px;flex:none"><button type="button" class="lgchoose">Change 更换</button><button type="button" class="bivclr lgoff" aria-label="Turn off area colours 地区不着色" title="Turn off area colours 地区不着色">×</button></span></div><div class="bivx bivrow" style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><span><b>↑ Up:</b> ${b.en}<br><span lang="zh-Hans">向上：${b.zh}</span></span><button type="button" class="bivclr" aria-label="Remove second measure 移除第二指标" title="Remove second measure 移除第二指标">×</button></div><div class="bivg" role="img" aria-label="Three by three colour key: right is higher on the first measure, up is higher on the second">${g}</div><div class="bivx"><b>→ Right:</b> ${m.en}<br><span lang="zh-Hans">向右：${m.zh}</span></div><div class="bivx" style="color:var(--muted)">Each measure is split into thirds. Top right (dark blue) = high on both; bottom left (grey) = low on both. <span lang="zh-Hans">每个指标分三等分；右上（深蓝）两者皆高，左下（灰）两者皆低。</span></div>`}
 const RK=sc=>{const o=document.getElementById('ramp');return o&&o.value==='mono'?'mono':sc};
-const RAMP={mono:['#f0edf9','#d7cfee','#b5a6de','#8d78c8','#6249a8','#3b2a8c'],warm:['#fff3c4','#fed98e','#fdae61','#f46d43','#d73027','#a50026'],cool:['#e3f1ee','#bfe0d9','#8cc8bc','#57a99b','#2c8577','#0e5f55']};
+const RAMP={mono:['#f0edf9','#d7cfee','#b5a6de','#8d78c8','#6249a8','#3b2a8c'],warm:['#ffffcc','#fed976','#feb24c','#fd8d3c','#fc4e2a','#bd0026'],cool:['#e3f1ee','#bfe0d9','#8cc8bc','#57a99b','#2c8577','#0e5f55']};
 let ALLMK=[],D,G,HK,map,polyL,layers={},sel=null;
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('geo.json').then(r=>r.json()),fetch('hk.json').then(r=>r.json()).catch(()=>null)]).then(([d,g,h])=>{D=d;G=g;HK=h;init();});
 function init(){
@@ -396,7 +433,8 @@ function legend(){
  let h=`<div class="lghead"><div><b>${m.en}</b><br><span style="color:var(--muted)">${m.zh}</span></div><span class="hb"><button type="button" class="lgchoose">Change 更换</button><button type="button" class="bivclr lgoff" aria-label="Turn off area colours 地区不着色" title="Turn off area colours 地区不着色">×</button></span></div>`;
  h+=`<div class="lgdark">Darker ${lvn.split(' ')[0]} are <b>higher</b> on this measure. <span lang="zh-Hans">颜色越深，数值越高。</span></div>`;
  const lo=[null,...br],hi=[...br,null];
- lo.forEach((a,i)=>{const lab=a==null?'under '+fmt(hi[i],m.d):hi[i]==null?fmt(a,m.d)+' and over':fmt(a,m.d)+' – '+fmt(hi[i],m.d);h+=`<button type="button" class="legend-row${HL!=null&&HL!==i?' dim':''}" data-hl="${i}" aria-pressed="${HL===i}" title="Highlight these ${lvn} 突出显示"><i style="background:${r[i+off]}"></i>${lab}</button>`});
+ h+='<div class="lgramp">';lo.forEach((a,i)=>{const lab=a==null?'under '+fmt(hi[i],m.d):hi[i]==null?fmt(a,m.d)+' and over':fmt(a,m.d)+' – '+fmt(hi[i],m.d);h+=`<button type="button" class="legend-row${HL!=null&&HL!==i?' dim':''}" data-hl="${i}" aria-pressed="${HL===i}" aria-label="${lab}: highlight these ${lvn} 突出显示" title="${lab}"><i style="background:${r[i+off]}"></i>${lab}</button>`});
+ h+=`</div><div class="lgends"><span><b>Lowest 最低</b> · under ${fmt(br[0],m.d)}</span><span>${fmt(br[br.length-1],m.d)}+ · <b>Highest 最高</b></span></div>`;
  h+=`<div class="lghint">Click a colour to highlight ${lvn.split(' ')[0]}; click again to clear. 点击颜色突出显示，再点一次取消。</div>`+scope;
  if(m.note) h+=`<p style="font-size:.78rem;color:var(--muted);margin:6px 0 0">${m.note}</p>`;
  if(m.street&&$('#level').value==='district') h+=`<p style="font-size:.78rem;color:var(--muted)">The index is calculated for subdistricts only · 指数只按街道计算</p>`;
