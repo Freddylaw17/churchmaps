@@ -1,0 +1,28 @@
+name: Approximate-place mark
+# Runs on every pull request and push: a rebuilt city map can lose the faint dots and legend key that
+# tools/place_fix.py adds for churches placed only approximately. See README "Approximate places".
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Every page with approximate points
+        run: |
+          python3 tools/place_fix.py --check
+          node tests/place_check.js

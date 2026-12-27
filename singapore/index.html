@@ -1477,5 +1477,20 @@ function hash(){const p=new URLSearchParams();if(S.view!='map')p.set('v',S.view)
  window.__inclusion={k:k,n:D.cong.length,pop:pop};
 })();
 </script>
+<script id="placefix-js">
+(function(){
+ if(typeof D==='undefined'||!D.cong||typeof drawPts!=='function'||typeof legend!=='function')return;
+ var A=["area", "postcode area", "street"],T={"en": "approximate place", "fr": "position approximative", "es": "ubicación aproximada", "pt": "localização aproximada", "nl": "locatie bij benadering", "de": "ungefähre Lage", "tr": "yaklaşık konum", "th": "ตำแหน่งโดยประมาณ", "ar": "موقع تقريبي", "he": "מיקום משוער"},lang=(document.documentElement.lang||'en').toLowerCase(),t=T[lang]||T[lang.split('-')[0]]||T.en,n=0;
+ D.cong.forEach(function(c){if(!c.mk||A.indexOf(c.p)<0)return;n++;c.__apx=true;var s=c.mk.setStyle;
+  c.mk.setStyle=function(o){o=Object.assign({},o);var sel=o.weight>=3;if(!sel)o.color=o.fillColor;o.fillOpacity=.22;o.weight=sel?3:1.6;return s.call(this,o)}});
+ window.__placefix={n:n,keys:A};
+ if(!n)return;
+ var ol=legend;legend=function(){var r=ol.apply(this,arguments),k=document.querySelector('#wlegend .keys');
+  if(k&&!k.querySelector('.pf-apx')){var sp=document.createElement('span');sp.className='pf-apx';
+   sp.innerHTML='<i style="background:rgba(23,25,42,.22);border:1.6px solid #17192a;box-sizing:border-box"></i>';sp.appendChild(document.createTextNode(t));k.appendChild(sp)}
+  return r};
+ drawPts();legend();
+})();
+</script>
 </body>
 </html>

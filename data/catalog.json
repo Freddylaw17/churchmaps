@@ -2267,7 +2267,7 @@
    "@id": "https://churchmaps.org/mumbai/#dataset",
    "name": "Mumbai Churches and Mumbai Data",
    "url": "https://churchmaps.org/mumbai/",
-   "description": "126 listings with a public source for Mumbai, India (low coverage), with area data. A sourced directory with stated gaps, not a census.",
+   "description": "124 listings with a public source for Mumbai, India (low coverage), with area data. A sourced directory with stated gaps, not a census.",
    "creator": {
     "@id": "https://churchmaps.org/about/#freddy-law"
    },
