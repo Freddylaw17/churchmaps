@@ -1,0 +1,498 @@
+id,name,class,why
+1046218,Ruach City Church,plain_address,street address only
+1032224,Victory Bible Church International,named_venue,address names a venue that is not the church itself: Sanctuary Centre (Oasis Sanctuary)
+1102293,Every Nation London,named_venue,address names a venue that is not the church itself: Fulham Boys School
+1120001,Kingsley Hall Church Dagenham,named_venue,address names a venue that is not the church itself: Livewell Centre
+1126718,Hope Church Orpington,named_venue,address names a venue that is not the church itself: The Hope Centre
+1084586,RCCG Victory House,plain_address,street address only
+264885,New Testament Assembly Tooting,plain_address,street address only
+1093426,The Church in London,elsewhere_or_several,Contact address is in Havering-atte-Bower
+1099842,Worship Tabernacle Ministries,plain_address,street address only
+1147040,Oasis Church Colliers Wood,plain_address,street address only
+1151560,RCCG Trinity Chapel,plain_address,street address only
+1153540,Inspire London Church,named_venue,address names a venue that is not the church itself: St James's Church
+1134888,Methodist Church in Tower Hamlets,named_venue,address names a venue that is not the church itself: Bow Road Methodist Church
+1187268,Kingdom Ambassadors Center,unit,unit or business estate
+1111328,Dunamis London,plain_address,street address only
+1155683,GraceLife London,named_venue,address names a venue that is not the church itself: Woodbridge Chapel
+1102396,House on the Rock London,plain_address,street address only
+1172415,Crossway Stratford,named_venue,address names a venue that is not the church itself: St Matthew's Church
+1145076,Westminster Methodist Circuit,named_venue,address names a venue that is not the church itself: Methodist Central Hall
+1162655,Vineyard 61,named_venue,address names a venue that is not the church itself: West Side Church
+1105101,Harmony Christian Centre,plain_address,street address only
+1131881,Enfield Methodist Circuit,named_venue,address names a venue that is not the church itself: Southgate Methodist Church
+1132676,Harrow and Hillingdon Methodist Circuit,named_venue,address names a venue that is not the church itself: Lighthouse Centre
+1067910,Christ United Ministries International,named_venue,address names a venue that is not the church itself: SKLPC (UK) Community Centre
+1166473,Faith Church Ministries (FCM),plain_address,street address only
+1142896,KICC The Open Door,plain_address,street address only
+1177383,The Potter's House Croydon,plain_address,street address only
+1159493,Euston Church,named_venue,address names a venue that is not the church itself: Christ the King (Gordon Square Church)
+1104220,Harvest Church,unit,unit or business estate
+1131364,"Barking, Dagenham & Ilford Methodist Circuit",named_venue,address names a venue that is not the church itself: Beacontree Heath Methodist Church
+1126140,London Pentecostal Church,named_venue,address names a venue that is not the church itself: Oasis Centre
+1095489,KingsGate Church,plain_address,street address only
+1099911,Redeemed Christian Church of God (RCCG) Liberty Christian Connections,plain_address,street address only
+1134040,Ealing Trinity Methodist Circuit,named_venue,address names a venue that is not the church itself: Kingsdown Methodist Church
+1130900,Hope Church Islington,named_venue,address names a venue that is not the church itself: St Mary Magdalene Church
+1146703,Croydon Jubilee Church,named_venue,address names a venue that is not the church itself: Selsdon Hall
+1181613,IPC London (International Praise Centre),named_venue,address names a venue that is not the church itself: Aldersbrook Baptist Church
+1085725,RCCG Praise Tabernacle,plain_address,street address only
+1095028,Crown Church,named_venue,address names a venue that is not the church itself: Bishopshalt School
+1099406,RCCG Victory Centre,plain_address,street address only
+1143840,Wandsworth Parish,plain_address,street address only
+1154870,Life Church Richmond,plain_address,street address only
+1088882,Restoration City Church,named_venue,address names a venue that is not the church itself: Life Centre
+1143254,Holy Ghost Christian Centre,plain_address,street address only
+1083660,Triumphant Church International,plain_address,street address only
+1147809,The New Life in Christ Ministry (TNLCM),unit,unit or business estate
+1143509,International Gospel of Truth Church,named_venue,address names a venue that is not the church itself: Lenwood Hall
+1208299,The Lighthouse Church (TLHC),named_venue,address names a venue that is not the church itself: CEME Innovation Centre
+1135316,New River Methodist Circuit,named_venue,address names a venue that is not the church itself: Trinity-at-Bowes Methodist Church
+1139306,Barnet & Queensbury Methodist Circuit,named_venue,address names a venue that is not the church itself: Finchley Methodist Church
+1123770,RCCG The Fountain,plain_address,street address only
+1117479,RCCG International Christian Centre,named_venue,address names a venue that is not the church itself: Resurrection Life Centre
+1096702,RCCG His Glory Tabernacle,unit,unit or business estate
+1128753,RCCG The Anchor for All Souls,plain_address,street address only
+1132526,"Farnborough in the Diocese of Rochester, Kent",named_venue,address names a venue that is not the church itself: St. Giles Centre
+1134389,Hackney and Stoke Newington Methodist Circuit,named_venue,address names a venue that is not the church itself: Dalston Methodist Church
+1134253,Merton Priory Team Ministry,named_venue,address names a venue that is not the church itself: Holy Trinity Church
+1131880,Kingston United Reformed Church,plain_address,street address only
+1152463,New Covenant Church Edmonton,plain_address,street address only
+1176316,New Covenant Church Woolwich,plain_address,street address only
+1084577,RCCG Open Heavens Christian Centre,plain_address,street address only
+1164343,Hope Church Hounslow,plain_address,street address only
+1137991,Blackheath and Crystal Palace Methodist Circuit,named_venue,address names a venue that is not the church itself: Burnt Ash Methodist Church
+1191391,Enfield Vineyard Church,plain_address,street address only
+1068566,Elpis Christian Ministries,plain_address,street address only
+278809,"Christ Central Church, Penge",named_venue,address names a venue that is not the church itself: The King's Hall
+1083834,Liberty Christian Centre,plain_address,street address only
+1048371,Christ People's Ministries International (CPMI),plain_address,street address only
+1150868,Forest Hill Team Ministry,named_venue,address names a venue that is not the church itself: St George's Church
+1110939,WORD International Ministries UK (WIN UK),named_venue,address names a venue that is not the church itself: Chelsea Methodist Church building
+1183070,Emmanuel City Church (ECC),named_venue,address names a venue that is not the church itself: Centenary Hall
+1144083,Ealing Green Church,plain_address,street address only
+1139705,Wembley Christian Fellowship,named_venue,address names a venue that is not the church itself: Trinity Centre (Roe Green Hall)
+1152925,KingsWord International Church London,plain_address,street address only
+1169173,"Saint John the Baptist, Holland Road, Diocese of Kensington",named_venue,address names a venue that is not the church itself: St Georges Church
+1134972,Widmore Methodist Circuit,named_venue,address names a venue that is not the church itself: Petts Wood Methodist Church
+1130821,Korean Ealing Church (런던한인일링교회),note_confirms_venue,"earlier note: meets at Haven Green Baptist Church building (venue, not affiliation)"
+274154,Christ Apostolic Church (Bethel),own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1199379,Peniel Pentecostal Church London (Biserica Penticostală Peniel),plain_address,street address only
+1136259,Newham Methodist Circuit,named_venue,address names a venue that is not the church itself: Manor Park Methodist Church
+1148723,Chase Family Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1180076,The Potter's House Church Tottenham,plain_address,street address only
+1102592,International Plenitude Ministries,plain_address,street address only
+1130423,Battersea Fields Parish Churches,plain_address,street address only
+1134664,Lesnes Abbey Methodist Circuit,named_venue,address names a venue that is not the church itself: Trinity Methodist Church
+1134717,North Lambeth,plain_address,street address only
+1136435,Beacon Church London,named_venue,address names a venue that is not the church itself: Clapham Park Centre
+1209469,Whetstone in the Diocese of London,plain_address,street address only
+1109266,Miracle Centre Assemblies of God (UK),plain_address,street address only
+1177519,TREM Marks Gate,plain_address,street address only
+281643,Eltham Green Community Church,plain_address,street address only
+1084528,RCCG Majesty Court of Praise,named_venue,address names a venue that is not the church itself: Transformation Centre
+1104168,River Church Sutton,named_venue,address names a venue that is not the church itself: Highfield Hall
+1128822,Green Street Green Baptist Church,plain_address,street address only
+1165863,North London Iranian Church,plain_address,street address only
+1113474,Beulah Family Church,plain_address,street address only
+1201597,Elpis Ministries CIO,plain_address,street address only
+1125098,Brook Lane Community Church,plain_address,street address only
+1147980,RCCG New Life Assembly,plain_address,street address only
+1211351,The Bridge Church,plain_address,street address only
+1138650,"The Potter's House Christian Church, Croydon",named_venue,address names a venue that is not the church itself: Eternity Church
+1164555,Redeemer Croydon,named_venue,address names a venue that is not the church itself: Archbishop Tenison's School
+1149974,Faith and Life,note_confirms_venue,earlier note: meets at East Hill Baptist Church building (host church)
+1140066,"Celestial Church of Christ, Palace of Liberty Parish",plain_address,street address only
+1054917,Power House,unit,unit or business estate
+1003536,Christs Disciples Mission International,named_venue,address names a venue that is not the church itself: Keir Hardie Methodist Church
+1142160,"RCCG Kingdom of Praise and Thanksgiving (KOPAT), Hackney",named_venue,address names a venue that is not the church itself: The Round Chapel
+1003011,Rehoboth International Christian Centre (RICC),plain_address,street address only
+1033769,Christ Life Church (Sword of the Spirit Ministries UK),plain_address,street address only
+1116926,Focus International Christian Centre (FICC),plain_address,street address only
+237780,Rotherhithe Evangelical Church,plain_address,street address only
+1143113,Holiness Unto The Lord International Church (HUTLIC),unit,unit or business estate
+1147046,Victory in Christ,named_venue,address names a venue that is not the church itself: Suffolks Primary School
+1061247,The Faithfuls International Christian Centre (FICC),plain_address,street address only
+1201581,"Emmanuel Presbyterian Church, Streatham",plain_address,street address only
+1169488,House of Worship Christian Church (West London),plain_address,street address only
+1112334,London Chinese Baptist Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1177726,St Thomas Jacobite Syrian Orthodox Church London,plain_address,street address only
+1128363,Jesus Power House Ministries,plain_address,street address only
+1121675,River Church,note_confirms_venue,earlier note: meets at Giggs Hill Church since 2024 (LB Bromley)
+1054391,The Full Gospel Hall,plain_address,street address only
+1072013,Upper Room Foursquare Chapel (URFC),plain_address,street address only
+1065494,The Potters House Waltham Forest,plain_address,street address only
+1127683,Ilford High Road Baptist Church,plain_address,street address only
+1196151,All Nations Church Barkingside & Clayhall,named_venue,address names a venue that is not the church itself: Fullwell Cross Library
+1054363,Bexley Christian Life Centre,plain_address,street address only
+253762,"St Marien mit St Georg (German Lutheran Church, London-Ost)",plain_address,street address only
+1135769,Central Harvest Church,plain_address,street address only
+1079846,Christ Apostolic Church House of Refuge,plain_address,street address only
+1129059,RCCG The House of Resurrection (THORP),unit,unit or business estate
+1150434,London Baptist Church,plain_address,street address only
+1185147,Redeemed Christian Church of God the Chapel of Courage LTD and RCCG the Chapel of Courage,named_venue,address names a venue that is not the church itself: Gidea Park Methodist Church
+1202709,New Generation Revival Ministries International,named_venue,address names a venue that is not the church itself: North London Community House
+1165532,Tender Grace Christian Centre,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1148417,Bexleyheath Community Church,named_venue,address names a venue that is not the church itself: Lyndhurst Chapel
+1204586,The Apostles' Continuation Church International Lewisham Branch,named_venue,address names a venue that is not the church itself: St. Marys Centre
+1149023,Vinechurch London,plain_address,street address only
+1022567,God's Church of Peace,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1169983,Devotional Light Church,plain_address,street address only
+1192587,London Bible Church,named_venue,address names a venue that is not the church itself: Elt Baptist Church
+1166922,The Hightower Church,plain_address,street address only
+1017823,Heartbeat International Missions,named_venue,address names a venue that is not the church itself: Clemance Hall
+1024684,The Redeemed Evangelical Mission,plain_address,street address only
+1207687,"St Anne's Church, Brondesbury",plain_address,street address only
+1146389,Celestial Church of Christ Amazing Grace Parish,unit,unit or business estate
+1145990,London Presbyterian Church,named_venue,address names a venue that is not the church itself: Raynes Park High School
+1059975,Yahweh Christian Fellowship,plain_address,street address only
+1102624,Redeemed Christian Church of God Hrmh Eltham,named_venue,address names a venue that is not the church itself: St Paulinus Church
+1142098,River of Life City Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+294196,"Church of Christ the King, South East London",own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1203561,London Yangmoory Korean Church,named_venue,address names a venue that is not the church itself: Childs Hill Baptist Church
+1172295,Majesty Champion Centre,plain_address,street address only
+1211773,Presbyterian Church of Ghana Ramseyer Congregation North London District,named_venue,address names a venue that is not the church itself: High Cross Church
+1128807,Ministry of Christian Life Church,named_venue,address names a venue that is not the church itself: The Gospel Centre
+1096015,Prayer House Ministries,plain_address,street address only
+1195110,Gch Community,plain_address,street address only
+1177194,Woodford Evangelical Church,named_venue,address names a venue that is not the church itself: Prospect Hall
+1134803,Dagenham Parish Church,plain_address,street address only
+1192196,The Potter's House Christian Church Shepherd's Bush,named_venue,address names a venue that is not the church itself: St James Church
+1111669,Everlasting Life International Ministries,plain_address,street address only
+1124958,Pillar of Truth Chapel,named_venue,address names a venue that is not the church itself: The Vestry Hall
+1204979,Faith Assembly,named_venue,address names a venue that is not the church itself: The Chimes Shopping Centre
+1131544,Perivale Christian Centre,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1129306,RCCG Testimony Assembly,plain_address,street address only
+231370,River Christian Centre Limited,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1152892,Family Life Christian Centre,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1067145,The Oak Tree Anglican Fellowship Trust,plain_address,street address only
+1154010,Living Vine Ministries,named_venue,address names a venue that is not the church itself: Anerley Methodist Church
+1122955,The Redeemed Christian Church of God and RCCG Life Oasis Parish,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1187548,Divine Life Christian Centre,plain_address,street address only
+1112074,Iranian Christian Fellowship,plain_address,street address only
+1138786,Destiny House International,named_venue,address names a venue that is not the church itself: Tokygnton Community Centre
+1073888,Living Christ Mission,named_venue,address names a venue that is not the church itself: Angel Community Centre
+1153688,Jesus Generation Ministries UK,named_venue,address names a venue that is not the church itself: Changing Lives Centre
+1207876,"All Saints, Caledonian Road",own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1122903,Fountain of Life Church Intl,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1112694,Hope Community Church (West London),own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1185041,Potters House Archway,named_venue,address names a venue that is not the church itself: Williamson Street Community Centre
+1093271,Igem Christ Covenant Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1186233,Southside Baptist Church,plain_address,street address only
+1167656,Eritrean Orthodox Tewahdo Membere Tsebaot Medhanealem Church,named_venue,address names a venue that is not the church itself: St Olaves Parish Church
+1209061,Presbyterian Church Grace Congregation,named_venue,address names a venue that is not the church itself: Thames View Community Hall
+1137106,"Celestial Church of Christ, City of the Living God Parish",plain_address,street address only
+1096638,Celestial Church of Christ - Holy Saviours,plain_address,street address only
+1126275,Potters House Christian Fellowship UK Brixton Church,named_venue,address names a venue that is not the church itself: Marcus Lipton Youth Club
+1131822,West London Family Church,plain_address,street address only
+1048696,Praise House,plain_address,street address only
+1084524,Rccg-Bethel Parish,unit,unit or business estate
+1042051,Alpha and Omega Christian Fellowship Outreach Ministries,named_venue,address names a venue that is not the church itself: Wykeham Childrens Centre
+1109943,Faith House Ministries,plain_address,street address only
+1191229,Jkt North London,named_venue,address names a venue that is not the church itself: St Barnabas Church
+1154948,Becontree Church,plain_address,street address only
+1194880,Victory International Church UK the Overcomers,plain_address,street address only
+1175925,Lincoln Road Chapel,plain_address,street address only
+1128340,Diadem Ministries International A.K.A Diadem Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1057641,Vision Church Bromley,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1204021,Beneficial Veracious Christ Church,plain_address,street address only
+1203582,Free Apostolic Church of Pentecost,named_venue,address names a venue that is not the church itself: Trinity-At-Bowes Methodist Church
+327278,Ministry of Restoration Charitable Trust,named_venue,address names a venue that is not the church itself: International Pentecostal Church
+1102589,Real Life Ministries,plain_address,street address only
+1199216,Prayer Garden Church,named_venue,address names a venue that is not the church itself: Trinity Community Centre
+1054402,Southall Christian Fellowship,plain_address,street address only
+1159879,Christian Family Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1026935,Acts Christian Church,plain_address,street address only
+1157976,Glory of God Mountain of Life Ministry,plain_address,street address only
+1104564,The Messiah Church (Ona-Igbala),plain_address,street address only
+1129862,House of Favour Ministries International,plain_address,street address only
+1154659,UK Christ Royal Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1150316,His Grace Evangelical Outreach,plain_address,street address only
+1204868,London Debre Semayat Medhanealem and St Gabriel Ethiopian Orthodox Tewahedo Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1147164,CCC Rock of Love Parish,unit,unit or business estate
+1191633,Decision Time Church,named_venue,address names a venue that is not the church itself: South East London SDA Church
+1092989,Restoration City Church,named_venue,address names a venue that is not the church itself: South Croydon United Church
+1198010,Redeemed Christian Church of God (RCCG) the King's Borough Christian Fellowship,named_venue,address names a venue that is not the church itself: Hurst Community Centre
+1054354,Purford Green Community Centre,named_venue,address names a venue that is not the church itself: The Bridge Church Harlow
+1181468,Greater Faith Ministries,named_venue,address names a venue that is not the church itself: Leemore Centre
+1060763,Soteria Faith Ministries,named_venue,address names a venue that is not the church itself: Grange Park Methodist Church
+1159284,London City Korean Church,named_venue,address names a venue that is not the church itself: St. Cyprians Church
+1180714,Oasis Central Church,named_venue,address names a venue that is not the church itself: Re-Instate Hall
+1129110,The Potters House Christian Fellowship Bexleyheath,named_venue,address names a venue that is not the church itself: St. Marys (Eltham) Community Complex Association
+1023139,"Celestial Church of Christ, West London Parish",own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1169802,Peniel Church of Christ,unit,unit or business estate
+1023232,The New Testament Gospel Church,plain_address,street address only
+1197963,New Hope Revival Church,plain_address,street address only
+1192163,Celestial Church of Christ Revelation of Hope Parish,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1145846,City of Truth Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1131076,The Redeemed Christian Church of God - Adonai Ambassadors Assembly,plain_address,street address only
+1192399,Honor Oak Christian Fellowship Centre,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1129415,Palavra Viva Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1209251,Hackneyph Church,named_venue,address names a venue that is not the church itself: Redmond Community Centre
+1111284,Word of Life Christian Fellowship,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1175017,All Nations Christian Ministries,named_venue,address names a venue that is not the church itself: Westbourne Park Baptist Church
+1064107,House of Divine Solution International Ministry (Hodsim),plain_address,street address only
+1054299,Pneuma Christian Centre Trust,unit,unit or business estate
+1195219,God Field Deliverance Ministries (Gfdm),named_venue,address names a venue that is not the church itself: Warren Sports Centre
+1204320,Lightpoint Church London,plain_address,street address only
+1073397,Ministry of Praise,plain_address,street address only
+1156881,"Celestial Church of Christ, Christ Ambassador Parish Land of Spiritual Freedom",unit,unit or business estate
+1194630,Relation Church London,named_venue,address names a venue that is not the church itself: Pollards Hill Baptist Church
+1202028,Flames of Faith Assemblies,named_venue,address names a venue that is not the church itself: PEDLARS ACRE HALL
+1205340,Dinamus Church,named_venue,address names a venue that is not the church itself: Highgate International Church
+1129511,Christ Apostolic Church (Redemption Christian Centre),plain_address,street address only
+1183686,People of Praise Ministries International,plain_address,street address only
+1207441,Grace Church,named_venue,address names a venue that is not the church itself: Mitcham Methodist Church
+1171319,RCCG Worship Tabernacle,named_venue,address names a venue that is not the church itself: Hogarth Youth & Community Centre
+1196468,United Nepali Revival Church Limited,named_venue,address names a venue that is not the church itself: Sudbury Methodist Church
+1152924,"The Redeemed Christian Church of God, Covenant Sanctuary",plain_address,street address only
+1102405,All Nations Evangelical Church - Dominion Ground,unit,unit or business estate
+1148482,House of Grace International Ministries,plain_address,street address only
+1193301,New Covenant Church Elephant and Castle,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1201831,Pentecostal Gospel (Int) Center,named_venue,address names a venue that is not the church itself: Pentecostal Gospel (Int) Church
+1150656,Rebirth Tabernacle,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1054400,Central Pentecostal Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1152085,Church of God (UK) Croydon,plain_address,street address only
+1143143,Jesus Christ City Mission,named_venue,address names a venue that is not the church itself: Kensington United Reformed Church
+1205681,The Potters House Christian Fellowship UK Woolwich Church,plain_address,street address only
+1150819,Korean Christian Fellowship,plain_address,street address only
+1075861,Calvary Korean Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1167618,Bethel Church of London,plain_address,street address only
+1185289,Armor of God Apostolic Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1200254,Empowerment Worship Centre,named_venue,address names a venue that is not the church itself: St. Georges Rc School
+1201908,Deliverance House of Prayer Ministries,named_venue,address names a venue that is not the church itself: Eastlea Community School
+1082083,House of Hope Calvary Christian Centre,plain_address,street address only
+1201205,"All Saints with Saint Margaret, Upper Norwood",own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1192906,Inter-Church Revival Mission,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1187097,The Apostolic Movement Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1188212,Bush Hill Park Community Church,named_venue,address names a venue that is not the church itself: Gospel Hall
+1082522,Bible Life Family Ministries,plain_address,street address only
+1147641,Holy Trinity Tabernacle,named_venue,address names a venue that is not the church itself: School House
+1152915,"The Redeemed Christian Church of God, Open Heavens Barnet",own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1146177,Ultimate Power Assembly,unit,unit or business estate
+1189821,"Cherubim & Seraphim Movement Church, Pinnacle of Christ's Sovereignty",named_venue,address names a venue that is not the church itself: Harris Academy Falconwood
+1178836,Celestial Church of Christ Mission of God Parish,unit,unit or business estate
+1204248,Kingdom Living Ministries,named_venue,address names a venue that is not the church itself: Chase Family Church
+1130471,Light of the World Ministries la Lumiere du Monde Lwm,named_venue,address names a venue that is not the church itself: Furness Primary School
+1175437,The Trinity House Ministries,named_venue,address names a venue that is not the church itself: Gateway Chapel
+1204107,House of Prayer Empowerment,named_venue,address names a venue that is not the church itself: London Academy
+1110450,Christ the King Dominion Place,named_venue,address names a venue that is not the church itself: Tottenham Tabernacle
+1195129,Court Farm Evangelical Church,plain_address,street address only
+1194060,Jubilee Christian Church London,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1166219,"New Life Church, Hampton",own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1203253,House of Glory,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1192480,Teddington Mission Hub,named_venue,address names a venue that is not the church itself: THE PETER & PAUL CENTRE
+1106551,Flaming Swords Ministries,plain_address,street address only
+1191875,Eben Ezer Church London,named_venue,address names a venue that is not the church itself: John Keble Church Halls
+1089193,The Japanese Christian Fellowship (UK),plain_address,street address only
+1198612,Holiness International Ministry,named_venue,address names a venue that is not the church itself: Cundy Centre
+1095289,Calvary Chapel Twickenham,named_venue,address names a venue that is not the church itself: Bethany Chapel
+1149678,The Redeemed Christian Church of God Victory House for All Nations,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+801409,The Charlton and Blackheath Christian Fellowship Trust,named_venue,address names a venue that is not the church itself: Boys Brigade Hall
+1190909,The Redeemed Christian Church of God Hope House,named_venue,address names a venue that is not the church itself: North Road Community Centre
+1141321,Hope Ministries London,named_venue,address names a venue that is not the church itself: Norbury Manor Primary School
+1163272,Crossharbour Community Church,named_venue,address names a venue that is not the church itself: Orchard Club Cafe
+1169620,Central London Forerunners,named_venue,address names a venue that is not the church itself: Guys Chapel
+1182475,The Way of Holiness Endtime Ministry,named_venue,address names a venue that is not the church itself: Stratford Methodist Church
+1209313,Mimi Ajala Ministry,plain_address,street address only
+1182374,Divinely Called Ministries,named_venue,address names a venue that is not the church itself: Beckenham Public Hall
+1202595,Mount Horeb House of Worship,named_venue,address names a venue that is not the church itself: Welling Gospel Chapel
+1121506,Life Centre Bible Church (Lcbc) A.K.A. Life Centre Assembly,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+264650,The Church of God UK United,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1192050,The Potter's House Christian Church Edgware,named_venue,address names a venue that is not the church itself: North Road Community Centre
+1119719,Living Word Ministries Europe (Joy of the Nations Christian Centre),plain_address,street address only
+1079457,Evangelical Church Winning All (ECWA),named_venue,address names a venue that is not the church itself: Raines Foundation School
+1164832,Ministry Way of Life,named_venue,address names a venue that is not the church itself: Studio 9
+1164223,New Life Prayer Centre,plain_address,street address only
+1053445,El-Bethel Church of Christ (Aladura),named_venue,address names a venue that is not the church itself: St James Compound Hall
+1189152,Holmcroft Malayalam Pentecostal Church,plain_address,street address only
+1179996,Ambassadors City Church,plain_address,street address only
+1054389,Catford Assemblies of God Pentecostal Church,named_venue,address names a venue that is not the church itself: Glenfarg Hall
+1156691,"Foursquare Gospel Church, Essex",plain_address,street address only
+1095983,New Life Masih Ghar,plain_address,street address only
+1178506,Jesus Is Ministries,named_venue,address names a venue that is not the church itself: St Barnabas Hall
+1189563,Potters House Sydenham,named_venue,address names a venue that is not the church itself: Wesley Hall Methodist Church
+295900,Pershore Christian Fellowship,plain_address,street address only
+1027493,All Souls Pentecostal Church,plain_address,street address only
+1133278,South Park Chapel,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1157829,Faith Salvation Miracle Church,named_venue,address names a venue that is not the church itself: New Horizon Centre
+1135409,Living Hope Miracle Ministry,plain_address,street address only
+1126350,Light of God Evangelical Ministry,plain_address,street address only
+1051006,Yeshua Christian Church,plain_address,street address only
+1054415,New Life Community Church New Life Christian Academy,named_venue,address names a venue that is not the church itself: Tokyngton Community Centre
+1090809,Potters House Christian Centre-Ealing,named_venue,address names a venue that is not the church itself: St Mary's Church Polygon
+1081196,London Revival Church,named_venue,address names a venue that is not the church itself: Sudbury Methodist Church
+1203168,La Mission Liberatrice de Jesus Christ,named_venue,address names a venue that is not the church itself: City Heights E-Act Academy
+1195903,Miracle Word of Jesus Church,named_venue,address names a venue that is not the church itself: St. Judes Church
+1191770,The United Baptist Church UK,named_venue,address names a venue that is not the church itself: Little Ilford Baptist Church
+1171480,St Crispin's Church,plain_address,street address only
+1152802,Christ Redemption Ministries International,plain_address,street address only
+1109284,The New Testament Assembly,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1149174,Wengelawit Lutheran Church of Eritrea in London LTD,named_venue,address names a venue that is not the church itself: St. Andrews Church
+1146755,International Sanctuary of God,named_venue,address names a venue that is not the church itself: Gantshill Methodist Church
+1212033,Church at South Hampstead,named_venue,address names a venue that is not the church itself: Abbey Community Centre
+1168460,Deeper Grace Church,named_venue,address names a venue that is not the church itself: Christian Centre
+1154560,Plum Lane Christian Mission,plain_address,street address only
+1196653,Transformation Sanctuary International,named_venue,address names a venue that is not the church itself: The Royals Youth Centre
+1200554,Bethel Congregation Pcg,named_venue,address names a venue that is not the church itself: South Lee Christian Centre
+1207114,Bethel Romanian Evangelical Church,named_venue,address names a venue that is not the church itself: Kenton Methodist Church
+1209001,Mount Zion Presbyterian Church (UK),named_venue,address names a venue that is not the church itself: St. Andrews United Reformed Church
+1114034,Freedom House UK,plain_address,street address only
+1166271,Hackney Vineyard Church,named_venue,address names a venue that is not the church itself: Pembury Community Centre
+1187115,New Life Evangelistic Ministries Worship Centre,plain_address,street address only
+1124687,"Redeemed Christian Church of God Covenant Restoration Assembly, Peckham London",named_venue,address names a venue that is not the church itself: Crown Woods College Hall
+1198521,The Lord's Heart Ministry,named_venue,address names a venue that is not the church itself: The Shoestring Theatre
+1202114,The Ark Family First Fellowship,named_venue,address names a venue that is not the church itself: Watling Community Association
+1188515,All Nations Catholic Charismatic Group,plain_address,street address only
+1088185,New Era Outreach Ministries Incorporating Trinity House,named_venue,address names a venue that is not the church itself: MacBean Centre
+1179648,Life Everlasting Parish,named_venue,address names a venue that is not the church itself: Irsda Hall
+1150028,Maswell Park Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1168546,Jiam Glory Ministries UK,named_venue,address names a venue that is not the church itself: Charlton United Reformed Church
+1199164,Life by Grace Church,named_venue,address names a venue that is not the church itself: Broadwater Community Centre
+1190649,Ebenezer House of Praise Ministry International,plain_address,street address only
+1189667,Divine Encounter Ministry,named_venue,address names a venue that is not the church itself: Belvedere Community Centre
+1019898,Bethel Chapel Community Church London (Norwood),named_venue,address names a venue that is not the church itself: Bethel Hall
+1178522,Jesus' Return Evangelical Ministries,named_venue,address names a venue that is not the church itself: Braemar Avenue Baptist Church
+1111976,Christian Church of God Pentecostal,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1129815,Let the Earth Praise the Lord Ministry,plain_address,street address only
+1178305,Bethel Gospel Ministries London,named_venue,address names a venue that is not the church itself: Trinity Community Centre
+1196329,Mount Horeb Ministry,named_venue,address names a venue that is not the church itself: The Charter School North Dulwich
+1199580,"CAC, Grace Tabernacle International",named_venue,address names a venue that is not the church itself: St Marys Parish Church
+1105566,Macedonia House of Faith Ministries International,plain_address,street address only
+1205025,Fountain of Life Christian Centre,named_venue,address names a venue that is not the church itself: Geffrye Community Hall
+1205789,Rebirth Ministries UK,plain_address,street address only
+1114430,New Birth Ministries,named_venue,address names a venue that is not the church itself: Lord Morrison Hall
+1181697,Restoration International Ministries,plain_address,street address only
+1096285,Covenant Assembly Church of God Open Heaven Tabernacle,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1191282,Life Spring Assembly,plain_address,street address only
+1167509,Believe Christian Centre,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1054410,Gospel Covenant Church Isleworth,plain_address,street address only
+1197724,Good Ground Christian Centre,named_venue,address names a venue that is not the church itself: Open Heavens Christian Centre
+1191334,Hope of Glory Mission,plain_address,street address only
+1201629,Jesus the Chosen Generation Global Ministry,named_venue,address names a venue that is not the church itself: Claremont Free Church
+1208618,The Forge Christian Ministries,plain_address,street address only
+1142588,Harvest Praise Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1087565,Testimonial Ministries,named_venue,address names a venue that is not the church itself: Notre Dame Community Hall
+1192324,Beacon of Hope Ministries - Apostolic,named_venue,address names a venue that is not the church itself: Harris Academy Morden
+1136728,Cornerstone Revival Assembly,named_venue,address names a venue that is not the church itself: St. Lukes Church
+1152897,The Redeemed Christian Church of God Joint Heirs Connections,named_venue,address names a venue that is not the church itself: Sue Bramley Childrens Centre
+1143236,Bethel House Family Mission (Glory Family Church),plain_address,street address only
+1148042,Christ the Rock Worship Centre,plain_address,street address only
+1121353,Christ International Ministries,plain_address,street address only
+1139221,Christ Disciples Centre,named_venue,address names a venue that is not the church itself: Edmonton United Reform Church
+225951,French Protestant Episcopal Church of the Savoy Charity,plain_address,street address only
+1153918,RCCG the Builders House,named_venue,address names a venue that is not the church itself: Saint John's Church
+1110084,Igreja de Deus Pentecostal Movimento International,named_venue,address names a venue that is not the church itself: Harmony Hall
+1169729,Woodford Christian Life Fellowship,plain_address,street address only
+1202890,House of Faith International,named_venue,address names a venue that is not the church itself: Sangam Community Centre
+1194289,Kingdom Builders Outreach,named_venue,address names a venue that is not the church itself: Park Centre
+1193990,Zion Church Worldwide Ministries,plain_address,street address only
+1150307,Christ Community Ministries (UK),plain_address,street address only
+1151885,The Anointed Ministry International,unit,unit or business estate
+1200537,The Cherubim and Seraphim Solace of God Church,plain_address,street address only
+1113545,Glory of Christ Ministries International,named_venue,address names a venue that is not the church itself: Battersea Scout Centre
+1192723,Ciudad de Dios. Sion del Santo Israel,named_venue,address names a venue that is not the church itself: Stamford Hill Community Centre
+1181230,Chief Cornerstone House,named_venue,address names a venue that is not the church itself: The Watling Centre
+1196134,Resurrection Power and Living Bread Ministries (Central London),plain_address,street address only
+1148045,Zoe Christian Centre,named_venue,address names a venue that is not the church itself: St. Mary The Virgin Parish Church
+1205633,Rehoboth Faith Assembly,named_venue,address names a venue that is not the church itself: Holy Trinity Church Hall
+1087943,Manger Gospel Church,plain_address,street address only
+1181320,Christ Apostolic Church -Fountain of Light(Cac Fol),named_venue,address names a venue that is not the church itself: Bell Gardens Community Centre
+1150254,Furzedown Churches LTD,named_venue,address names a venue that is not the church itself: Mitcham Lane Baptist Church
+250261,Kensal Evangelical Church,plain_address,street address only
+1185893,Power of God Gospel Ministries (On the Road for Christ),named_venue,address names a venue that is not the church itself: Glyndon Community Centre
+1213226,Revival Evangelical Fellowship,plain_address,street address only
+1187511,The Ark of Redemption Ministry,named_venue,address names a venue that is not the church itself: Nisbet House Community Hall
+293356,Liberty Revival Fellowship,named_venue,address names a venue that is not the church itself: Mostyn Road Methodist Church
+1177394,Harvest Assembly,named_venue,address names a venue that is not the church itself: Yiewsley Methodist Church
+1070833,The Church (Worldwide) Inc LTD,plain_address,street address only
+1082065,The Eastbury Church Northwood Trust,plain_address,street address only
+1125427,Calvary Pentecostal Ministries,plain_address,street address only
+1118088,Rooted in Christ Ministries,named_venue,address names a venue that is not the church itself: Denmark Hill Community Hall
+1213279,The Great Mission Church,plain_address,street address only
+1185494,Salvation Light Deliverance Ministry UK,named_venue,address names a venue that is not the church itself: Harris Invictus Academy
+1169178,Citadel of Peace Ministries International,plain_address,street address only
+1183274,Manifestations of Judah Ministries International,named_venue,address names a venue that is not the church itself: Ripple Centre
+1105592,Fire in the Word Prayer Ministry,named_venue,address names a venue that is not the church itself: Tottenham Green Leisure Centre
+1132212,Balm of Gilead Healing Ministries,plain_address,street address only
+1148249,Holy Cross Church International(Hcci),named_venue,address names a venue that is not the church itself: Sojourner Truth Community Centre
+1003914,Reconcilers Evangelical Ministries,named_venue,address names a venue that is not the church itself: R e M Educational Centre
+1153043,Gyedi Church,named_venue,address names a venue that is not the church itself: Tottenham Community Sports Centre
+1161808,Calvary Evangelistic Ministry,named_venue,address names a venue that is not the church itself: The Ringcross Community Centre
+1129040,The Glory Mission,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1204477,Abundance Grace Prayer and Prophetic Ministry International,named_venue,address names a venue that is not the church itself: Church of the Cross
+1064627,"The Tabernacle, Coulsdon Trust",plain_address,street address only
+1204124,Prayer Hill Chapel,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+258135,Chichester General Baptist Chapel,named_venue,address names a venue that is not the church itself: Essex Hall
+1201035,Turkish Anglican Church Network,named_venue,address names a venue that is not the church itself: St. Michael At Bowes Church
+1148825,Anglican Catholic Future,named_venue,address names a venue that is not the church itself: St. Peters Church
+1177935,Youth Evangelical Ministry,plain_address,street address only
+1140753,Global Evangelical Christian Mission,named_venue,address names a venue that is not the church itself: Eastern Avenue Methodist Church
+1033078,The Romford United Reformed Church Youth Trust,plain_address,street address only
+1182799,Firstfruit Inspirational Christian Centre,named_venue,address names a venue that is not the church itself: Rutherford House School
+1123453,Fraternal Ministry of Pentecostal Evangelists,plain_address,street address only
+1182092,Glory House Revival Ministries International,named_venue,address names a venue that is not the church itself: Goodmayes Baptist Church
+1207077,St John's Coptic Orthodox Church,plain_address,street address only
+1213926,A Time with God (Atwg) Ministries,named_venue,address names a venue that is not the church itself: Lyndhurst Primary School
+1028128,Beneficial Veracious Christ Church,plain_address,street address only
+1199429,Bethany Faith Ministries,plain_address,street address only
+1217016,Bubble Church,named_venue,address names a venue that is not the church itself: Church of the Ascension
+1115776,C/S New Light and Hope Church of Christ,plain_address,street address only
+1214359,Calvary Premier Chapel,named_venue,address names a venue that is not the church itself: Calvary Charismatic Baptist Church
+1217887,Castle Hill Church,named_venue,address names a venue that is not the church itself: Wolsey Chapel
+1211541,"Celestial Church of Christ, God's Kingdom Parish UK",named_venue,address names a venue that is not the church itself: Viking Community Centre
+1177067,Charis Missionary Church,named_venue,address names a venue that is not the church itself: St. Pauls Church
+1219142,"Cherubim & Seraphim Movement Church, Fountain of Truth",own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1219151,Christ Church Harold Hill,plain_address,street address only
+1182732,Christian Abundant Life Ministry,named_venue,address names a venue that is not the church itself: The Vale Community Centre
+1218792,Christian Ministers Church,named_venue,address names a venue that is not the church itself: Walworth Methodist Church
+1213144,Church of God U.K. Cross Cultural Ministries LTD,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1213126,"Church of South India Malayalam Congregation, London",named_venue,address names a venue that is not the church itself: St Bartholomews Church & Centre
+1212247,Church on the Farm,plain_address,street address only
+1209184,City of Praise Intl Ministries,plain_address,street address only
+1217662,Divine Rebirth Spirit Church,named_venue,address names a venue that is not the church itself: Clockhouse Community Centre
+1214773,Dunamis International Ministries,plain_address,street address only
+1217382,Elected Eagles Christian Fellowship CIO,named_venue,address names a venue that is not the church itself: Northwold Community Hall
+1219460,Freedom Church Romford,named_venue,address names a venue that is not the church itself: ST. EDWARDS C OF E PRIMARY SCHOOL
+1203088,Fullness of Joy Miracle Centre,plain_address,street address only
+1215284,Great Awakening Church,named_venue,address names a venue that is not the church itself: Harlesden Methodist Church
+1156037,Hampstead All Nations Church,named_venue,address names a venue that is not the church itself: St. Saviours Church
+1214231,Holy House Church,named_venue,address names a venue that is not the church itself: St. Peters Church
+1215951,Holyghost Prayer Ministry,named_venue,address names a venue that is not the church itself: Clockhouse Community Centre
+1214854,Hope Unshaken Outreach,plain_address,street address only
+1219224,Impact Charismatic Church (House of Shiloh),named_venue,address names a venue that is not the church itself: Redmond Community Centre
+1215077,It Is a Great Thing to Serve the Lord Church,named_venue,address names a venue that is not the church itself: Lighthouse Cathedral
+1141600,Kingdom Family Church,plain_address,street address only
+1056913,Kings Family Church,named_venue,address names a venue that is not the church itself: SOJOURNER TRUTH CENTRE
+1181918,Life Tree International Church,named_venue,address names a venue that is not the church itself: Haverstock School
+1088177,Love Praise Church Of Christ,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1220180,Mitcham Church of Christ,named_venue,address names a venue that is not the church itself: St. Marks Church of England Academy
+1217250,Mount Horeb Christian Formation,named_venue,address names a venue that is not the church itself: Mursell Community Hall
+1131174,New Destiny Christian Church,unit,unit or business estate
+1211386,New Life Church North London,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1212290,Oasis Church London,named_venue,address names a venue that is not the church itself: Church of Christ
+1215757,Overmission,named_venue,address names a venue that is not the church itself: IMPRINT Church London
+1029638,People's Own Mission,plain_address,street address only
+1213276,Potters House Christian Fellowship UK Enfield Church,named_venue,address names a venue that is not the church itself: Living Room Library
+1214234,Potters House Christian Fellowship UK Peckham Church,named_venue,address names a venue that is not the church itself: Harris Boys Academy
+1165610,Praise Covenant International Ministries,plain_address,street address only
+1212998,Praise House,plain_address,street address only
+1133177,"Queens Road Church, Wimbledon",plain_address,street address only
+1084774,RCCG Living Spring Centre,named_venue,address names a venue that is not the church itself: Duke Aldridge Academy
+1215920,Rebuilding Christian Foundation Church,named_venue,address names a venue that is not the church itself: Ferry Lane Primary School
+1213047,Redeemed Christian Church of God (RCCG) City Church,plain_address,street address only
+1217516,Rosehill Full Gospel Church,named_venue,address names a venue that is not the church itself: Rosehill Community Association
+1204959,Ruach City Church,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1129360,Southborough Lane Baptist Church,plain_address,street address only
+1191674,Spirit Inspired,named_venue,address names a venue that is not the church itself: Boleyn Cinema
+1218247,Streatham Vale in the Diocese of Southwark,named_venue,address names a venue that is not the church itself: Parish Hall
+1215789,The Nehemiah's Palace Church,named_venue,address names a venue that is not the church itself: The Hope Centre
+1217796,The Parish of Saint Augustine's Colindale,plain_address,street address only
+293404,The Perivale Christian Centre,own_name_only,"address begins with the church's own name; the register often adds it, so this is not evidence"
+1213427,The Rock-Shield Church,named_venue,address names a venue that is not the church itself: Barkingside Methodist Church
+1220557,Trinity Church Heath Park,named_venue,address names a venue that is not the church itself: St Michael's Church
+1214386,Victory Prayer Ministry,named_venue,address names a venue that is not the church itself: New Horizon Centre
+500194,Welcome Mission Trust (Now Known As Ronkswood Baptist Chapel),plain_address,street address only
+1214005,Wembley Christian Fellowship,named_venue,address names a venue that is not the church itself: Roe Green Hall
+1219178,Word of Fire International Ministries (Wofim),named_venue,address names a venue that is not the church itself: Tolworth United Reformed Church
+1219574,Worship and Faith International Fellowship London,named_venue,address names a venue that is not the church itself: St. Martins Community Centre
