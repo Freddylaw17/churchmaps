@@ -104,6 +104,9 @@ python3 -m http.server 8000
 
 1. Edit the JSON in `data/`.
 2. Run `python3 scripts/build.py` to regenerate the CSV, GeoJSON and `data/js/` copies.
+   `data/js/churches.js` holds only what the map, list and filters need; the rest of each church
+   card is in `data/js/church/<borough>.js`, which the page fetches when a card is opened.
+   `node tests/data_split_check.js` checks that the two parts together equal `churches.json`.
 3. Run `python3 scripts/validate.py` to check the data.
 4. Run `python3 scripts/build_area_pages.py` to rebuild the borough pages in `borough/`.
 
@@ -119,6 +122,9 @@ search, church card or compare table stop working. It also checks that
 `vendor/leaflet-1.9.4.js` is the published file. GitHub Actions runs it on every
 push. To run it yourself: `npm install --no-save playwright`, then
 `npx playwright install chromium`.
+
+**Map layout.** `node tests/map_layout_check.js` checks the phone map height, the colour key, the card
+panel, 44 px controls, that no panel hides London on a desktop, and card details on demand.
 
 **Phone layout and accessibility.** `node tests/phone_a11y_check.js` serves the
 page at /london/ as churchmaps.org does and opens it on 360 and 390 px phones and a

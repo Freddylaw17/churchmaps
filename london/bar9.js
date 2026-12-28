@@ -3,9 +3,9 @@
    (Show legend, Show churches, zoom) were hard to press. On screens up to 820 px wide:
    - "Show legend" and "Show/Hide churches" move out of the map into a solid bar under it (44 px tall buttons).
    - zoom +/- moves to the top right (below "Show them now"), away from the bottom edge and the tab bar.
-   - the map is sized so map, bar and the Churches / Areas / Layers tabs all fit in the first screen.
-   A 20 px strip is left clear at the bottom of the first screen (9 Dec 2026): the browser toolbar and
-   the swipe-home gesture sit there, so the tab row must not touch the screen edge.
+   - the map and the bar fill the first screen, less 24 px at the bottom, where the top of the Churches / Wards / Layers
+   tabs shows that there is more below (28 Dec 2026; before that the tabs had to fit as well, which left the map too short).
+   The bar also holds a one-line colour key and a line about the church points.
    Desktop is unchanged. The legend panel itself still opens over the map. */
 (function(){try{
  if(typeof map==='undefined')return;
@@ -19,7 +19,7 @@
  '.ldx .b10bar .ux8row>button{min-height:44px!important;box-shadow:none!important;padding:0 14px!important;font-size:15px!important;flex:0 1 auto}'+
  '.ldx .main.b10on{height:var(--b10H,60vh)!important}'+
  '.ldx .main.b10on .leaflet-top.leaflet-right .leaflet-control-zoom{margin-top:70px;margin-right:8px}'+
- '.ldx .main.b10on .leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;font-size:20px!important}'+
+ '.ldx .main.b10on .leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}'+
  '}';
  document.head.appendChild(st);
  let bar=document.getElementById('b10bar');/* written in index.html since 9 Dec 2026 */
@@ -28,8 +28,8 @@
  let row=null,rowHome=null;
  function grabRow(){if(row)return true;const L=document.getElementById('uxleg');if(!L)return false;const r=L.querySelector(':scope>.ux8row')||L.querySelector(':scope>.uxlegt');if(!r)return false;row=r;rowHome=L;return true}
  function fit(){if(!PH()||bar.hidden){map.invalidateSize();return}
-  const top=mainEl.getBoundingClientRect().top+scrollY,bh=bar.offsetHeight,tb=document.querySelector('.uxtabs'),th=tb&&tb.offsetParent?tb.offsetHeight:0;
-  document.documentElement.style.setProperty('--b10H',Math.max(260,Math.round(Math.min(innerHeight,(window.visualViewport||{}).height||innerHeight)-top-bh-th-150))+'px');map.invalidateSize()}
+  const top=mainEl.getBoundingClientRect().top+scrollY,bh=bar.offsetHeight;
+  document.documentElement.style.setProperty('--b10H',Math.max(260,Math.round(Math.min(innerHeight,(window.visualViewport||{}).height||innerHeight)-top-bh-24))+'px');map.invalidateSize();if(typeof refitHome==='function')refitHome()}
  function place(){const p=PH();grabRow();bar.hidden=!p;mainEl.classList.toggle('b10on',p);
   if(row){if(p&&row.parentNode!==bar)bar.appendChild(row);if(!p&&row.parentNode!==rowHome)rowHome.insertBefore(row,rowHome.firstChild)}
   const mc=map.getContainer(),z=mc.querySelector('.leaflet-control-zoom'),tr=mc.querySelector('.leaflet-top.leaflet-right'),br=mc.querySelector('.leaflet-bottom.leaflet-right');

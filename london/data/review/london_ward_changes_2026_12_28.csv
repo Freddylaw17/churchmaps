@@ -66,7 +66,7 @@ E05009405,Stanley,Kensington and Chelsea,3,4,629,722,22.7,23.1,640,639
 E05011095,Borough & Bankside,Southwark,6,5,611,677,50.6,50.7,330,329
 E05011096,Camberwell Green,Southwark,16,14,518,524,34.4,34.3,547,542
 E05011097,Champion Hill,Southwark,3,3,1003,1046,37.3,37.3,510,507
-E05011098,Chaucer,Southwark,5,6,923,952,48.6,48.4,357,359
+E05011098,Chaucer,Southwark,5,6,923,952,48.6,48.4,357,358
 E05011099,Dulwich Hill,Southwark,6,6,1354,1354,35.6,35.4,532,530
 E05011100,Dulwich Village,Southwark,9,8,922,1040,26.2,27.6,623,611
 E05011101,Dulwich Wood,Southwark,3,2,1484,1827,34.3,38.1,548,497
@@ -188,7 +188,7 @@ E05013527,North Acton,Ealing,1,1,3036,3217,78.4,78.7,32,30
 E05013528,North Greenford,Ealing,1,1,2519,2755,59.1,60.0,224,212
 E05013529,North Hanwell,Ealing,5,4,1411,1455,39.5,39.7,483,480
 E05013530,Northfield,Ealing,3,4,1501,1312,31.7,27.6,576,612
-E05013531,Northolt Mandeville,Ealing,5,5,2076,2076,69.7,69.7,96,103
+E05013531,Northolt Mandeville,Ealing,5,5,2076,2076,69.7,69.7,96,102
 E05013532,Northolt West End,Ealing,2,2,4248,3893,76.3,76.1,42,42
 E05013533,Norwood Green,Ealing,2,2,3072,3192,90.9,91.0,5,5
 E05013534,Perivale,Ealing,6,5,1513,1749,68.8,71.1,111,79
@@ -242,9 +242,9 @@ E05013581,West Drayton,Hillingdon,4,4,1709,1772,61.7,61.7,192,193
 E05013582,Wood End,Hillingdon,3,3,4909,5405,72.1,72.2,73,74
 E05013583,Yeading,Hillingdon,1,1,5285,4621,75.0,75.1,50,52
 E05013584,Yiewsley,Hillingdon,4,3,1842,2239,71.1,73.5,83,61
-E05013585,Alexandra Park,Haringey,1,0,2702,3066,49.5,50.4,346,335
+E05013585,Alexandra Park,Haringey,1,0,2702,3066,49.5,50.4,346,334
 E05013586,Bounds Green,Haringey,4,4,1462,1505,53.3,52.9,290,300
-E05013587,Bruce Castle,Haringey,4,4,926,998,41.0,41.6,461,458
+E05013587,Bruce Castle,Haringey,4,4,926,998,41.0,41.6,461,457
 E05013588,Crouch End,Haringey,4,4,1578,1639,50.8,51.1,325,321
 E05013589,Fortis Green,Haringey,5,4,1460,1792,48.7,52.6,354,303
 E05013590,Harringay,Haringey,6,6,1826,1837,74.2,73.9,57,59
@@ -330,7 +330,7 @@ E05013669,St Pancras & Somers Town,Camden,6,5,1210,1251,73.4,73.4,64,62
 E05013670,South Hampstead,Camden,3,2,1807,2666,51.6,56.2,315,259
 E05013671,West Hampstead,Camden,4,2,1733,2034,69.8,72.3,95,73
 E05013672,Arnos Grove,Enfield,1,1,2733,2678,43.5,43.5,425,427
-E05013673,Bowes,Enfield,5,5,1551,1793,45.5,48.0,398,366
+E05013673,Bowes,Enfield,5,5,1551,1793,45.5,48.0,398,365
 E05013674,Brimsdown,Enfield,1,1,2976,2777,67.4,67.1,126,133
 E05013675,Bullsmoor,Enfield,4,4,1600,1600,49.6,49.1,343,348
 E05013676,Bush Hill Park,Enfield,3,5,1177,872,19.0,13.4,661,680
@@ -442,7 +442,7 @@ E05013781,Heathfield,Richmond upon Thames,3,3,2322,2232,48.2,47.6,363,375
 E05013782,Kew,Richmond upon Thames,4,4,1385,1392,29.1,28.8,600,599
 E05013783,Mortlake & Barnes Common,Richmond upon Thames,4,5,1253,1117,37.8,34.9,507,534
 E05013784,North Richmond,Richmond upon Thames,5,5,1066,1136,35.0,35.7,535,525
-E05013785,St Margarets & North Twickenham,Richmond upon Thames,4,4,1913,1913,36.4,36.1,524,522
+E05013785,St Margarets & North Twickenham,Richmond upon Thames,4,4,1913,1913,36.4,36.1,524,521
 E05013786,South Richmond,Richmond upon Thames,7,7,804,821,17.0,17.0,673,670
 E05013787,South Twickenham,Richmond upon Thames,5,5,1246,1246,21.3,20.5,646,655
 E05013788,Teddington,Richmond upon Thames,5,5,1237,1213,24.2,22.9,633,641
@@ -458,7 +458,7 @@ E05013797,Knightsbridge & Belgravia,Westminster,11,10,802,813,35.8,35.8,531,524
 E05013798,Lancaster Gate,Westminster,4,5,1371,1274,55.2,53.1,265,296
 E05013799,Little Venice,Westminster,3,3,1947,1947,64.6,64.6,165,167
 E05013800,Maida Vale,Westminster,3,3,2087,2152,61.0,61.3,201,203
-E05013801,Marylebone,Westminster,15,16,645,607,34.5,34.2,546,545
+E05013801,Marylebone,Westminster,15,16,645,607,34.5,34.2,546,544
 E05013802,Pimlico North,Westminster,3,3,908,946,35.1,35.1,533,532
 E05013803,Pimlico South,Westminster,2,2,1949,2137,52.0,53.1,311,298
 E05013804,Queen's Park,Westminster,2,2,1481,1559,54.6,55.1,271,267
@@ -472,7 +472,7 @@ E05013811,Cannon Hill,Merton,4,4,1044,1044,19.3,18.7,660,663
 E05013812,Colliers Wood,Merton,4,3,1556,1815,51.3,53.9,318,284
 E05013813,Cricket Green,Merton,8,6,846,1004,29.6,31.5,596,575
 E05013814,Figge's Marsh,Merton,4,4,1329,1365,32.6,32.8,560,562
-E05013815,Graveney,Merton,2,2,1523,1564,44.2,44.2,414,419
+E05013815,Graveney,Merton,2,2,1523,1564,44.2,44.2,414,418
 E05013816,Hillside,Merton,5,6,780,757,13.0,12.6,681,681
 E05013817,Lavender Fields,Merton,2,3,1450,1501,50.7,50.5,327,331
 E05013818,Longthornton,Merton,2,2,1619,1695,40.2,40.8,471,469
@@ -481,7 +481,7 @@ E05013820,Merton Park,Merton,4,4,1137,1148,27.8,27.6,610,610
 E05013821,Pollards Hill,Merton,6,7,963,878,27.5,25.7,615,624
 E05013822,Ravensbury,Merton,2,2,1746,1922,44.8,46.1,409,396
 E05013823,Raynes Park,Merton,6,6,978,973,27.8,27.1,610,615
-E05013824,St Helier,Merton,2,2,1441,1388,39.8,38.1,477,496
+E05013824,St Helier,Merton,2,2,1441,1388,39.8,38.1,477,495
 E05013825,Village,Merton,3,3,1938,1881,31.9,31.0,573,578
 E05013826,Wandle,Merton,1,1,1458,1696,40.2,43.2,470,434
 E05013827,West Barnes,Merton,4,4,1224,1214,31.1,30.1,584,590
@@ -517,7 +517,7 @@ E05013908,Custom House,Newham,9,8,1210,1201,38.8,37.8,497,502
 E05013909,East Ham,Newham,8,7,1436,1520,75.0,75.9,50,45
 E05013910,East Ham South,Newham,5,3,1773,2544,60.5,65.0,205,156
 E05013911,Forest Gate North,Newham,6,6,1236,1337,48.6,49.6,356,343
-E05013912,Forest Gate South,Newham,14,11,863,1005,63.5,65.0,179,157
+E05013912,Forest Gate South,Newham,14,11,863,1005,63.5,65.0,179,156
 E05013913,Green Street East,Newham,2,2,2429,2747,71.3,72.5,79,71
 E05013914,Green Street West,Newham,5,5,1799,1928,69.3,70.2,106,92
 E05013915,Little Ilford,Newham,8,7,1898,2162,69.2,70.9,109,83
@@ -546,7 +546,7 @@ E05013937,Kingston Gate,Kingston upon Thames,5,5,1556,1556,37.5,36.9,509,513
 E05013938,Kingston Town,Kingston upon Thames,11,11,787,809,45.5,45.5,399,403
 E05013939,Motspur Park & Old Malden East,Kingston upon Thames,0,1,2915,2675,43.6,43.2,423,433
 E05013940,New Malden Village,Kingston upon Thames,11,10,732,769,22.1,22.4,644,644
-E05013941,Norbiton,Kingston upon Thames,3,3,1890,1890,65.4,64.9,157,160
+E05013941,Norbiton,Kingston upon Thames,3,3,1890,1890,65.4,64.9,157,159
 E05013942,Old Malden,Kingston upon Thames,1,1,4350,3538,39.9,39.3,476,483
 E05013943,St Mark's & Seething Wells,Kingston upon Thames,3,3,1645,1579,52.2,50.7,303,328
 E05013944,Surbiton Hill,Kingston upon Thames,5,4,1307,1419,43.8,45.1,421,408
@@ -623,7 +623,7 @@ E05014056,Beam,Barking and Dagenham,5,5,608,638,45.2,45.2,404,407
 E05014057,Becontree,Barking and Dagenham,4,6,1395,961,56.9,48.8,250,356
 E05014058,Chadwell Heath,Barking and Dagenham,7,7,1200,1231,57.7,57.7,239,240
 E05014059,Eastbrook & Rush Green,Barking and Dagenham,0,0,5729,5729,60.8,60.9,203,205
-E05014060,Eastbury,Barking and Dagenham,7,5,1149,1364,40.0,43.3,474,431
+E05014060,Eastbury,Barking and Dagenham,7,5,1149,1364,40.0,43.3,474,430
 E05014061,Gascoigne,Barking and Dagenham,2,3,940,1053,66.7,68.0,131,126
 E05014062,Goresbrook,Barking and Dagenham,10,9,677,753,25.0,25.5,628,625
 E05014063,Heath,Barking and Dagenham,0,0,1932,1932,59.4,59.2,220,219
@@ -650,9 +650,9 @@ E05014083,Kidbrooke Park,Greenwich,5,6,1648,1236,38.2,30.7,504,583
 E05014084,Kidbrooke Village & Sutcliffe,Greenwich,4,4,1465,1465,57.9,57.0,237,247
 E05014085,Middle Park & Horn Park,Greenwich,1,1,1678,1678,45.2,44.6,402,413
 E05014086,"Mottingham, Coldharbour & New Eltham",Greenwich,5,5,1142,1156,24.2,24.0,634,635
-E05014087,Plumstead & Glyndon,Greenwich,12,12,933,926,57.3,56.7,244,252
+E05014087,Plumstead & Glyndon,Greenwich,12,12,933,926,57.3,56.7,244,251
 E05014088,Plumstead Common,Greenwich,6,5,1763,1882,42.4,43.0,447,438
-E05014089,Shooters Hill,Greenwich,4,5,1664,1301,36.1,29.4,530,596
+E05014089,Shooters Hill,Greenwich,4,5,1664,1301,36.1,29.4,530,595
 E05014090,Thamesmead Moorings,Greenwich,6,6,727,761,21.6,21.9,645,647
 E05014091,West Thamesmead,Greenwich,2,4,3065,1300,61.4,47.6,196,373
 E05014092,Woolwich Arsenal,Greenwich,10,8,723,903,52.6,54.3,295,277
@@ -663,7 +663,7 @@ E05014096,Brixton North,Lambeth,8,8,798,833,41.6,41.8,457,453
 E05014097,Brixton Rush Common,Lambeth,6,7,1378,1256,36.8,34.2,521,544
 E05014098,Brixton Windrush,Lambeth,4,3,745,856,52.3,53.3,301,293
 E05014099,Clapham Common & Abbeville,Lambeth,2,2,1674,1668,44.0,43.3,418,430
-E05014100,Clapham East,Lambeth,8,7,889,957,38.9,39.2,495,486
+E05014100,Clapham East,Lambeth,8,7,889,957,38.9,39.2,495,485
 E05014101,Clapham Park,Lambeth,4,4,1541,1512,49.8,48.7,336,357
 E05014102,Clapham Town,Lambeth,7,7,976,1041,38.9,39.2,496,484
 E05014103,Gipsy Hill,Lambeth,8,8,937,1016,32.6,33.3,561,554

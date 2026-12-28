@@ -136,13 +136,15 @@ def strict(v, N):
     return out
 
 
-pr = lambda v: rankdata(v) / nW * 100
-rank = lambda v: rankdata(-v, "min")
+# 9 figures are kept before ranking, so wards that tie also tie on processors that round the last digit another way
+nine = lambda v: np.array([float(f"{x:.9g}") for x in np.ravel(v)]).reshape(np.shape(v))
+pr = lambda v: rankdata(nine(v)) / nW * 100
+rank = lambda v: rankdata(-nine(v), "min")
 
 
 def ranges(P):
     w = np.random.default_rng(SEED).dirichlet([4] * 4, 1000)
-    R = np.array([rankdata(-(P @ x)) for x in w])
+    R = np.array([rankdata(-nine(P @ x)) for x in w])
     return np.percentile(R, 5, 0), np.percentile(R, 95, 0)
 
 

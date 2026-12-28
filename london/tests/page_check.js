@@ -128,10 +128,10 @@ const SCAN = () => {
     check(/not published/i.test(line(att.none)) && !EST.test(line(att.none)), 'a church with no published figure shows "not published" and no estimate');
     check(/Reported/i.test(line(att.rep)) && !EST.test(line(att.rep)), 'a church with a published figure shows it as reported');
     check(!EST.test(att.opts) && /Income/i.test(att.main) && !/Attendance/i.test(att.main), 'filters offer no estimated sizes; the main row shows income');
-    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card .close'); c && c.click(); });
 
     console.log(`${name}: a church card starts with what a visitor needs`);
-    const cardOf = async pick => { await page.evaluate(pick); await page.waitForTimeout(700);
+    const cardOf = async pick => { await page.evaluate(pick); await page.waitForTimeout(700); await page.waitForFunction(() => !document.querySelector('#cardwait')); /* the rest of a card comes from its borough file */
       return page.evaluate(() => { const ci = document.querySelector('#card .card-in'), k = [...ci.children], ix = q => k.findIndex(x => x.matches(q)), go = ci.querySelector('.uxgo');
         return {go: ix('.uxgo'), att: ix('.att'), big: ix('.big'), money: k.findIndex(x => x.matches('details') && /^Money/.test(x.querySelector('summary').textContent)), text: go ? go.innerText : '', links: go ? [...go.querySelectorAll('a')].map(a => a.textContent.trim() + '|' + a.href) : [], attH: (ci.querySelector('.att') || {offsetHeight: 0}).offsetHeight}; }); };
     const cA = await cardOf(() => select(TOP.find(d => !d.att && d.website && d.services && /^Worship place/.test(d.ps)).n));
@@ -140,7 +140,7 @@ const SCAN = () => {
     check(cA.attH > 0 && cA.attH < 90, `"attendance not published" is a short line, not a large block (${cA.attH}px)`);
     const cB = await cardOf(() => select(TOP.find(d => /^Not confirmed/.test(d.ps)).n));
     check(/Meeting place not confirmed/.test(cB.text) && !cB.links.some(l => /^Directions/.test(l)), 'a church with no confirmed meeting place says so and offers no directions');
-    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card .close'); c && c.click(); });
 
     console.log(`${name}: "Show them" shows every nearby church`);
     await page.evaluate(() => { S.f = {rk: 'Top 100'}; update(); select(DATA.find(d => /^Southwark Cathedral/.test(d.name)).n); }); await page.waitForTimeout(800);
@@ -149,7 +149,7 @@ const SCAN = () => {
     const nearS = await page.evaluate(() => ({list: document.querySelectorAll('#list .item').length, chips: document.getElementById('chips').innerText, toast: (document.querySelector('.xtoast') || {}).innerText || ''}));
     check(nearN > 0 && nearS.list === nearN + 1, `with another filter on, the list still holds the church and all ${nearN} nearby ones (${nearS.list})`);
     check(/Within 500 m of/.test(nearS.chips) && !/Rank/.test(nearS.chips) && /filters were cleared/.test(nearS.toast), 'the other filter is cleared and a message says so');
-    await page.evaluate(() => { S.near = null; S.f = {}; update(); const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+    await page.evaluate(() => { S.near = null; S.f = {}; update(); const c = document.querySelector('#card .cx, #card .close'); c && c.click(); });
 
     console.log(`${name}: with a filter on, the legend says what the colours count`);
     const sc = await page.evaluate(async () => { const g = () => (document.getElementById('uxscope') || {}).textContent || '', w = () => new Promise(f => setTimeout(f, 250)), col = () => JSON.stringify(WD.slice(0, 40).map(wcol)); const r = {none: g(), c0: col()};
@@ -163,7 +163,7 @@ const SCAN = () => {
     const ex = await page.evaluate(async () => { S.f = {lang: 'Cantonese'}; update(); wardCard(WD.find(x => x.n === 'Old Kent Road').c); await new Promise(f => setTimeout(f, 500));
       const r = await window.LDexport(); const cx = r.canvas.getContext('2d'), d = cx.getImageData(0, 104, 1600, 704).data, seen = new Set(); for (let i = 0; i < d.length; i += 4 * 97) seen.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]);
       const o = {w: r.canvas.width, h: r.canvas.height, text: r.text, colours: seen.size, n: S.rows.length, hash: location.hash, size: r.blob.size, btn: !!document.getElementById('ux12exp'), theme: document.documentElement.dataset.theme || ''};
-      S.f = {}; S.wsel = null; update(); const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); return o; });
+      S.f = {}; S.wsel = null; update(); const c = document.querySelector('#card .cx, #card .close'); c && c.click(); return o; });
     check(ex.btn && ex.w === 1600 && ex.h === 900 && ex.size > 20000 && ex.colours > 8, `the button is there and the picture is 1600 x 900 with a drawn map (${ex.colours} colours sampled)`);
     check(/^Old Kent Road, Southwark ｜ Showing \d+ churches: .*Cantonese ｜ Colour: Church Presence Gap Index.*\(all 4,991 churches\)/.test(ex.text), 'its title names the area, the filter, and that the colours count all 4,991 churches');
     check(/Darker areas have a higher/.test(ex.text) && /Data updated \d+ \w+ \d{4}/.test(ex.text) && /ODbL/.test(ex.text), 'it carries the legend meaning, the data date and the licence');
@@ -182,12 +182,12 @@ const SCAN = () => {
     const c2 = await settle(() => wardCard(WD.find(x => x.ch === x.chc && x.chc > 0).c));
     const unc = {n: uw.n, sum: uw.sum, more: c1.unc, none: c2.unc};
     check(/this ward .+ · middle ward in London .+/.test(c1.ref) && /this ward/.test(c2.ref), 'a ward card gives this ward\'s value beside the London middle value, after the page has settled');
-    check(new RegExp(unc.n + ' more churches are registered in this ward').test(unc.more) && /more than the confirmed ones/.test(unc.more), `a ward card says how many churches have no confirmed place (${unc.n})`);
+    check(new RegExp(unc.n + ' more churches are registered in this ward').test(unc.more) && /more than the known or probable places/.test(unc.more), `a ward card says how many churches have no confirmed place (${unc.n})`);
     check(!/registered in this ward/.test(unc.none), 'a ward where every church is confirmed has no such note');
-    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card .close'); c && c.click(); });
 
     console.log(`${name}: controls`);
-    const row = await page.evaluate(() => { const d = TOP.find(x => x.rank && x.spend3 != null); const e = document.querySelector(`#list .item[data-n="${d.n}"]`) || document.querySelector('#list .item');
+    const row = await page.evaluate(() => { const e = [...document.querySelectorAll('#list .item')].find(x => { const d = TOP.find(t => t.n === x.dataset.n); return d.rank && d.spend3 != null; });
       return {rk: e.querySelector('.rk').innerText, mn: e.querySelector('.mn').innerText, key: (document.getElementById('listkey') || {}).innerText || ''}; });
     check(/rank/i.test(row.rk) && /avg spend\/yr/i.test(row.mn) && /not income or attendance/i.test(row.key), `a list row labels its rank and its £ figure (${row.rk.replace(/\s+/g, ' ')}; ${row.mn.replace(/\s+/g, ' ')})`);
 
@@ -235,7 +235,7 @@ const SCAN = () => {
       const sg = await page.evaluate(() => { const e = document.getElementById('sg9'); return !!e && !e.hidden; });
       if (!sg) errs.push('the search suggestions did not open');
       await page.fill('#q', ''); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
-      for (const f of [() => select(TOP[0].n), () => select(TOP.find(d => d.att).n), () => select(TOP.find(d => !d.att).n), () => wardCard(WD.filter(x => x.ch - x.chc > x.chc)[0].c)]) { await page.evaluate(f); await page.waitForTimeout(400); add(await page.evaluate(SCAN)); }
+      for (const f of [() => select(TOP[0].n), () => select(TOP.find(d => d.att).n), () => select(TOP.find(d => !d.att).n), () => wardCard(WD.filter(x => x.ch - x.chc > x.chc)[0].c)]) { await page.evaluate(f); await page.waitForTimeout(400); await page.waitForFunction(() => !document.querySelector('#cardwait')); add(await page.evaluate(SCAN)); }
       for (const v of ['#vFind', '#vTable', '#vAbout']) { await page.click(v); await page.waitForTimeout(500); add(await page.evaluate(SCAN)); }
     } catch (e) { errs.push(String(e.message).split('\n')[0]); }
     const list = Object.entries(bad).map(([k, v]) => `${v.t} (${v.cr} to 1, ${k.split(' < ')[0]})`);

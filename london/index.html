@@ -1392,7 +1392,49 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 @media (max-width:380px){#b10bar{gap:6px;padding-inline:8px}#b10bar .ux8row{gap:6px!important}#b10bar .ux8row>button:not(.ux12exp){padding:0 9px!important;font-size:14px!important}}
 .ldx .main.b10on{height:var(--b10H,60vh)!important}}</style>
 <style id="uxmain-space">/* room for the main filters box before the UI script fills it (heights measured 9 Dec 2026) */
-.ldx #uxmain:empty{min-height:236px}@media (min-width:412px){.ldx #uxmain:empty{min-height:223px}}@media (min-width:821px){.ldx #uxmain:empty{min-height:170px}}
+.ldx #uxmain:empty{min-height:266px}@media (min-width:380px){.ldx #uxmain:empty{min-height:261px}}@media (min-width:821px){.ldx #uxmain:empty{min-height:174px}}
+</style>
+<style id="map-room">/* 28 Dec 2026: a taller map on a phone, cards as a full-width panel, a one-line colour key, search first, 44 px controls */
+.ckey{font:400 var(--fs-1)/1.3 var(--f-body);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
+.ckey b{font-weight:600}
+.ckey>b,.ckey>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ckr{display:flex;align-items:center;gap:6px;flex:none}.ckr i{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}.ckr u{display:block;width:11px;height:12px;text-decoration:none}
+.ckeyd{display:none}
+.zoomnote{display:none}
+@media (min-width:821px){
+ .ldx .uxleg.uxleg-off>.ckeyd{display:flex!important;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:8px 12px}
+ .ldx .uxleg.uxleg-off{width:auto;max-width:calc(100% - 80px)}
+ .ldx .side>.findbox{border-top:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:820px){
+ .uxzh{display:none!important}
+ .ldx .b10bar{flex-wrap:wrap;gap:4px 8px!important;padding-top:7px!important;padding-bottom:6px!important;min-height:103px!important;align-content:flex-start}
+ .ldx .b10bar .ckey{order:0;flex:1 0 100%;width:100%;height:18px}
+ .ldx .b10bar .ux8row{order:1}
+ .ldx .b10bar .zoomnote{display:block;order:2;flex:1 0 100%;font:400 var(--fs-1)/18px var(--f-body);height:18px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ldx .card{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:auto!important;max-height:56vh!important;max-height:56dvh!important;border-width:1px 0 0!important;border-radius:16px 16px 0 0!important;z-index:950!important;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 24px rgba(16,38,63,.22)!important;overscroll-behavior:contain;animation:cardup .22s ease-out}
+ .ldx .main.uxcard .leaflet-control-zoom{display:block}
+ html:has(.main.uxcard){scroll-padding-bottom:58vh}/* what the keyboard reaches is not left behind the panel */
+ .ldx .card:has(#cardwait){min-height:56vh!important;min-height:56dvh!important}/* full height from the start, so it does not grow when the rest arrives */
+ .ldx .shell:has(.main.uxcard){padding-bottom:56vh}
+}
+/* finger-sized controls on every touch screen; with a mouse, nothing smaller than 36 px */
+.ldx .item .ilb{font-size:12px!important}
+@media (min-width:821px) and (pointer:fine){
+ .ldx .views button,.ldx .uxgrid select,.ldx .xbtn,.ldx .listhead select#sort,.ldx .ux8row>button,.ldx .uxwmoff,.ldx .uxunit button,.ldx .card .close,.ldx .leaflet-control-zoom a,.ldx #colorBy button,.ldx #intro>summary{min-height:36px!important}
+ .ldx .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important}.ldx .card .close,.ldx .uxwmoff{width:36px!important;height:36px!important}
+}
+@media (max-width:820px),(pointer:coarse){
+ .ldx .uxtab,.ldx .findbox input.search,.ldx summary,.ldx details.uxsec>summary,.ldx select,.ldx .uxpre button,.ldx .xbtn,.ldx .listhead select#sort,.ldx .uxgrid select,.ldx .more,.ldx #colorBy button,.ldx .chip,.ldx label.chk,.ldx .uxth,.ldx .uxgo-b,.ldx .uxwmb,.ldx .uxwmoff,.ldx .uxunit button,.ldx .lnk,.ldx .copy,.ldx .reset,.ldx .ux8row>button,.ldx .views button,.ldx .uxcopy,.ldx .wi,.ldx .tile{min-height:44px!important}
+ .ldx .uxgrid select,.ldx .listhead select#sort,.ldx .findbox input.search{height:44px!important}
+ .ldx .cm-home{min-width:44px!important}
+ .ldx .xbtn,.ldx .copy,.ldx .uxwmoff{min-width:44px}
+ .ldx .card .close,.ldx .leaflet-control-zoom a,.ldx .main.b10on .leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important}
+ .ldx .card .close{flex:none;min-height:44px;line-height:1!important;margin-bottom:-54px!important}.ldx .card-in>div:first-child{padding-right:44px}
+ .ldx label.chk{align-items:center}
+ .ldx .ednote a,.ldx .hint a,.ldx .fbk>a,.ldx .card .fbt{display:inline-block!important;padding-block:13px!important}
+}
+@keyframes cardup{from{transform:translateY(40%)}to{transform:none}}
 </style>
 <!-- brand:map --><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Lora:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><style id="cm-map">
 .topbar{background:#1D426F!important;color:#fff!important;border-bottom:0!important}
@@ -1433,7 +1475,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
   <div class="uxhdr">
   <nav class="views" role="tablist" aria-label="View">
     <button id="vMap" role="tab" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Map</button>
-    <button id="vTable" role="tab" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>Compare table</button>
+    <button id="vTable" role="tab" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Compare<span class="lg"> table</span></span></button>
     <button id="vAbout" role="tab" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Method<span class="lg"> and sources</span></span></button>
   </nav>
   <button type="button" class="uxcopy" id="uxcopy">Copy link</button></div>
@@ -1441,6 +1483,9 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 <div class="app">
   <aside class="side">
     <div class="uxtabs" role="group" aria-label="Side panel"><button type="button" class="uxtab" data-p="c">Churches<small>find and list</small></button><button type="button" class="uxtab" data-p="w">Wards<small>colours and index</small></button><button type="button" class="uxtab" data-p="x">Layers<small>transport, housing</small></button></div>
+    <div class="findbox"><div class="findrow"><label class="findlbl" for="q">Find a church</label><button class="reset" id="reset" type="button" hidden>Clear all filters</button></div>
+        <div class="searchwrap"><svg class="sicon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input class="search" id="q" type="search" autocomplete="off" placeholder="Name, pastor, borough, postcode, language…" aria-label="Search churches"><button class="sclear" id="qclear" type="button" aria-label="Clear search" hidden>×</button></div>
+      </div>
     <div class="side-top">
       <details class="filters ldata" id="ldata" open><summary><span>London data: colour the wards</span></summary><div class="fbody">
 <div><label class="lbl" for="wm">Colour the 684 wards by</label><select id="wm"></select></div>
@@ -1457,14 +1502,14 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 <div id="wlang" hidden><label class="lbl" for="wlg">Language</label><select id="wlg"></select><div class="hint" style="margin:4px 0 0">Wards take their borough’s share of speakers. Only churches known to worship in this language are shown.</div></div>
 <div><label class="lbl" for="wunit">Show figures for</label><select id="wunit"><option value="ward">684 wards</option><option value="bor">33 boroughs (residents-weighted)</option></select></div>
 <label class="chk"><input type="checkbox" id="wrob"> Outline the 25 robust wards</label>
-<div><label class="lbl" for="wpts">Church points</label><select id="wpts"><option value="all">All 4,991 church points</option><option value="conf">Confirmed worship places only</option><option value="new">Founded in 2000 or later (54 with a known year)</option><option value="none">Hide church points</option></select></div>
+<div><label class="lbl" for="wpts">Church points</label><select id="wpts"><option value="all">All 4,991 church points</option><option value="conf">Known or probable worship places only</option><option value="new">Founded in 2000 or later (54 with a known year)</option><option value="none">Hide church points</option></select></div>
 <div><label class="lbl" for="wdot">Church dot style</label><select id="wdot"><option value="auto">Automatic: small dark dots when wards are coloured</option><option value="colour">Coloured by the legend (denomination, etc.)</option><option value="small">Small dark dots, sized by rank</option><option value="mono">Larger dark dots, sized by rank</option><option value="faint">Small grey dots</option></select></div>
 <div class="hint" style="margin:0">Point at a ward to see its name. Tap it for its numbers and a button to show its whole borough. <a href="#" onclick="setView('about');return false">How the data and the index are built</a></div>
 </div></details>
 <details class="filters ldata" id="xlay"><summary><span>Map layers: transport, housing, Christian education, satellite</span></summary><div class="fbody">
 <div><label class="lbl" for="xbase">Base map</label><select id="xbase"><option value="plain">Plain</option><option value="sat">Satellite photo</option></select><div class="hint" id="xsatn" style="margin:3px 0 0">Satellite: Esri World Imagery (Maxar, Earthstar Geographics). Sharper from zoom 13. Ward colours turn half see-through.</div></div>
 <div class="fgh">Church access</div>
-<label class="chk"><input type="checkbox" id="xgap"> Homes more than 15 minutes’ walk (1 km) from a confirmed church</label>
+<label class="chk"><input type="checkbox" id="xgap"> Homes more than 15 minutes’ walk (1 km) from a known or probable worship place</label>
 <div class="fgh">Transport</div>
 <label class="chk"><input type="checkbox" id="xlines"> Rail lines: Underground, Elizabeth line, Overground, DLR, Tram</label>
 <div class="fgrid"><div class="fld"><label class="lbl" for="xst">Stations</label><select id="xst"><option value="none">Hide stations</option><option value="all">All 603 stations</option><option>Underground</option><option>Elizabeth line</option><option>London Overground</option><option>DLR</option><option>Tram</option><option>National Rail</option><option value="new">Opened since 2021</option></select></div>
@@ -1492,14 +1537,11 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
       </div></details>
     </div>
     <div class="listwrap" style="display:flex;flex-direction:column;min-height:0;flex:1">
-      <div class="findbox"><div class="findrow"><label class="findlbl" for="q">Find a church</label><button class="reset" id="reset" type="button" hidden>Clear all filters</button></div>
-        <div class="searchwrap"><svg class="sicon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input class="search" id="q" type="search" autocomplete="off" placeholder="Name, pastor, borough, postcode, language…" aria-label="Search churches"><button class="sclear" id="qclear" type="button" aria-label="Clear search" hidden>×</button></div>
-      </div>
       <div class="chips" id="chips" hidden></div>
       <div class="listhead"><span class="count" id="count"></span><span class="xbtns"><button type="button" class="xbtn" data-x="copy" title="Copy the churches in this list (name, address, contacts) to paste into Excel or Google Sheets">Copy list</button><button type="button" class="xbtn" data-x="csv" title="Download the churches in this list as a CSV file">CSV</button></span>
         <select id="sort" style="width:auto" aria-label="Sort list">
-          <option value="spend">Sort: rank (3-year average spend)</option><option value="income">Sort: income</option><option value="growth">Sort: 5-year spend growth</option><option value="founded">Sort: oldest first</option><option value="newest">Sort: newest first</option><option value="staff">Sort: employees</option><option value="vols">Sort: volunteers</option><option value="funds">Sort: total funds</option><option value="name">Sort: name A–Z</option>
-        </select><span class="listkey" id="listkey">On each row: <b>rank</b> among London churches by average yearly spend, and that <b>average spend per year</b> (up to 3 years of Charity Commission accounts). It is not income or attendance.</span></div>
+          <option value="name">Sort: name A–Z</option><option value="spend">Sort: rank (3-year average spend)</option><option value="income">Sort: income</option><option value="growth">Sort: 5-year spend growth</option><option value="founded">Sort: oldest first</option><option value="newest">Sort: newest first</option><option value="staff">Sort: employees</option><option value="vols">Sort: volunteers</option><option value="funds">Sort: total funds</option>
+        </select><span class="listkey" id="listkey">In name order. On each row: <b>rank</b> among London churches by average yearly spend, and that <b>average spend per year</b> (up to 3 years of Charity Commission accounts). It is not income or attendance, and says nothing about a church’s importance.</span></div>
       <div class="list" id="list" role="list"></div>
     </div>
   </aside>
@@ -1511,11 +1553,11 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
     <div class="mapcredit"><a href="/" class="cmhome">ChurchMaps</a> · Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a> · <a href='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&amp;entry.548406283=London+%E5%80%AB%E6%95%A6' target='_blank' rel='noopener'>Report a correction</a></div>
     <div class="card" id="card" hidden></div>
   </main>
-  <div class="b10bar" id="b10bar" role="toolbar" aria-label="Map controls" hidden></div>
+  <div class="b10bar" id="b10bar" role="toolbar" aria-label="Map controls" hidden><div class="ckey" id="ckey"></div><div class="zoomnote" id="zoomnote"></div></div>
   <script>/* phone: show the control bar and size the map before first paint, as bar9.js does later, so nothing jumps */
   (function(){try{if(!matchMedia('(max-width:820px)').matches)return;var B=document.getElementById('b10bar'),M=B.previousElementSibling;B.hidden=false;M.classList.add('b10on');
-  var T=document.querySelector('.uxtabs'),th=T&&T.offsetParent?T.offsetHeight:0,y=M.getBoundingClientRect().top+scrollY;
-  document.documentElement.style.setProperty('--b10H',Math.max(260,Math.round(Math.min(innerHeight,(window.visualViewport||{}).height||innerHeight)-y-B.offsetHeight-th-150))+'px')}catch(e){}})()</script>
+  var y=M.getBoundingClientRect().top+scrollY;
+  document.documentElement.style.setProperty('--b10H',Math.max(260,Math.round(Math.min(innerHeight,(window.visualViewport||{}).height||innerHeight)-y-B.offsetHeight-24))+'px')}catch(e){}})()</script>
 </div>
 <section class="about" id="aboutView" hidden><div class="about-in" id="aboutIn"></div></section>
 </div>
@@ -1539,7 +1581,7 @@ const CATH=[];
 const $=s=>document.querySelector(s);
 const NF_GB=new Intl.NumberFormat('en-GB');/* one formatter, made once: toLocaleString('en-GB') builds a new one on every call (9 Dec 2026) */
 const fmt=n=>n==null?'–':'£'+NF_GB.format(Math.round(n));
-const fmtM=n=>n==null?'–':(n>=1e6?'£'+(n/1e6).toFixed(n>=1e7?0:1)+'m':'£'+Math.round(n/1e3)+'k');
+const fmtM=n=>n==null?'–':n>0&&n<500?'under £1k':(n>=1e6?'£'+(n/1e6).toFixed(n>=1e7?0:1)+'m':'£'+Math.round(n/1e3)+'k');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const PAL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8','--c9','--c10','--c11'];
@@ -1555,7 +1597,7 @@ const VS=['Registered charity','Verified in an official list','Partly verified',
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`.,()]/g,'').replace(/\bsaint\b/g,'st').replace(/&/g,' and ');
 const TOP=DATA;
 TOP.forEach(d=>{
-  const h=d.history||[]; d.growth=(h.length>=2&&h[0].spend>0)?(h[h.length-1].spend/h[0].spend-1):null;
+  d.growth=d.growth??null;/* worked out by scripts/build.py from the accounts, which load with the card */
   d.giving=(d.inc_donations!=null&&(d.pb_total||d.income)>0)?d.inc_donations/(d.pb_total||d.income):null;
   d.era=d.founded==null?'Unknown':(ERAS.find(e=>d.founded>=e[1]&&d.founded<=e[2])||['Unknown'])[0];
   d.band=d.scope===NOACC?NOACC:!d.spend?ZERO:(BANDS.find(b=>d.spend>=b[1]&&d.spend<b[2])||[ZERO])[0];
@@ -1613,10 +1655,15 @@ function fhCalc(d){const h=(d.history||[]).filter(x=>x.income!=null&&x.spend!=nu
  const res=d.reserves!=null&&aS>0?d.reserves/(aS/12):null;const unr=d.funds_unrestricted!=null&&aS>0?d.funds_unrestricted/(aS/12):null;
  let dsh=null,dn=0;if(d.don_hist){const v=d.don_hist.filter(x=>x[2]>0);if(v.length){dsh=v.reduce((s,x)=>s+x[1]/x[2],0)/v.length;dn=v.length}}
  return {n,aI,aS,aR,m,def,cagr,cv,res,unr,dsh,dn,y0:h[0].fy.slice(0,4),y1:h[n-1].fy.slice(0,4)}}
-TOP.forEach(d=>{d.fh=fhCalc(d);d.fhb=!d.fh||d.fh.m==null?(d.src==='cc'?'Not enough accounts history':NOACC):(FHB.find(b=>d.fh.m>=b[1]&&d.fh.m<b[2])||FHB[2])[0]});
+TOP.forEach(d=>{d.fh=null;d.fhb=d.fhb||NOACC});/* fhb and FHPEER come ready from scripts/build.py */
+/* The rest of a church record (accounts history, contacts, notes) loads from data/js/church/<borough>.js when a card there is opened (28 Dec 2026) */
+const CARDS={};
+window.LDD=function(b,k,w,r){const by=new Map(LDU(k,w,r).map(x=>[x.n,x]));TOP.forEach(d=>{const x=by.get(d.n);if(!x)return;['acc_by','remark','pastor_email','email','phone','website'].forEach(f=>{if(d[f]===1)delete d[f]});Object.assign(d,x);d._full=true;d.fh=fhCalc(d)})};
+const boroughFile=d=>d.borough.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function loadCards(b){return CARDS[b]||(CARDS[b]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/js/church/'+b+'.js?v='+DETV;s.onload=()=>{TOP.forEach(d=>{if(boroughFile(d)===b)d._full=true});ok()};s.onerror=()=>{delete CARDS[b];s.remove();no(new Error('not loaded'))};document.head.appendChild(s)}))}
+const loadAllCards=rows=>Promise.all([...new Set(rows.filter(d=>!d._full).map(boroughFile))].map(loadCards));
 COLORS.fh={label:'Five-year result: surplus or deficit',key:d=>d.fhb,cats:[...FHB.map(b=>b[0]),'Not enough accounts history',NOACC]};
 CAT_COL.fh=['--c7','--c13','--c10','--c12','--c3','--c17','--muted'];
-const FHPEER=(()=>{const g={};TOP.forEach(d=>{if(d.fh&&d.fh.n>=3&&d.fh.m!=null&&d.band)(g[d.band]=g[d.band]||[]).push(d.fh)});const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null};const o={};Object.entries(g).forEach(([b,a])=>o[b]={n:a.length,m:med(a.map(x=>x.m)),res:med(a.map(x=>x.res)),rn:a.filter(x=>x.res!=null).length,dsh:med(a.map(x=>x.dsh))});return o})();
 function fhRow(lbl,val,pct,col,note){return `<div class="fhr"><div class="fhl">${lbl}</div><div class="fhb"><i style="width:${Math.max(0,Math.min(100,pct)).toFixed(1)}%;background:${col}"></i></div><div class="fhv">${val}</div>${note?`<div class="fhn">${note}</div>`:''}</div>`}
 function fhealth(d){const f=d.fh;if(!f)return '';const mx=Math.max(f.aI,f.aS)||1;const P=x=>Math.round(x*100)+'%';
  const sg=f.aR>=0?'+':'−',rc=f.m==null?'var(--muted)':f.m>=.02?'var(--pos)':f.m<=-.02?'var(--neg)':'var(--muted)';
@@ -1634,7 +1681,7 @@ function fhealth(d){const f=d.fh;if(!f)return '';const mx=Math.max(f.aI,f.aS)||1
  <div class="fhcs">${chips.join('')}</div>${peer}<div class="src">From the Charity Commission register (accounts to 2025). A guide for conversation, not an audit: large one-off gifts, building projects and grants can swing a single year.</div></div>`}
 
 let CCACHE={};function colorOf(mode,cat){const key=mode+'|'+cat;if(key in CCACHE)return CCACHE[key];const c=COLORS[mode].cats;const i=c.indexOf(cat);const p=CAT_COL[mode]||PAL;return CCACHE[key]=cssv(p[i%p.length]||'--c10')}
-const S={q:'',rk:'',den:'',bor:'',era:'',spend:'',fund:'',scopes:new Set(),color:'denom',hidden:new Set(),sort:'spend',sel:null,view:'map',legOpen:false,lim:400};try{S.legOpen=localStorage.getItem('clLegend')==='1'}catch(e){}
+const S={q:'',rk:'',den:'',bor:'',era:'',spend:'',fund:'',scopes:new Set(),color:'denom',hidden:new Set(),sort:'name',sel:null,view:'map',legOpen:false,lim:400};try{S.legOpen=localStorage.getItem('clLegend')==='1'}catch(e){}
 try{const v=localStorage.getItem('clColor');if(v&&COLORS[v])S.color=v}catch(e){}
 // ---- Filters: every filter is derived from a field in the data ----
 const BOR_SUB={'Camden':'Central','City of London':'Central','Islington':'Central','Kensington and Chelsea':'Central','Lambeth':'Central','Southwark':'Central','Westminster':'Central','Barking and Dagenham':'East','Bexley':'East','Greenwich':'East','Hackney':'East','Havering':'East','Lewisham':'East','Newham':'East','Redbridge':'East','Tower Hamlets':'East','Waltham Forest':'East','Barnet':'North','Enfield':'North','Haringey':'North','Bromley':'South','Croydon':'South','Kingston upon Thames':'South','Merton':'South','Richmond upon Thames':'South','Sutton':'South','Wandsworth':'South','Brent':'West','Ealing':'West','Hammersmith and Fulham':'West','Harrow':'West','Hillingdon':'West','Hounslow':'West'};
@@ -1750,7 +1797,9 @@ function match(d,skipScope){
   if(skipScope){const sv=S.scopes;S.scopes=new Set();const r=passBase(d);S.scopes=sv;if(!r)return false}else if(!passBase(d))return false;
   return failsOf(d).length===0;
 }
-const SORTS={spend:(a,b)=>(a.rank??1e9)-(b.rank??1e9)||(b.spend3??b.spend??-1)-(a.spend3??a.spend??-1)||a.name.localeCompare(b.name),income:(a,b)=>(b.income??-1)-(a.income??-1),growth:(a,b)=>(b.growth??-9)-(a.growth??-9),founded:(a,b)=>(a.founded??9999)-(b.founded??9999),newest:(a,b)=>(b.founded??-9999)-(a.founded??-9999),staff:(a,b)=>(b.employees??-1)-(a.employees??-1),vols:(a,b)=>(b.volunteers??-1)-(a.volunteers??-1),funds:(a,b)=>(b.funds_total??-1)-(a.funds_total??-1),name:(a,b)=>a.name.localeCompare(b.name)};
+/* A to Z by the first letter or number: quotes, brackets and lost characters at the start are skipped, and numbers come after Z */
+const NAMES=new Intl.Collator('en-GB',{numeric:true});TOP.forEach(d=>{const t=d.name.replace(/^[^\p{L}\p{N}]+/u,'')||d.name;d._az=/^\p{L}/u.test(t)?t:'\uffff'+t});
+const SORTS={spend:(a,b)=>(a.rank??1e9)-(b.rank??1e9)||(b.spend3??b.spend??-1)-(a.spend3??a.spend??-1)||a.name.localeCompare(b.name),income:(a,b)=>(b.income??-1)-(a.income??-1),growth:(a,b)=>(b.growth??-9)-(a.growth??-9),founded:(a,b)=>(a.founded??9999)-(b.founded??9999),newest:(a,b)=>(b.founded??-9999)-(a.founded??-9999),staff:(a,b)=>(b.employees??-1)-(a.employees??-1),vols:(a,b)=>(b.volunteers??-1)-(a.volunteers??-1),funds:(a,b)=>(b.funds_total??-1)-(a.funds_total??-1),name:(a,b)=>NAMES.compare(a._az,b._az)};
 const shapeCls=s=>s==='Multi-site'?'m':s==='National body'?'n':s===NOACC?'x':'';
 function renderTiles(){
   $('#tiles').innerHTML=SCOPES.map(([k,lab,c])=>{const n=TOP.filter(d=>d.scope===k&&match(d,true)).length;return `<button class="tile" data-s="${k}" aria-pressed="${S.scopes.has(k)}"><b>${n}</b><span><i class="shape ${c}"></i>${lab}</span></button>`}).join('');
@@ -1767,11 +1816,27 @@ function renderList(rows){
 const map=L.map('map',{zoomControl:true,attributionControl:false,zoomSnap:.25,minZoom:9,maxZoom:17,preferCanvas:false}).setView([51.505,-0.11],10.25);
 map.zoomControl.setPosition('bottomright');map.createPane('dots').style.zIndex=450;const CANV=L.canvas({pane:'dots',padding:.3,tolerance:4});
 const labels=L.layerGroup();
-const bLayer=L.geoJSON(GEO,{style:()=>({color:cssv('--land-line'),weight:1.2,fillColor:cssv('--land'),fillOpacity:1}),onEachFeature:(f,l)=>{l.on('click',()=>{window._bk=Date.now();S.f.bor=S.f.bor===f.properties.name?'':f.properties.name;update();setTimeout(()=>{map.invalidateSize();if(S.f.bor)map.fitBounds(l.getBounds(),{padding:[20,20],maxZoom:13});else map.fitBounds(bLayer.getBounds(),{padding:[10,10]})},60)});l.on('mouseover',()=>l.setStyle({fillColor:cssv('--land-hover')}));l.on('mouseout',()=>l.setStyle({fillColor:cssv('--land')}));
+const bLayer=L.geoJSON(GEO,{style:()=>({color:cssv('--land-line'),weight:1.2,fillColor:cssv('--land'),fillOpacity:1}),onEachFeature:(f,l)=>{l.on('click',()=>{window._bk=Date.now();S.f.bor=S.f.bor===f.properties.name?'':f.properties.name;update();setTimeout(()=>{map.invalidateSize();if(S.f.bor)fitClear(l.getBounds(),{pad:20,maxZoom:13});else homeFit()},60)});l.on('mouseover',()=>l.setStyle({fillColor:cssv('--land-hover')}));l.on('mouseout',()=>l.setStyle({fillColor:cssv('--land')}));
   const c=l.getBounds().getCenter();L.marker(c,{interactive:false,icon:L.divIcon({className:'blabel',html:esc(f.properties.name.replace(' and ',' & ').replace('Kensington & Chelsea','Kensington')),iconSize:[90,12]})}).addTo(labels)}});
 bLayer.addTo(map);labels.addTo(map);
-map.fitBounds(bLayer.getBounds(),{padding:[10,10]});
-function syncLabels(){if(map.getZoom()>=10.5){if(!map.hasLayer(labels))labels.addTo(map)}else labels.remove()}
+/* Fit an area into the part of the map that no panel covers. homeFit() shows all of London; it runs again when a panel
+   opens, closes or changes size, as long as the reader has not moved the map since (28 Dec 2026). */
+let atHome=false,fitting=false;
+function fitClear(b,o){o=o||{};const p=o.pad??10,sz=map.getSize(),mr=map.getContainer().getBoundingClientRect();let ways=[[[p,p],[p,p]]];
+  if(!matchMedia('(max-width:820px)').matches){const box=q=>{const e=document.querySelector(q);if(!e||!e.getClientRects().length)return null;const c=e.getBoundingClientRect();return c.width&&c.height?c:null};
+    const l=box('#uxleg:not(.uxleg-off)'),z=box('.uxzh'),top=z?Math.max(p,z.bottom-mr.top+6):p;ways=[[[p,top],[p,p]]];
+    if(l){const beside=l.right-mr.left+8,above=mr.bottom-l.top+8;ways=[];if(sz.x-beside-p>240)ways.push([[beside,top],[p,p]]);if(sz.y-above-top>240)ways.push([[p,top],[p,above]]);if(o.home){const x=clearLeft(b,{right:l.right-mr.left,top:l.top-mr.top},top,p,beside);if(x!=null)ways.push([[x,top],[p,p]])}if(!ways.length)ways=[[[p,top],[p,p]]]}}
+  const zoom=w=>map.getBoundsZoom(b,false,L.point(w[0]).add(w[1]));const w=ways.reduce((a,c)=>zoom(c)>zoom(a)?c:a);
+  map.fitBounds(b,{paddingTopLeft:w[0],paddingBottomRight:w[1],...(o.maxZoom?{maxZoom:o.maxZoom}:{}),...(o.animate===false?{animate:false}:{})})}
+const EDGE=[];bLayer.eachLayer(l=>{const f=a=>a.forEach(x=>Array.isArray(x)?f(x):EDGE.push(x));f(l.getLatLngs())});
+/* London's outline leaves an empty corner at the lower left, so the legend may sit inside its box as long as it covers no borough */
+function clearLeft(b,box,top,p,most){const sz=map.getSize();for(let x=p;x<most;x+=16){const z=map.getBoundsZoom(b,false,L.point(x+p,top+p)),nw=map.project(b.getNorthWest(),z),se=map.project(b.getSouthEast(),z);
+  const ox=(x+sz.x-p)/2-(nw.x+se.x)/2,oy=(top+sz.y-p)/2-(nw.y+se.y)/2;if(!EDGE.some(e=>{const q=map.project(e,z);return q.x+ox<box.right+8&&q.y+oy>box.top-8}))return x}return null}
+function homeFit(){fitting=true;try{fitClear(bLayer.getBounds(),{animate:false,home:true})}finally{fitting=false}atHome=true}
+function refitHome(){if(atHome)homeFit()}
+map.on('movestart zoomstart',()=>{if(!fitting)atHome=false});
+homeFit();
+function syncLabels(){if(map.getZoom()>=(innerWidth>820?10:10.5)){if(!map.hasLayer(labels))labels.addTo(map)}else labels.remove()}
 map.on('zoomend',syncLabels);syncLabels();
 const mk=L.layerGroup().addTo(map);
 const rad=d=>wScale(rad0(d));const rad0=d=>{const k=d.rank||(d.scope==='National body'?51:99999);return k<=10?16:k<=50?12:k<=100?9.5:k<=250?7.5:k<=500?6:k<=1000?4.5:3.6};
@@ -1839,13 +1904,16 @@ function copyBtn(v){return v?`<button class="copy" data-copy="${esc(v)}">Copy</b
 function link(u){if(!u)return '';const h=u.startsWith('http')?u:'https://'+u;return `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`}
 const FB_FORM='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform';
 function fbUrl(id,name){const e=encodeURIComponent;let u=FB_FORM+'?usp=pp_url&entry.548406283='+e('London 倫敦');if(id)u+='&entry.1441570265='+e(id)+'&entry.1167848096='+e(name||'');return esc(u)}
+/* the rest of the record has arrived: draw the same card again, without moving the map or redrawing the list */
+function refill(n){if(S.sel!==n||$('#card').hidden)return;const f=$('#card').contains(document.activeElement);S.refill=true;try{select(n,false)}finally{S.refill=false}if(f){const c=$('#card .close');if(c)c.focus({preventScroll:true})}}
 function select(n,fly=true){
   let d=DATA.find(x=>x.n===n);if(!d&&(d=DATA.find(x=>(x.merged_ids||[]).includes(n))))n=d.n;S.sel=n;if(!d){$('#card').hidden=true;return}
   try{history.replaceState(null,'','#c'+encodeURIComponent(n))}catch(e){}
   const col=colorOf(S.color,COLORS[S.color].key(d));
   const giving=d.giving!=null?Math.round(d.giving*100)+'%':'–';
   const fy=d.founded?((d.founded<1000?'c. ':'')+d.founded):'Not yet verified';
-  $('#card').innerHTML=`<button class="close" aria-label="Close details">✕</button><div class="card-in">
+  if(!d._full)loadCards(boroughFile(d)).then(()=>refill(n),()=>{const w=$('#cardwait');if(w&&S.sel===n){w.innerHTML='The rest of this record did not load. <button type="button" class="reset">Try again</button>';w.querySelector('button').onclick=()=>select(n,false)}});
+  $('#card').innerHTML=!d._full?`<button class="close" aria-label="Close details">✕</button><div class="card-in"><div><span class="tag"><i class="shape ${shapeCls(d.scope)}" style="color:${col}"></i>${esc(d.scope)}${d.rank?` · #${d.rank}`:''}</span><h2${d.hx?' class="hx"':''}>${d.hx?HXF.replace('width="13" height="13"','width="20" height="20"'):''}${esc(d.name)}</h2></div>${attline(d)}<div class="src" id="cardwait" role="status">Loading the rest of this record…</div></div>`:`<button class="close" aria-label="Close details">✕</button><div class="card-in">
    <div><span class="tag"><i class="shape ${shapeCls(d.scope)}" style="color:${col}"></i>${esc(d.scope)}${d.rank?` · #${d.rank}`:''}</span> <a class="fbt" href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Suggest a correction</a>
    <h2${d.hx?' class="hx"':''}>${d.hx?HXF.replace('width="13" height="13"','width="20" height="20"'):''}${esc(d.name)}</h2><div class="legal">${d.src==='cc'?`${esc(d.legal_name)} · Charity no. ${esc(d.n)}`:d.src==='rc'?esc((d.legal_name?d.legal_name+' · ':'')+(d.denomination||'')+(d.deanery?' · '+d.deanery+' deanery':'')):d.src==='acny'?'From A Church Near You, the Church of England directory'+(d.benefice?' · '+esc(d.benefice):''):d.src==='cn'?'From the UK Chinese church directory'+(d.name_zh?' · '+esc(d.name_zh):''):'From OpenStreetMap · '+link(d.osm_url).replace(/>[^<]+</,'>view the map entry<')}${d.rank1000&&d.rank1000!==d.rank?` · #${d.rank1000} in the top 1000 index`:''}</div></div>
    ${d.hx?`<div class="hxnote"><b>${HXF}Outside historic Christian orthodoxy (${esc(d.hx.level.toLowerCase())})</b><br>${esc(d.hx.basis)}${d.hx.src?' · '+link(d.hx.src).replace(/>[^<]+</,'>Source<'):''}<br><span class="src">Test used: does not affirm the Trinity as in the Nicene Creed. See Method.</span></div>`:''}
@@ -1874,7 +1942,7 @@ function select(n,fly=true){
    ${d.uncertain?`<div class="sec"><h3>Still to check</h3><div class="src">${esc(d.uncertain)}</div></div>`:''}
    <div class="fbk"><a href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Suggest a correction or add information</a><span>Something wrong or missing on this card? Tell us. No sign-in needed.</span></div>
   </div>`;
-  $('#card').hidden=false;$('#card').scrollTop=0;
+  $('#card').hidden=false;$('#card').scrollTop=0;if(S.refill)return;
   if(fly&&S.view==='map')map.flyTo(d._ll||[d.lat,d.lon],Math.max(map.getZoom(),13),{duration:.6});
   S.keepLim=true;update(false);
 }
@@ -1889,7 +1957,10 @@ function renderTable(rows){
 const XCOLS=[['Rank',d=>d.rank??d.rb],['Church',d=>d.name],['Record from',d=>d.srcl],['Verification',d=>d.vs||''],['Accounts filed by',d=>d.acc_by?d.acc_by.name+' ('+d.acc_by.n+')':''],['Accounts note',d=>d.acc_by?d.acc_by.why:(d.acc_note||'')],['Verification notes',d=>(d.vn||[]).join(' ')],['Charity no.',d=>d.src==='cc'?d.n:''],['Annual spend',d=>d.spend??''],['Denomination group',d=>d.dg],['Sub-tradition',d=>d.subt||''],['Address',d=>d.address],['Postcode',d=>d.postcode],['Borough',d=>d.borough],['Website',d=>d.website],['Phone',d=>d.phone],['Email',d=>d.email],['Lead minister',d=>d.pastor],['Legal name',d=>d.legal_name||''],['Denomination (stated)',d=>d.denomination||''],['Founded',d=>d.founded??''],['Registered as a charity',d=>d.reg_date||''],['Annual income',d=>d.income??''],['Employees',d=>d.employees??''],['Volunteers',d=>d.volunteers??''],['Total funds',d=>d.funds_total??''],['Sunday services',d=>d.services||''],['Worship languages',d=>d.lgs||''],['Account type',d=>d.scope||''],['Ward',d=>d.wn||''],['Ward code',d=>d.wc||''],['Map point check',d=>d.ps||''],['Ward: Church Presence Gap Index',d=>d._widx??''],['Ward: index rank (of 684)',d=>d._wrk??''],['Ward: Christian % 2021',d=>d._wchr??''],['Ward: Christian % 2001',d=>d._wchr01??''],['Ward: not Christian %',d=>d._wnon??''],['Ward: deprivation (IMD 2025)',d=>d._wimd??''],['Ward: non-Christians per church within 15-min walk',d=>d._wwg??''],['Ward: growth to 2036 %',d=>d._wgr??'']];
 function xrows(){return (S.rows||[]).map(d=>XCOLS.map(c=>{const v=c[1](d);return v==null?'':String(v).replace(/\s+/g,' ').trim()}))}
 function xtoast(m){const e=document.createElement('div');e.className='xtoast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
-document.addEventListener('click',async ev=>{const b=ev.target.closest('.xbtn');if(!b)return;const R=xrows(),n=R.length,lbl=n===1?'1 church':n.toLocaleString()+' churches';
+document.addEventListener('click',async ev=>{const b=ev.target.closest('.xbtn');if(!b||!b.dataset.x)return;
+ if((S.rows||[]).some(d=>!d._full)){const t=performance.now();b.disabled=true;try{await loadAllCards(S.rows)}catch(e){xtoast('Some of the data did not load. Please try again.');return}finally{b.disabled=false}
+  if(b.dataset.x==='copy'&&performance.now()-t>900){xtoast('The full records have loaded. Press Copy list once more.');return}}
+ const R=xrows(),n=R.length,lbl=n===1?'1 church':n.toLocaleString()+' churches';
  if(b.dataset.x==='copy'){const txt=[XCOLS.map(c=>c[0]),...R].map(r=>r.join('\t')).join('\n');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}
   xtoast(ok?`Copied ${lbl}. Paste into Excel or Google Sheets.`:'Copy was blocked by the browser. Use CSV instead.')}
@@ -1906,7 +1977,7 @@ function update(redrawMap=true){
   if(redrawMap||true)renderMap(rows);
   if(S.view==='table'){renderTable(rows);$('#tcount').textContent=rows.length===TOP.length?`All ${TOP.length.toLocaleString()} churches`:`${rows.length.toLocaleString()} of ${TOP.length.toLocaleString()} churches`}
 }
-$('#borback').onclick=()=>{S.f.bor='';update();setTimeout(()=>{map.invalidateSize();map.fitBounds(bLayer.getBounds(),{padding:[10,10]})},60)};
+$('#borback').onclick=()=>{S.f.bor='';update();setTimeout(()=>{map.invalidateSize();homeFit()},60)};
 $('#about')&&0;
 $('#aboutIn').innerHTML='<p><a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></p>'+(META.about||'');
 document.addEventListener('click',e=>{
@@ -1964,11 +2035,11 @@ const WM={
  oth:{short:'other religion %',g:'Interfaith context: friendship and dialogue',label:'Another religion (Muslim, Hindu, Sikh, Jewish, Buddhist, other), %',key:w=>w.oth,f:pc,src:'Census 2021, TS030. Shown as a context for friendship and interfaith dialogue, not as a gap or a need.'},
  mus:{short:'Muslim %',g:'Interfaith context: friendship and dialogue',label:'Muslim, %',key:w=>w.mus,f:pc,src:'Census 2021, TS030. A context for friendship and interfaith dialogue.'},
  hin:{short:'Hindu %',g:'Interfaith context: friendship and dialogue',label:'Hindu, %',key:w=>w.hin,f:pc,src:'Census 2021, TS030. A context for friendship and interfaith dialogue.'},
- wg:{hi:1,short:'people per church nearby',g:'Churches',label:'Non-Christians per church within a 15-minute walk',key:w=>w.wg,f:fmtN,src:'Two-step floating catchment (2SFCA): confirmed church points, 1 km straight line (about 15 minutes’ walk), Gaussian distance decay, LSOA population. See Method.'},
- reach:{hi:0,short:'churches nearby',g:'Churches',label:'Confirmed churches within 1 km of the average resident',key:w=>w.reach,f:v=>v.toFixed(1),src:'Count of confirmed church points within 1 km of each LSOA, population-weighted to wards'},
- npc:{hi:1,short:'people per church (old)',g:'Churches',label:'Non-Christians per confirmed church inside the ward boundary (old measure)',key:w=>w.npc,f:fmtN,src:'The measure used before 25 November 2026. Kept for comparison: it ignores churches just across a ward boundary.'},
+ wg:{hi:1,short:'people per church nearby',g:'Churches',label:'Non-Christians per church within a 15-minute walk',key:w=>w.wg,f:fmtN,src:'Two-step floating catchment (2SFCA): known or probable worship places, 1 km straight line (about 15 minutes’ walk), Gaussian distance decay, LSOA population. See Method.'},
+ reach:{hi:0,short:'churches nearby',g:'Churches',label:'Known or probable worship places within 1 km of the average resident',key:w=>w.reach,f:v=>v.toFixed(1),src:'Count of known or probable worship places within 1 km of each LSOA, population-weighted to wards'},
+ npc:{hi:1,short:'people per church (old)',g:'Churches',label:'Non-Christians per known or probable worship place inside the ward boundary (old measure)',key:w=>w.npc,f:fmtN,src:'The measure used before 25 November 2026. Kept for comparison: it ignores churches just across a ward boundary.'},
  lang:{short:'language share',g:'Language',label:'Language match (pick a language below)',get leg(){return S.lang+' as main language, % of residents (borough)'},key:w=>langV(w.b,S.lang,'pct'),f:v=>v.toFixed(v<1?2:1)+'%',src:'Main language from Census 2021 TS024 (borough level only: ONS does not publish detailed languages for wards). Churches: those in this index known to hold services in the language.'},
- chc:{hi:0,short:'church buildings',g:'Churches',label:'Confirmed church buildings (count)',key:w=>w.chc,f:fmtN,src:'Points in this index confirmed as worship places'},
+ chc:{hi:0,short:'church buildings',g:'Churches',label:'Known or probable worship places (count)',key:w=>w.chc,f:fmtN,src:'Points in this index confirmed as worship places'},
  imd:{hi:1,short:'deprivation',g:'Need',label:'Deprivation score (IMD 2025; higher = more deprived)',key:w=>w.imd,f:v=>v.toFixed(1),src:'English Indices of Deprivation 2025, population-weighted from LSOAs'},
  gr:{hi:1,short:'growth',g:'Growth',label:'Projected population growth, 2021 to 2036',key:w=>w.gr,f:v=>(v>0?'+':'')+v.toFixed(1)+'%',src:'GLA 2024-based housing-led projections (central), ward level'},
  pipek:{hi:1,short:'new homes',g:'Growth',label:'New homes in approved schemes, per 1,000 residents',key:w=>w.pipek,f:v=>v.toFixed(1),src:'Planning London Datahub: approved or started schemes of 10+ homes, decided since 2019'},
@@ -2073,12 +2144,12 @@ function wLegend(on){const el=$('#wlegend');el.hidden=!on;if(!on)return;const m=
   else if(rbm(m)){const b=WB,n=b.length;const lab=i=>i===0?`under ${m.f(b[0])}`:i===n?`${m.f(b[n-1])} or more`:`${m.f(b[i-1])} to ${m.f(b[i])}`;const pal=(S.scheme==='cb'?CBP:RB)[dark()?'d':'l'];items=pal.map((c,k)=>{const i=m.hi?7-k:k;return `<button type="button" class="wi${hlKey('q',i)?' on':''}" aria-pressed="${!!hlKey('q',i)}" data-hl="q:${i}"><i style="background:${c}"></i>${S.scheme==='cb'?'':`<span class="rbn">${RBN[k]}</span>`} ${esc(lab(i))} <span class="nh">${WD.filter(w=>wq(w)===i).length}</span></button>`}).join('')}
   else{const pal=(m.pal||(m.div?DIV:SEQ))[dark()?'d':'l'];const b=WB;const lab=i=>i===0?`under ${m.f(b[0])}`:i===4?`${m.f(b[3])} or more`:`${m.f(b[i-1])} to ${m.f(b[i])}`;items=pal.map((c,i)=>`<button type="button" class="wi${hlKey('q',i)?' on':''}" aria-pressed="${!!hlKey('q',i)}" data-hl="q:${i}"><i style="background:${c}"></i>${esc(lab(i))} <span class="nh">${WD.filter(w=>wq(w)===i).length}</span></button>`).join('')}
   const op=S.wlegOpen;el.classList.toggle('wshut',!op);el.innerHTML=`<button type="button" class="wlt" id="wlt" aria-expanded="${op}"><span>${esc(m.leg||m.label)}</span><span class="chev">${op?'▲ Hide':'▼ Show'}</span></button><div class="wbody"${op?'':' hidden'}><div class="wis">${items}</div><div class="nh">${rbm(m)?(S.scheme==='cb'?'<b>Dark red = highest</b>, pale yellow = lowest. Colour-blind friendly (ColorBrewer YlOrRd). ':'<b>Red = highest</b>, black = lowest. ')+(m.brk8?'Fixed breaks, the same for every year, so maps can be compared.':'Eight equal groups of wards (about 85 each).')+' ':''}${rbm(m)?'':m.div?(m.brk?'Darker red = bigger fall; blue = rose. Breaks: '+m.brk.join(', ').replace(/-/g,'−')+' points.':'Red = Christian share fell; blue = rose.'):m.cat?'':m.brk?'Fixed breaks (30, 40, 50, 60%) shared by 2001, 2011 and 2021, so the three years can be compared directly.':'Five equal groups of wards (quintiles), light to dark.'} ${esc(m.src)}</div><div class="nh"><b>Click a colour</b> to highlight those wards.</div>${hlList()}${S.wrob?'<div class="nh"><i class="robk"></i>Thick outline: robust wards, top 50 under all five weightings</div>':''}</div>`;$('#wlt').onclick=()=>{S.wlegOpen=!S.wlegOpen;try{localStorage.setItem('ldLeg',S.wlegOpen?'1':'0')}catch(e){}wLegend(true)}}
-document.addEventListener('click',e=>{const t=e.target.closest('#wlegend [data-hl]');if(t){const [k,v]=t.dataset.hl.split(':');hlSet(k,k==='l'?v:+v);return}const w=e.target.closest('#wlegend [data-w]');if(w){wardCard(w.dataset.w);const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===w.dataset.w);if(l)map.fitBounds(l.getBounds(),{padding:[60,60],maxZoom:14});return}if(e.target.closest('#hlx')){S.whl=null;wRender()}});
+document.addEventListener('click',e=>{const t=e.target.closest('#wlegend [data-hl]');if(t){const [k,v]=t.dataset.hl.split(':');hlSet(k,k==='l'?v:+v);return}const w=e.target.closest('#wlegend [data-w]');if(w){wardCard(w.dataset.w);const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===w.dataset.w);if(l)fitClear(l.getBounds(),{pad:60,maxZoom:14});return}if(e.target.closest('#hlx')){S.whl=null;wRender()}});
 // ward filter and points filter
 {const _m=match;match=function(d,s){if(S.ward&&d.wc!==S.ward)return false;if(S.pts==='conf'&&!d.pc)return false;if(S.pts==='new'&&!(+d.founded>=2000))return false;if(S.wm==='lang'&&S.view==='map'&&!(d.lg||[]).includes(S.lang))return false;return _m(d,s)}}
 {const _u=update;update=function(...a){_u(...a);wRender()}}
-function wardFilter(c){S.ward=c;update();const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===c);if(l)setTimeout(()=>map.fitBounds(l.getBounds(),{padding:[30,30],maxZoom:15}),60)}
-function borFilter(b){S.ward='';S.f.bor=b;update();const l=b&&bLayer.getLayers().find(x=>x.feature.properties.name===b);setTimeout(()=>{map.invalidateSize();map.fitBounds(l?l.getBounds():bLayer.getBounds(),l?{padding:[20,20],maxZoom:13}:{padding:[10,10]})},60)}
+function wardFilter(c){S.ward=c;update();const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===c);if(l)setTimeout(()=>fitClear(l.getBounds(),{pad:30,maxZoom:15}),60)}
+function borFilter(b){S.ward='';S.f.bor=b;update();const l=b&&bLayer.getLayers().find(x=>x.feature.properties.name===b);setTimeout(()=>{map.invalidateSize();l?fitClear(l.getBounds(),{pad:20,maxZoom:13}):homeFit()},60)}
 function pip(pt,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))c=!c}return c}
 function inGeom(pt,g){const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;return polys.some(p=>pip(pt,p[0])&&!p.slice(1).some(h=>pip(pt,h)))}
 {const _s=select;select=function(...a){window._selT=Date.now();return _s(...a)}}
@@ -2094,8 +2165,8 @@ function wardCard(c){const w=WBY[c];if(!w)return;S.sel=null;S.wsel=c;
   const lisaT=LISA[w.lisa]?LISA[w.lisa][0]:'';
   $('#card').innerHTML=`<button class="close" aria-label="Close details">✕</button><div class="card-in">
   <div><span class="tag">Ward · ${esc(w.b)}</span><h2>${esc(w.n)}</h2><div class="legal">2024 ward boundaries · ${fmtN(w.pop)} residents (Census 2021)</div></div>
-  <div class="big"><div><b>${w.widx.toFixed(1)}</b><span>Church Presence Gap Index · ${rkTxt(w)}</span></div><div><b>${w.chr.toFixed(0)}%</b><span>Christian in 2021 (${pt(w.dchr)} since 2011)</span></div><div><b>${fmtN(w.chc)}</b><span>Confirmed church buildings (${fmtN(w.ch)} points in all)</span></div></div>
-  ${w.ch>w.chc?`<div class="note wunc"><b>Not all counted:</b> ${w.ch-w.chc} more church${w.ch-w.chc===1?' is':'es are'} registered in this ward at a place we could not confirm (often a hired hall or a home). ${w.ch-w.chc>w.chc?'That is more than the confirmed ones, so this ward may have more church presence than the index shows.':'They are not counted in the index.'}</div>`:''}
+  <div class="big"><div><b>${w.widx.toFixed(1)}</b><span>Church Presence Gap Index · ${rkTxt(w)}</span></div><div><b>${w.chr.toFixed(0)}%</b><span>Christian in 2021 (${pt(w.dchr)} since 2011)</span></div><div><b>${fmtN(w.chc)}</b><span>Known or probable worship places (${fmtN(w.ch)} points in all)</span></div></div>
+  ${w.ch>w.chc?`<div class="note wunc"><b>Not all counted:</b> ${w.ch-w.chc} more church${w.ch-w.chc===1?' is':'es are'} registered in this ward at a place we could not confirm (often a hired hall or a home). ${w.ch-w.chc>w.chc?'That is more than the known or probable places, so this ward may have more church presence than the index shows.':'They are not counted in the index.'}</div>`:''}
   ${(()=>{const m=WM[S.wm];if(!m||m.cat||biv())return '';const v=m.key(w);const xs=WD.map(x=>m.key(x)).filter(x=>x!=null&&isFinite(x)).sort((p,q)=>p-q);if(v==null||!xs.length)return '';const md=xs.length%2?xs[(xs.length-1)/2]:(xs[xs.length/2-1]+xs[xs.length/2])/2;
    return `<div class="note wref" id="wref"><b>${esc(m.label)}:</b> this ward <b>${m.f(v)}</b> · middle ward in London <b>${m.f(md)}</b>.${m.src?` <span class="src">${esc(m.src)}</span>`:''}</div>`})()}
   ${biv()?`<div class="note"><b>Compared:</b> ${esc(WM[S.wm].label)}: ${WM[S.wm].key(w)==null?'–':WM[S.wm].f(WM[S.wm].key(w))}; ${esc(WM[S.wm2].label)}: ${WM[S.wm2].key(w)==null?'–':WM[S.wm2].f(WM[S.wm2].key(w))}. This ward is ${esc(bdesc(w))}.</div>`:''}
@@ -2103,7 +2174,7 @@ function wardCard(c){const w=WBY[c];if(!w)return;S.sel=null;S.wsel=c;
   ${w.rob?'<div class="note"><b>Robust:</b> in the top 50 wards under all five weightings tested.</div>':''}${w.lisa&&w.lisa!=='ns'?`<div class="note"><b>Cluster:</b> ${esc(lisaT)}.</div>`:''}
   <div class="sec"><h3>How the index is built for this ward</h3><div class="src">Each measure is turned into a percentile (0 = lowest of 684 wards, 100 = highest), then averaged with the weights.</div>
   <table class="ctab"><colgroup><col><col class="cb"><col class="cn"><col class="cw"></colgroup>${COMP.map(([k,t,f],i)=>`<tr><td>${esc(t())}<div class="src">${f(w)}</div></td><td>${bar(w[k])}</td><td class="num">${w[k].toFixed(0)}</td><td class="num src">× ${Math.round(S.wt[i]/s*100)}%</td></tr>`).join('')}<tr><td><b>Index</b></td><td></td><td class="num"><b>${w.widx.toFixed(1)}</b></td><td></td></tr></table>
-  <div class="src">${w.chc} confirmed church point${w.chc===1?'':'s'} inside the ward; ${w.reach.toFixed(1)} within 1 km of the average resident.${S.cm!=='b'?' Counting '+(S.cm==='n'?'no religion only.':'other religions only.'):''}</div>${w.grb?'<div class="src">Growth uses the borough projection: no ward figure was available.</div>':''}</div>
+  <div class="src">${w.chc} known or probable worship place${w.chc===1?'':'s'} inside the ward; ${w.reach.toFixed(1)} within 1 km of the average resident.${S.cm!=='b'?' Counting '+(S.cm==='n'?'no religion only.':'other religions only.'):''}</div>${w.grb?'<div class="src">Growth uses the borough projection: no ward figure was available.</div>':''}</div>
   <div class="sec"><h3>Faith (Census 2021)</h3>${trend(w)}<dl class="kv"><dt>Christian</dt><dd>${pc(w.chr)} <span class="src">(${pc(w.chr11)} in 2011, ${pc(w.chr01)} in 2001)</span></dd><dt>Number of Christians</dt><dd>${fmtN(w.n01)} → ${fmtN(w.n11)} → ${fmtN(w.n21)} <span class="src">(2001 → 2011 → 2021)</span></dd><dt>No religion</dt><dd>${pc(w.none)} <span class="src">(${pt(w.dnone)} since 2011)</span></dd></dl></div>
   <div class="sec"><h3>Interfaith context: friendship and dialogue</h3><dl class="kv"><dt>Another religion</dt><dd>${pc(w.oth)}</dd><dt>Muslim</dt><dd>${pc(w.mus)}</dd><dt>Hindu</dt><dd>${pc(w.hin)}</dd></dl><div class="src">Neighbours of other faiths are shown as a context for friendship and dialogue, not as a gap or a need.</div></div>
   <div class="sec"><h3>Main languages in ${esc(w.b)} (borough)</h3><table class="ctab"><colgroup><col><col class="cs"><col class="cw"></colgroup><tr><td class="src">Language</td><td class="num src">Speakers</td><td class="num src">Churches</td></tr>${Object.entries(LGB[w.b]||{}).sort((a,b)=>b[1].sp-a[1].sp).slice(0,6).map(([l,r])=>`<tr><td>${esc(l)} <span class="src">${r.pct.toFixed(1)}%</span></td><td class="num">${fmtN(r.sp)}</td><td class="num">${r.nc}</td></tr>`).join('')}</table><div class="src">Speakers: residents aged 3+ whose main language this is (Census 2021 TS024). Churches: in this index and known to worship in it. A 0 often means “not in this index”, not “none exists”.</div></div>
@@ -2137,7 +2208,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#card .close')){S.wse
 function churchWard(){TOP.forEach(d=>{const w=WBY[d.wc];d.lgs=(d.lg||[]).join(', ');if(!w)return;d._widx=+w.widx.toFixed(1);d._wrk=w.wrk;d._wchr=w.chr;d._wchr01=w.chr01;d._wnon=w.nonchr;d._wimd=w.imd;d._wwg=w.wg;d._wgr=w.gr})}
 // ===== ward table =====
 S.tmode='ch';S.wts='wrk';S.wtd=1;
-const WCOLS=()=>[['n','Ward',w=>w.n,0],['b','Borough',w=>w.b,0],['pop','Residents',w=>w.pop,1,fmtN],['wrk','Index rank',w=>w.wrk,1],['rng','Likely rank range',w=>w['lo_'+vk()],1,(v,w)=>eqW()?`${w['lo_'+vk()]}–${w['hi_'+vk()]}`:'–'],['widx','Church Presence Gap Index',w=>w.widx,1,v=>v.toFixed(1)],['rob','Robust top 50',w=>w.rob?1:0,1,v=>v?'Yes':''],['lisa','Cluster',w=>w.lisa,0,v=>v==='ns'?'':v]].concat(Object.entries(WM).filter(([k,m])=>!m.cat&&k!=='idx'&&k!=='lang').map(([k,m])=>[k,m.label,m.key,1,v=>v==null?'–':m.f(v)])).concat([['chc','Confirmed church points',w=>w.chc,1,fmtN],['ch','All church points',w=>w.ch,1,fmtN],['n01','Christians 2001',w=>w.n01,1,fmtN],['n11','Christians 2011',w=>w.n11,1,fmtN],['n21','Christians 2021',w=>w.n21,1,fmtN],['schools','Schools',w=>w.schools,1,fmtN],['cschools','Christian-character schools',w=>w.cschools,1,fmtN],['p21','Population 2021 (GLA)',w=>w.p21,1,fmtN],['p36','Population 2036 (GLA)',w=>w.p36,1,fmtN],['c','Ward code',w=>w.c,0]]);
+const WCOLS=()=>[['n','Ward',w=>w.n,0],['b','Borough',w=>w.b,0],['pop','Residents',w=>w.pop,1,fmtN],['wrk','Index rank',w=>w.wrk,1],['rng','Likely rank range',w=>w['lo_'+vk()],1,(v,w)=>eqW()?`${w['lo_'+vk()]}–${w['hi_'+vk()]}`:'–'],['widx','Church Presence Gap Index',w=>w.widx,1,v=>v.toFixed(1)],['rob','Robust top 50',w=>w.rob?1:0,1,v=>v?'Yes':''],['lisa','Cluster',w=>w.lisa,0,v=>v==='ns'?'':v]].concat(Object.entries(WM).filter(([k,m])=>!m.cat&&k!=='idx'&&k!=='lang').map(([k,m])=>[k,m.label,m.key,1,v=>v==null?'–':m.f(v)])).concat([['chc','Known or probable worship places',w=>w.chc,1,fmtN],['ch','All church points',w=>w.ch,1,fmtN],['n01','Christians 2001',w=>w.n01,1,fmtN],['n11','Christians 2011',w=>w.n11,1,fmtN],['n21','Christians 2021',w=>w.n21,1,fmtN],['schools','Schools',w=>w.schools,1,fmtN],['cschools','Christian-character schools',w=>w.cschools,1,fmtN],['p21','Population 2021 (GLA)',w=>w.p21,1,fmtN],['p36','Population 2036 (GLA)',w=>w.p36,1,fmtN],['c','Ward code',w=>w.c,0]]);
 function wardRows(){let a=WD;if(S.f&&S.f.bor)a=a.filter(w=>w.b===S.f.bor);if(S.whl)a=a.filter(inHL);if(S.q){const q=S.q.toLowerCase();a=a.filter(w=>(w.n+' '+w.b).toLowerCase().includes(q))}return a}
 function renderWardTable(){const C=WCOLS(),c=C.find(x=>x[0]===S.wts)||C[3];const a=[...wardRows()].sort((x,y)=>{const p=c[2](x),q=c[2](y);if(p==null)return 1;if(q==null)return -1;return (typeof p==='string'?p.localeCompare(q):p-q)*S.wtd});
   $('#tbl').innerHTML=`<thead><tr>${C.map(x=>`<th data-wk="${x[0]}" title="${esc(x[1])}" ${S.wts===x[0]?`aria-sort="${S.wtd>0?'ascending':'descending'}"`:''}>${esc(x[1])}${S.wts===x[0]?(S.wtd>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${a.map(w=>`<tr data-w="${w.c}">${C.map(x=>{const v=x[2](w);return `<td class="${x[3]?'num':''}">${esc(x[4]?x[4](v,w):(v??'–'))}</td>`}).join('')}</tr>`).join('')}</tbody>`;
@@ -2145,7 +2216,7 @@ function renderWardTable(){const C=WCOLS(),c=C.find(x=>x[0]===S.wts)||C[3];const
 {const _rt=renderTable;renderTable=function(rows){const hs=document.querySelector('#tableView .tbar>span:last-child');if(hs)hs.textContent=S.tmode==='wd'?'Search (ward or borough name), borough and highlighted map colours apply here. Tap a heading to sort, or a row to open the ward on the map. CSV gives every column.':'Search and filters apply here too. Tap a column heading to sort, or a row to open the church. CSV gives every column, including the ward figures.';document.querySelectorAll('#tmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===S.tmode));if(S.tmode==='wd')return renderWardTable();return _rt(rows)}}
 {const _u2=update;update=function(...a){_u2(...a);if(S.view==='table'&&S.tmode==='wd')renderWardTable()}}
 document.addEventListener('click',e=>{const th=e.target.closest('#tbl th[data-wk]');if(th){const k=th.dataset.wk;if(S.wts===k)S.wtd=-S.wtd;else{S.wts=k;S.wtd=['n','b','wrk','rng','c'].includes(k)?1:-1}renderWardTable();return}
-  const tr=e.target.closest('#tbl tr[data-w]');if(tr){setView('map');wardCard(tr.dataset.w);const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===tr.dataset.w);if(l)setTimeout(()=>map.fitBounds(l.getBounds(),{padding:[60,60],maxZoom:14}),80);return}
+  const tr=e.target.closest('#tbl tr[data-w]');if(tr){setView('map');wardCard(tr.dataset.w);const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===tr.dataset.w);if(l)setTimeout(()=>fitClear(l.getBounds(),{pad:60,maxZoom:14}),80);return}
   const tm=e.target.closest('#tmode button');if(tm){S.tmode=tm.dataset.tm;update()}});
 document.addEventListener('click',async ev=>{const b=ev.target.closest('.xbtn');if(!b||S.tmode!=='wd'||S.view!=='table')return;ev.stopImmediatePropagation();
   const C=WCOLS(),a=wardRows();const R=a.map(w=>C.map(x=>{const v=x[2](w);const t=x[0]==='rng'?(eqW()?w['lo_'+vk()]+'-'+w['hi_'+vk()]:''):x[0]==='rob'?(w.rob?'Yes':''):v;return t==null?'':typeof t==='number'?String(Math.round(t*100)/100):String(t)}));
@@ -2249,8 +2320,8 @@ if(window.LD4){const D4=window.LD4;const N=x=>Number(x).toLocaleString('en-GB');
  const R=D4.R,SRC='GLA 2024-based housing-led population projections, central variant (published August 2026), electoral wards; City of London split by 2021 residents.';
  WM.new41={hi:1,short:'new residents by 2041',g:'Growth',label:'New residents expected, 2021 to 2041',key:w=>w.new41,f:v=>(v>0?'+':'')+N(Math.round(v/10)*10),brk:[0,1000,3000,6000],brk8:[0,500,1000,2000,3000,5000,8000],src:SRC};
  WM.gr41={hi:1,short:'growth to 2041',g:'Growth',label:'Population growth, 2021 to 2041, %',key:w=>w.gr41,f:v=>(v>0?'+':'')+v.toFixed(1)+'%',brk:[0,10,25,50],brk8:[0,5,10,15,25,40,60],src:SRC};
- WM.rpc41={hi:1,short:'residents per church, 2041',g:'Growth',label:'Residents per confirmed church in 2041',key:w=>w.rpc41,f:v=>N(Math.round(v/10)*10),brk:[R,2*R,4*R,8*R].map(Math.round),brk8:[R/2,R,1.5*R,2*R,3*R,5*R,8*R].map(Math.round),src:SRC+' Churches: confirmed worship places on this map inside the ward. Wards with no confirmed church are left grey. London average now: 1 per '+N(R)+' residents.'};
- WM.need41={hi:1,short:'more churches needed',g:'Growth',label:'More churches needed by 2041 to match the London average',key:w=>w.need41,f:v=>N(v),brk:[1,3,6,10],brk8:[1,2,3,5,7,10,15],src:'Projected 2041 residents ÷ '+N(R)+' (London residents per confirmed church in 2021), minus the confirmed churches already in the ward. A rough planning guide: it ignores church size and churches just across a ward boundary.'};
+ WM.rpc41={hi:1,short:'residents per church, 2041',g:'Growth',label:'Residents per known or probable worship place in 2041',key:w=>w.rpc41,f:v=>N(Math.round(v/10)*10),brk:[R,2*R,4*R,8*R].map(Math.round),brk8:[R/2,R,1.5*R,2*R,3*R,5*R,8*R].map(Math.round),src:SRC+' Churches: known or probable worship places on this map inside the ward. Wards with no known or probable worship place are left grey. London average now: 1 per '+N(R)+' residents.'};
+ WM.need41={hi:1,short:'more churches needed',g:'Growth',label:'More churches needed by 2041 to match the London average',key:w=>w.need41,f:v=>N(v),brk:[1,3,6,10],brk8:[1,2,3,5,7,10,15],src:'Projected 2041 residents ÷ '+N(R)+' (London residents per known or probable worship place in 2021), minus the known or probable worship places already in the ward. A rough planning guide: it ignores church size and churches just across a ward boundary.'};
  {const sel=document.querySelector('#wm');if(sel){const og=[...sel.querySelectorAll('optgroup')].find(g=>g.label==='Growth')||[...sel.querySelectorAll('optgroup')].pop()||sel;
   ['new41','gr41','rpc41','need41'].forEach(k=>{if(!sel.querySelector('option[value="'+k+'"]')){const o=document.createElement('option');o.value=k;o.textContent=WM[k].label;og.appendChild(o)}})}}
 }
@@ -2264,7 +2335,7 @@ if(window.LDW){const DW=window.LDW;const N=x=>Number(x).toLocaleString('en-GB');
  const G='Daytime population (Census 2021)',SRC='Census 2021 workplace population (ONS WP001, Nomis), people aged 16+ in work whose workplace is in the ward, from LSOAs on the ONS best-fit lookup to 2024 wards. Census day was 21 March 2021, during lockdown: people working mainly from home are counted at home, so central and office areas are undercounted. ONS adds small random changes to protect privacy, so totals can differ by a few people.';
  WM.wkr={hi:1,short:'people working here',g:G,label:'People working in the ward (workplace population)',key:w=>w.wk,f:v=>N(Math.round(v)),brk:[3500,5000,7500,15000],brk8:[3400,4400,5100,5700,6400,7400,9500],src:SRC};
  WM.wkpr={hi:1,short:'workers per 100 residents',g:G,label:'People working here per 100 residents',key:w=>w.wkpr,f:v=>Math.round(v)+' per 100',brk:[35,45,60,100],brk8:[30,36,41,44,48,55,71],src:SRC+' Residents: Census 2021 usual residents.'};
- WM.dpc={hi:1,short:'residents and workers per church',g:G,label:'Residents plus workers per confirmed church',key:w=>w.dpc,f:v=>N(Math.round(v/10)*10),brk:[3000,4000,6000,10000],brk8:[2300,3100,3800,4400,5000,6300,10100],src:SRC+' Churches: confirmed worship places on this map inside the ward. Wards with no confirmed church are left grey. London: about 3,990 residents and workers per church (2,640 residents per church).'};
+ WM.dpc={hi:1,short:'residents and workers per church',g:G,label:'Residents plus workers per known or probable worship place',key:w=>w.dpc,f:v=>N(Math.round(v/10)*10),brk:[3000,4000,6000,10000],brk8:[2300,3100,3800,4400,5000,6300,10100],src:SRC+' Churches: known or probable worship places on this map inside the ward. Wards with no known or probable worship place are left grey. London: about 3,990 residents and workers per church (2,640 residents per church).'};
  const RS=' Religion of workers is not published for small areas: each LSOA’s workers take the religion mix of their MSOA’s workers (ONS WP008), so read it as an estimate.';
  WM.wchr={hi:0,short:'Christian % of workers',g:G,label:'Christian, % of people working in the ward (estimate)',key:w=>w.wchr,f:v=>v.toFixed(1)+'%',brk:[35,40,45,50],brk8:[31,37,40,42,44,46,49],src:'Census 2021 WP008, workplace population by religion, MSOA.'+RS};
  WM.wnone={hi:1,short:'no religion % of workers',g:G,label:'No religion, % of people working in the ward (estimate)',key:w=>w.wnone,f:v=>v.toFixed(1)+'%',brk:[20,30,35,40],brk8:[15,25,30,33,36,39,45],src:'Census 2021 WP008, workplace population by religion, MSOA.'+RS};
@@ -2381,7 +2452,7 @@ const C0=CFG.quiet?'one':'denom';
 function snap(){const o={};const qv=($1('#q')||{}).value||'';if(qv)o.q=qv;
   const f={};for(const k in S.f)if(S.f[k])f[k]=S.f[k];if(Object.keys(f).length)o.f=f;
   if(S.scopes.size)o.s=[...S.scopes];if(S.color!==C0)o.c=S.color;if(S.hidden.size)o.h=[...S.hidden];
-  if(S.sort&&S.sort!=='spend')o.o=S.sort;if(S.view&&S.view!=='map')o.v=S.view;
+  if(S.sort&&S.sort!=='name')o.o=S.sort;if(S.view&&S.view!=='map')o.v=S.view;
   if(moved){const c=map.getCenter();o.m=[+map.getZoom().toFixed(2),+c.lat.toFixed(4),+c.lng.toFixed(4)]}
   if(S.sel)o.n=S.sel;if(S.wsel)o.w=S.wsel;
   const x={};CTL.forEach(e=>{const v=curOf(e);if(v!==defOf(e))x[e.id]=v});if(Object.keys(x).length)o.x=x;
@@ -2471,7 +2542,7 @@ function dotsWanted(){if(S.pts==='none')return false;if(!wardsOn())return true;i
 function syncDots(){const want=dotsWanted();if(want&&!map.hasLayer(mk))mk.addTo(map);if(!want&&map.hasLayer(mk))mk.remove();
   /* with no church points on screen, a click must pick the ward under the pointer, not a neighbour within 4px */
   if(typeof CANV!=='undefined')CANV.options.tolerance=map.hasLayer(mk)?4:0;
-  zh.hidden=want||S.pts==='none'||!wardsOn()||S.view!=='map';RT.classList.toggle('ldsmall',dMode()==='small');legendExtras()}
+  zh.hidden=want||S.pts==='none'||!wardsOn()||S.view!=='map';{const t=want?'Each dot is a church. Tap one for its details.':'Zoom in, or tap “Show churches”, to see church points.',e=$1('#zoomnote');if(e&&e.textContent!==t)e.textContent=t}RT.classList.toggle('ldsmall',dMode()==='small');legendExtras()}
 map.on('zoomend',()=>{if(map.getZoom()<ZMIN-1)forceDots=false;syncDots()});
 const _wr=wRender;wRender=function(){const r=_wr.apply(this,arguments);syncDots();return r};
 /* small dark dots get a light halo so they read on every ward colour */
@@ -2495,7 +2566,7 @@ function pickBtn(){const m=WM[S.wm]||{};const on=S.wm&&S.wm!=='off';const name=o
   return `<div class="uxwmh"><button type="button" class="uxwmb" id="uxwmb" aria-haspopup="dialog"><span>${escH(name)}<small>Ward colours</small></span><i>${on?'Change':'Choose'}</i></button>${on?`<button type="button" class="uxwmoff" id="uxwmoff" title="Turn off ward colours" aria-label="Turn off ward colours">×</button>`:''}</div>${m2?`<div class="uxwm2row"><span>Comparing with <b>${escH(m2.leg||m2.label)}</b></span><button type="button" class="uxwmoff" id="uxwm2off" title="Remove second measure" aria-label="Remove second measure">×</button></div>`:''}`}
 const _wl=wLegend;wLegend=function(on){_wl.apply(this,arguments);
   const el=$1('#wlegend');if(!el)return;el.hidden=S.view!=='map';
-  if(!on){el.className='wlegend';el.innerHTML=pickBtn();return}
+  if(!on){el.className='wlegend';el.innerHTML=pickBtn();paintKey();return}
   const body=el.querySelector('.wbody');if(body)body.hidden=false;
   el.insertAdjacentHTML('afterbegin',pickBtn());
   const m=WM[S.wm];const wis=el.querySelector('.wis');
@@ -2517,7 +2588,16 @@ const _wl=wLegend;wLegend=function(on){_wl.apply(this,arguments);
   }
   const hint=S.wm==='idx'?'Click a colour to highlight wards; click again to clear. <a href="#" data-uxm="1">How the index is built</a>':'Click a colour to highlight wards; click again to clear.';
   const nh=document.createElement('div');nh.className='nh uxnh';nh.innerHTML=hint;(el.querySelector('.wbody')||el).appendChild(nh);
-  legendExtras()};
+  legendExtras();paintKey()};
+/* one line that says what the colours mean, for when the legend is closed: under the map on a phone, on the map on a wide screen */
+const keyD=document.createElement('div');keyD.className='ckey ckeyd';leg.appendChild(keyD);
+function paintKey(){const m=WM[S.wm]||{},on=S.wm&&S.wm!=='off',el=$1('#wlegend');let h;
+  if(!on)h='<span>No area colours</span>';
+  else if(biv())h=`<span>Two measures: <b>${escH(m.leg||m.label)}</b> and <b>${escH((WM[S.wm2]||{}).leg||(WM[S.wm2]||{}).label)}</b></span>`;
+  else{const w=el&&el.querySelector('.wis'),c=w?[...w.querySelectorAll('button.wi i')].map(i=>i.style.background):[];if(w&&w.classList.contains('rev'))c.reverse();
+    const n=escH(m.short||m.leg||m.label),nm=n.charAt(0).toUpperCase()+n.slice(1);
+    h=m.cat||!c.length?`<span>Colours: <b>${escH(m.leg||m.label)}</b></span>`:`<b>${S.wm==='idx'?'Church Presence Gap Index':nm}</b><span class="ckr"><span>Lower</span><i aria-hidden="true">${c.map(x=>`<u style="background:${x}"></u>`).join('')}</i><span>Higher</span></span>`}
+  document.querySelectorAll('.ckey').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
 function legendExtras(){const el=$1('#wlegend');if(!el)return;let dk=el.querySelector('.uxdk');
   const show=S.view==='map'&&S.pts!=='none'&&map.hasLayer(mk)&&dMode()==='small';
   if(show&&!dk){el.insertAdjacentHTML('beforeend','<div class="uxdk"><i></i>Church (dark dot). Hover or tap for its name. Hollow dot: address withheld, shown at the centre of its ward. Broken outline: placed at its charity register contact address, which may not be where it meets.</div>')}
@@ -2545,7 +2625,7 @@ function openPick(){if(pick){closePick();return}
   pick.querySelector('.x').onclick=closePick;pick.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const s=$1('#wm');const next=(o.dataset.k===S.wm&&S.wm!=='off')?'off':o.dataset.k;s.value=next;s.dispatchEvent(new Event('change',{bubbles:true}));closePick()});
   if(!phone())q.focus()}
 function closePick(){if(pick){pick.remove();pick=null;const b=$1('#uxwmb');if(b)b.focus()}}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pick)closePick()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(pick)closePick();else if(!$1('#card').hidden&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))$1('#card .close').click()});
 document.addEventListener('pointerdown',e=>{if(pick&&!e.target.closest('.uxpick,#uxwmb'))closePick()});
 function renderPick(q){const n=s=>String(s).toLowerCase();const qq=n(q.trim());
   const ent=Object.entries(WM).map(([k,m])=>({k,m,lab:m.label,d:DESC[k]||m.src||'',s:srcShort(m.src||'')}));
@@ -2568,7 +2648,7 @@ function wrapAs(nodes,title,open){if(!nodes.length)return null;const d=document.
 function tidyBig(ci){ci.querySelectorAll('.big').forEach(bg=>{let left=0;bg.querySelectorAll(':scope>div').forEach(x=>{const v=(x.querySelector('b')||{}).textContent||'';if(/^[–-]?$/.test(v.trim())){x.remove()}else left++});
   if(!left)bg.remove();else bg.style.gridTemplateColumns=`repeat(${left},1fr)`})}
 function tidyChurch(){const ci=$1('#card .card-in');if(!ci)return;tidyBig(ci);
-  {const d=DATA.find(x=>x.n===S.sel);if(d&&!ci.querySelector('.uxgo'))ci.firstElementChild.insertAdjacentHTML('afterend',goBlock(d))}
+  {const d=DATA.find(x=>x.n===S.sel);if(d&&d._full&&!ci.querySelector('.uxgo'))ci.firstElementChild.insertAdjacentHTML('afterend',goBlock(d))}
   const kids=[...ci.children];const top=kids[0];
   const notes=kids.filter(x=>x.matches('.note')&&!x.matches('.hxnote'));
   const kv=kids.filter(x=>x.matches('dl.kv'));
@@ -2604,15 +2684,21 @@ function group(ci,G){const ds=[...ci.querySelectorAll(':scope>details.uxsec')];
     mem.forEach(d=>{const h=document.createElement('h4');h.className='uxsh';h.innerHTML=d.querySelector('summary').innerHTML;gb.appendChild(h);[...d.querySelector('.uxsb').childNodes].forEach(x=>gb.appendChild(x));d.remove()})})}
 function finishCard(){const c=$1('#card');if(!c)return;c.scrollTop=0}
 function dock(on){const was=main.classList.contains('uxdock');const want=on&&!phone()&&main.clientWidth>=900;
-  main.classList.toggle('uxcard',!!on);if(want!==was){main.classList.toggle('uxdock',want);map.invalidateSize({pan:false})}return want}
+  main.classList.toggle('uxcard',!!on);if(want!==was){main.classList.toggle('uxdock',want);map.invalidateSize({pan:false});if(window.UXleg)UXleg.auto(want&&map.getSize().x<900);refitHome()}
+  if(on&&phone())sheetRoom();return want}
+/* phone: the card is a panel that rises from the bottom of the screen, so bring the map to the top where it can still be seen */
+let sheetBack=null;
+function sheetRoom(){if(S.view!=='map')return;const top=($1('.topbar')||{offsetHeight:0}).offsetHeight,y=Math.max(0,Math.round(main.getBoundingClientRect().top+scrollY-top));
+  if($1('#card').hidden)sheetBack=scrollY>y+80?scrollY:null;if(Math.abs(scrollY-y)>8)scrollTo({top:y,behavior:'instant'})}
 function keepInView(ll){if(!ll)return;const sz=map.getSize();const p=map.latLngToContainerPoint(ll);
-  if(phone()){const ch=($1('#card').getBoundingClientRect().height)||0;const ty=Math.max(40,(sz.y-ch)/2);if(p.y>sz.y-ch-20||p.y<20)map.panBy([p.x-sz.x/2,p.y-ty],{animate:true});return}
+  if(phone()){const mr=map.getContainer().getBoundingClientRect(),t=Math.max(0,$1('.topbar').getBoundingClientRect().bottom-mr.top),c=$1('#card'),bt=Math.min(sz.y,c.hidden?sz.y:innerHeight-c.offsetHeight-mr.top);
+    if(p.y<t+24||p.y>bt-24||p.x<24||p.x>sz.x-24)map.panBy([p.x-sz.x/2,p.y-(t+Math.max(bt,t+80))/2],{animate:true});return}
   const docked=main.classList.contains('uxdock');const free=docked?sz.x:sz.x-444;if(p.x>free-20||p.x<20||p.y<20||p.y>sz.y-20)map.panBy([p.x-free/2,p.y-sz.y/2],{animate:true})}
 const _sel=select;select=function(n,fly){dock(true);const r=_sel.apply(this,arguments);tidyChurch();
-  const d=DATA.find(x=>x.n===n);if(d){const ll=d._ll||[d.lat,d.lon];if(fly===false)keepInView(ll);else map.once('moveend',()=>keepInView(ll))}return r};
+  const d=DATA.find(x=>x.n===n);if(d){const ll=d._ll||[d.lat,d.lon];if(S.refill);else if(fly===false)keepInView(ll);else map.once('moveend',()=>keepInView(ll))}return r};
 const _wc=wardCard;wardCard=function(c){dock(true);const r=_wc.apply(this,arguments);tidyWard();
   const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===c);if(l)setTimeout(()=>keepInView(l.getBounds().getCenter()),30);return r};
-new MutationObserver(()=>{if($1('#card').hidden)dock(false)}).observe($1('#card'),{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if($1('#card').hidden){dock(false);if(sheetBack!=null&&phone()){const y=sheetBack;sheetBack=null;scrollTo({top:y,behavior:'instant'})}}}).observe($1('#card'),{attributes:true,attributeFilter:['hidden']});
 addEventListener('resize',()=>{if(!$1('#card').hidden)dock(true)});
 
 /* ---------- 6. Layer symbols that differ by shape ---------- */
@@ -2749,7 +2835,7 @@ async function attSave(copy){const R=attRows();const n=R.length-1;
  const p=document.createElement('p');p.className='uxattcsv';p.innerHTML=`<b>Check every reported figure.</b> The ${n} reported figures, each with its year, what was counted and a link to the source, are in one list. Figures more than five years old are marked in the list and on each church. <button type="button" class="xbtn" id="uxattcsv">Download the list (CSV)</button> <button type="button" class="xbtn" id="uxattcp">Copy the list</button>`;
  (li?li.closest('ul'):h).after(p);$1('#uxattcsv').onclick=()=>attSave(false);$1('#uxattcp').onclick=()=>attSave(true)}}
 
-/* ===== L6: homes more than 15 minutes' walk from a confirmed church ===== */
+/* ===== L6: homes more than 15 minutes' walk from a known or probable worship place ===== */
 const GAP=D3.gap;let gapLayer=null;
 function gapDraw(){const on=$1('#xgap')&&$1('#xgap').checked;if(!GAP)return;
  if(on&&!gapLayer){const R=GAP.runs.map(([r,c0,c1])=>{const n=GAP.lat0-r*GAP.dlat,s=n-GAP.dlat,w=GAP.lon0+c0*GAP.dlon,e=GAP.lon0+(c1+1)*GAP.dlon;return [[s,w],[s,e],[n,e],[n,w]]});
@@ -2761,7 +2847,7 @@ function gapDraw(){const on=$1('#xgap')&&$1('#xgap').checked;if(!GAP)return;
   x.innerHTML=(x.innerHTML?x.innerHTML+'<br>':'')+`<b>Far from a church</b> ${s}homes more than 1 km in a straight line from a mapped worship place: about ${N(GAP.res)} residents, ${GAP.pct}% of London`}}}
 /* the same figure for each ward, as a measure */
 if(D3.wgap){WD.forEach(w=>{w.gapr=D3.wgap[w.c]??0});
- WM.gapr={hi:1,short:'far from a church',g:'Churches',label:'Residents more than 1 km straight-line from a mapped worship place, %',key:w=>w.gapr,f:v=>v.toFixed(1)+'%',brk:[0.1,5,20,50],brk8:[0.1,2,5,10,20,35,50],src:'Share of the ward’s residents (Census 2021, by LSOA) living more than 1 km in a straight line from a confirmed church. LSOA residents are spread evenly over their area on a 100 m grid; areas with fewer than 1,500 people per km² (parks, industry) are not drawn on the map layer.'};
+ WM.gapr={hi:1,short:'far from a church',g:'Churches',label:'Residents more than 1 km straight-line from a mapped worship place, %',key:w=>w.gapr,f:v=>v.toFixed(1)+'%',brk:[0.1,5,20,50],brk8:[0.1,2,5,10,20,35,50],src:'Share of the ward’s residents (Census 2021, by LSOA) living more than 1 km in a straight line from a known or probable worship place. LSOA residents are spread evenly over their area on a 100 m grid; areas with fewer than 1,500 people per km² (parks, industry) are not drawn on the map layer.'};
  const og=[...$1('#wm').querySelectorAll('optgroup')].find(g=>g.label==='Churches');if(og)og.insertAdjacentHTML('beforeend','<option value="gapr">'+escH(WM.gapr.label)+'</option>')}
 
 /* ===== L4: wards or boroughs ===== */
@@ -2806,7 +2892,7 @@ function borCard(c){const w=WBY[c];const b=w.b,m=WM[S.wm];const ws=WD.filter(x=>
  const top=[...ws].filter(x=>raw(x)!=null).sort((p,q)=>m.hi===0?raw(p)-raw(q):raw(q)-raw(p)).slice(0,5);
  $1('#card').innerHTML=`<button class="close" aria-label="Close details">✕</button><div class="card-in">
  <div><span class="tag">Borough · ${ws.length} wards</span><h2>${escH(b)}</h2><div class="legal">${N(pop)} residents (Census 2021)</div></div>
- <div class="big"><div><b>${v==null?'–':m.f(v)}</b><span>${escH(m.short||m.label)}${rk?` · ${rk} of 33`:''}</span></div><div><b>${chr.toFixed(0)}%</b><span>Christian in 2021</span></div><div><b>${N(conf)}</b><span>Confirmed church buildings · ${(conf/pop*1e4).toFixed(1)} per 10,000 people</span></div></div>
+ <div class="big"><div><b>${v==null?'–':m.f(v)}</b><span>${escH(m.short||m.label)}${rk?` · ${rk} of 33`:''}</span></div><div><b>${chr.toFixed(0)}%</b><span>Christian in 2021</span></div><div><b>${N(conf)}</b><span>Known or probable worship places · ${(conf/pop*1e4).toFixed(1)} per 10,000 people</span></div></div>
  <div class="note"><b>How this is worked out:</b> ${SUM.has(S.wm)?'the ward figures added up.':S.wm==='lang'?'Census figures for the borough.':S.wm==='hp'?'ward medians averaged, weighted by number of sales.':'ward figures averaged, weighted by residents.'} ${escH(m.src||'')}</div>
  <details class="uxsec"><summary>${escH(m.hi===0?'Lowest':'Highest')} wards in ${escH(b)}</summary><div class="uxsb"><ol class="uxtop">${top.map(x=>`<li><button type="button" class="lnk" data-wcard="${x.c}">${escH(x.n)}</button> <span class="src">${m.f(raw(x))}</span></li>`).join('')}</ol></div></details>
  <div class="uxacts"><button type="button" class="reset" data-borlist="${escH(b)}">List the ${N(pts)} church points in ${escH(b)}</button><button type="button" class="reset" data-unit="ward">Show the wards</button><a class="reset" href="borough/${b.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}/">${escH(b)} page →</a></div></div>`;
@@ -2815,7 +2901,7 @@ function borCard(c){const w=WBY[c];const b=w.b,m=WM[S.wm];const ws=WD.filter(x=>
 /* the ward card says the same in fewer words before anything is opened */
 function shortWard(){const ci=$1('#card .card-in');if(!ci)return;
  const lg=ci.querySelector('.legal');if(lg)lg.textContent=lg.textContent.replace(/^2024 ward boundaries · /,'');
- ci.querySelectorAll('.big>div>span').forEach(s=>{s.textContent=s.textContent.replace(/^Church Presence Gap Index · rank (\d+) of 684.*$/,'Gap Index · rank $1 of 684').replace(/^Confirmed church buildings \(.*\)$/,'Confirmed church buildings')});
+ ci.querySelectorAll('.big>div>span').forEach(s=>{s.textContent=s.textContent.replace(/^Church Presence Gap Index · rank (\d+) of 684.*$/,'Gap Index · rank $1 of 684').replace(/^Known or probable worship places \(.*\)$/,'Known or probable worship places')});
  const w=ci.querySelector('.note.why');if(w)w.innerHTML=w.innerHTML.replace(/Treat the exact rank with care: with other reasonable weights it could be anywhere from (\d+) to (\d+)\./,'With other weights it could rank $1 to $2.').replace(/With other reasonable weights it would likely rank (\d+) to (\d+)\./,'With other weights: likely $1 to $2.').replace(/The rank hardly moves when the weights change \(likely (\d+) to (\d+)\)\./,'Stable under other weights ($1 to $2).')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wcard]');if(a){wardCard(a.dataset.wcard,true);return}const b=e.target.closest('[data-borlist]');if(b){borFilter(b.dataset.borlist);if(window.uxPanel)uxPanel('c')}});
 
@@ -2829,7 +2915,7 @@ const THEMES=[
  {id:'faiths',t:'Neighbours of other faiths',d:'Residents of another religion: a context for friendship and dialogue, not a measure of need.',x:{wm:'oth'}}];
 function themeObj(t){return {x:{...XDEF,...t.x},f:t.f||undefined}}
 function themeHref(t){return '#v-'+UX.enc(JSON.stringify(themeObj(t)))}
-function goTheme(id){const t=THEMES.find(x=>x.id===id);if(!t||!window.UX)return;S.near=null;S.ward='';UX.apply(themeObj(t));setView('map');map.fitBounds(bLayer.getBounds(),{padding:[10,10]});UX.save(true)}
+function goTheme(id){const t=THEMES.find(x=>x.id===id);if(!t||!window.UX)return;S.near=null;S.ward='';UX.apply(themeObj(t));setView('map');homeFit();UX.save(true)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-theme]');if(a){e.preventDefault();goTheme(a.dataset.theme)}});
 {const pw=$1('.uxpw');if(pw)pw.insertAdjacentHTML('beforeend',`<div class="uxthemes" role="group" aria-label="Themes"><span class="lbl">Start from a theme</span>${THEMES.map(t=>`<a href="#" data-theme="${t.id}" class="uxth" title="${escH(t.d)}">${escH(t.t)}</a>`).join('')}</div>`)}
 
@@ -2850,7 +2936,7 @@ function findings(){
  $1('#findIn').innerHTML=`<h2>What the data shows</h2><p class="lede">Four findings from the 4,991 churches and 684 wards on this map, worked out live from the same data. Each opens the map view behind it.</p>
  <div class="uxfg">
  ${card('The biggest gaps are in a few boroughs',`${rob.length} wards stay near the top of the gap index under every weighting tested. ${topB.slice(0,3).map(([b,n])=>`${escH(b)} has ${n}`).join(', ')}.`,bars(topB.slice(0,6),v=>v+' ward'+(v===1?'':'s')),['gaps','Show the gaps on the map'],'Church Presence Gap Index, equal weights; robust = top 50 under all five weightings tested.')}
- ${card(`Church buildings per resident vary ${(bor[0][1]/bor[bor.length-1][1]).toFixed(1)}-fold between boroughs`,`From ${fx(bor[0][1])} confirmed church buildings per 10,000 residents in ${escH(bor[0][0])} to ${fx(bor[bor.length-1][1])} in ${escH(bor[bor.length-1][0])}.`,bars([...bor.slice(0,3),...bor.slice(-3)].map(r=>[r[0],r[1]]),fx),['homes','Show homes far from a church'],'Confirmed worship places in this index; residents from Census 2021. The City of London (8,600 residents, many visitors) is left out.')}
+ ${card(`Church buildings per resident vary ${(bor[0][1]/bor[bor.length-1][1]).toFixed(1)}-fold between boroughs`,`From ${fx(bor[0][1])} known or probable worship places per 10,000 residents in ${escH(bor[0][0])} to ${fx(bor[bor.length-1][1])} in ${escH(bor[bor.length-1][0])}.`,bars([...bor.slice(0,3),...bor.slice(-3)].map(r=>[r[0],r[1]]),fx),['homes','Show homes far from a church'],'Known or probable worship places in this index; residents from Census 2021. The City of London (8,600 residents, many visitors) is left out.')}
  ${card('Some large language groups have few churches',`Among languages with 20,000 or more speakers in London, ${lgLead}`,bars(lg.filter(r=>r[3]).slice(0,6).map(r=>[r[0]+' ('+r[3]+')',r[1]]),v=>N(Math.round(v/100)*100)),['chinese','Example: Chinese speakers and churches'],'Speakers per church. Main language from Census 2021 (borough). Churches: those in this index known to hold services in the language (number in brackets).')}
  ${card('The Christian share fell in almost every ward',`From 58.2% of Londoners in 2001 to 40.7% in 2021. It fell in ${fell} of 684 wards.`,bars([['2001',58.2],['2011',48.4],['2021',40.7]],v=>v.toFixed(1)+'%',70),['decline','Show the change by ward'],'Census 2001, 2011 and 2021 on 2021 ward boundaries.')}
  </div>
@@ -2902,7 +2988,7 @@ if(window.LDW){SUM.add('wkr');
  {const _wc3=wardCard;wardCard=function(c){const r=_wc3.apply(this,arguments);const w=WD.find(x=>x.c===c),ci=$1('#card .card-in');
    if(w&&ci&&w.wk!=null&&!ci.querySelector('.uxwp')){const after=ci.querySelector('.uxg41')||ci.querySelector('.big')||ci.firstElementChild;
     const r10=v=>N(Math.round(v/10)*10);
-    const per=w.chc?`Residents and workers together: <b>${r10(w.dpc)}</b> per confirmed church (London: ${r10(LDPC)}).`:'No confirmed church inside the ward.';
+    const per=w.chc?`Residents and workers together: <b>${r10(w.dpc)}</b> per known or probable worship place (London: ${r10(LDPC)}).`:'No known or probable worship place inside the ward.';
     const html=`<div class="uxg41 uxwp"><div class="uxg41h">By day (Census 2021)</div><p><b>${N(w.wk)}</b> people work here, ${Math.round(w.wkpr)} for every 100 residents. ${per} About ${w.wchr.toFixed(0)}% of them are Christian and ${w.wnone.toFixed(0)}% have no religion (estimate). <span class="src">Census day was in lockdown, so home workers are counted at home.</span></p></div>`;
     if(after)after.insertAdjacentHTML('afterend',html);else ci.insertAdjacentHTML('beforeend',html);if(typeof fitCard==='function')fitCard()}
    return r}}
@@ -2923,7 +3009,7 @@ if(window.LD4){const D4=window.LD4;
  {const _wc2=wardCard;wardCard=function(c){const r=_wc2.apply(this,arguments);const w=WD.find(x=>x.c===c),ci=$1('#card .card-in');
   if(w&&ci&&w.p41g!=null&&!ci.querySelector('.uxg41')){const big=ci.querySelector('.big')||ci.firstElementChild;
    const r10=v=>N(Math.round(v/10)*10),r100=v=>N(Math.round(v/100)*100);
-   const per=w.chc?`${N(w.chc)} confirmed church${w.chc===1?'':'es'}: ${r10(w.rpc41)} residents per church (London: ${N(R)}).`:'No confirmed church inside the ward.';
+   const per=w.chc?`${N(w.chc)} known or probable worship place${w.chc===1?'':'s'}: ${r10(w.rpc41)} residents per church (London: ${N(R)}).`:'No known or probable worship place inside the ward.';
    const need=w.need41>0?` About <b>${N(w.need41)} more</b> would match the London average.`:' At or better than the London average.';
    const html=`<div class="uxg41"><div class="uxg41h">By 2041</div><p><b>${r10(w.p41g)}</b> residents (${w.new41>=0?'+':''}${r10(w.new41)} since 2021; GLA range ${r100(w.l41g)} to ${r100(w.h41g)}). ${per}${need}${w.pp41?` ${N(w.pp41)} homes being built or approved here.`:''}</p></div>`;
    if(big)big.insertAdjacentHTML('afterend',html);else ci.insertAdjacentHTML('beforeend',html);if(typeof fitCard==='function')fitCard()}
@@ -2940,7 +3026,7 @@ if(window.LD4){const D4=window.LD4;
  xOA=function(){const g=XG.oa;g.clearLayers();if(!X$('xoa').checked)return;
   D4.oa.forEach(o=>{const t=`<b>${esc(o.n)}</b> Opportunity Area<div><b>${N(o.h)}</b> new homes expected 2019 to 2041 (London Plan 2021)</div>`+
    `<div>${o.done!=null?N(o.done)+' built 2019/20 to 2023/24':'Homes built since 2019: not published'}${o.pipe!=null?' · '+N(o.pipe)+' in the pipeline (2023/24)':''}</div>`+
-   (o.chc!=null?`<div>${N(o.chc)} confirmed church${o.chc===1?'':'es'} inside the area</div>`:`<div>No adopted boundary: marker placed near ${esc(o.near)}</div>`)+
+   (o.chc!=null?`<div>${N(o.chc)} known or probable worship place${o.chc===1?'':'s'} inside the area</div>`:`<div>No adopted boundary: marker placed near ${esc(o.near)}</div>`)+
    `<div class="src"><a href="${esc(o.pp)}" target="_blank" rel="noopener">GLA pen portrait (2025)</a></div>`;
    if(o.g)L.geoJSON(o.g,{pane:'xline',style:{color:'#0f7c86',weight:2,dashArray:'6 4',fill:true,fillOpacity:.05}}).bindPopup(xpop(t)).bindTooltip(`${esc(o.n)} · ${N(o.h)} homes`,{sticky:true}).addTo(g);
    else L.circleMarker(o.pt,{pane:'xpts',radius:9+Math.sqrt(o.h)/20,color:'#0f7c86',weight:2,dashArray:'4 3',fillColor:'#0f7c86',fillOpacity:.08}).bindPopup(xpop(t)).bindTooltip(`${esc(o.n)} · ${N(o.h)} homes (no adopted boundary)`).addTo(g)})};
@@ -2965,7 +3051,7 @@ if(window.LD4){const D4=window.LD4;
   const tl=$1('#findIn .uxtl');if(tl&&!tl.querySelector('[data-theme="growth"]'))tl.insertAdjacentHTML('afterbegin',`<li><a href="#" data-theme="growth">Growth to 2041</a> <span class="src">${escH(THEMES[3].d)}</span></li>`)};
  {const ab=document.querySelector('#aboutView .about-in');if(ab&&!ab.querySelector('#uxg41m'))ab.insertAdjacentHTML('beforeend',`<section id="uxg41m"><h3>Growth to 2041 (added 4 December 2026)</h3>
  <p><b>Population.</b> GLA 2024-based housing-led population projections, central variant, published August 2026, for 2022 electoral wards (<a href="https://data.london.gov.uk/dataset/housing-led-population-projections" target="_blank" rel="noopener">London Datastore</a>). 679 wards match this map's 2024 wards by code; the five City of London wards share the City total by their 2021 residents. Ward totals add up to the GLA London figures: 8,802,611 in 2021 and 9,934,237 in 2041. The range on each ward card is the GLA low and high variants.</p>
- <p><b>More churches needed.</b> Projected 2041 residents divided by ${N(R)} (London residents per confirmed church in 2021), minus the confirmed churches already in the ward, never below zero. It is a rough guide to scale, not a target: it ignores church size, and churches just across a ward boundary. ${WD.filter(w=>w.hot41).length} wards are in the top tenth for new residents (more than ${N(D4.q90)}) and already have fewer churches per resident than the London average.</p>
+ <p><b>More churches needed.</b> Projected 2041 residents divided by ${N(R)} (London residents per known or probable worship place in 2021), minus the known or probable worship places already in the ward, never below zero. It is a rough guide to scale, not a target: it ignores church size, and churches just across a ward boundary. ${WD.filter(w=>w.hot41).length} wards are in the top tenth for new residents (more than ${N(D4.q90)}) and already have fewer churches per resident than the London average.</p>
  <p><b>New homes.</b> Planning London Datahub (public API, read 4 December 2026): schemes of 10 or more homes that are under construction, or approved since 2019 and not started; only homes not yet recorded as finished are counted. ${N(D4.pipe.length)} schemes, ${N(D4.pipe.reduce((s,p)=>s+p.u,0))} homes. Check: the GLA's London Plan Annual Monitoring Report 21 gives a pipeline of 347,111 homes at 31 March 2024, counting schemes of every size; inside the 31 Opportunity Areas with both figures, this map's count and the GLA 2025 pen portraits rank the areas alike (Spearman 0.86).</p>
  <p><b>Opportunity Areas.</b> 47 areas and their expected homes, 2019 to 2041, from the London Plan 2021, Table 2.1; homes built 2019/20 to 2023/24 and the pipeline from the GLA's Opportunity Area pen portraits (2025). 35 areas have an adopted boundary (GLA, December 2025); the other 12 are shown as a dashed circle near their centre.</p></section>`)}
  window.LD4X={xPIPE,R};
@@ -2980,10 +3066,11 @@ window.LD3X={THEMES,goTheme,bval,borRank,stationsReady,findings};
 (function(){const L=document.getElementById('uxleg');if(!L)return;
  const b=document.createElement('button');b.type='button';b.className='uxlegt';b.setAttribute('aria-controls','uxleg');
  let k=null;try{k=localStorage.getItem('ldLegend')}catch(e){}
- let shut=k?k==='0':matchMedia('(max-width:820px)').matches;
+ let shut=k?k==='0':matchMedia('(max-width:820px)').matches,own=shut;/* own: what the reader last chose; auto() folds the legend only while a card needs the room */
+ window.UXleg={auto:on=>{const w=on||own;if(w!==shut){shut=w;set()}}};
  const set=()=>{L.classList.toggle('uxleg-off',shut);b.setAttribute('aria-expanded',String(!shut));b.innerHTML=(shut?'Show legend':'Hide legend')+' <span aria-hidden="true">'+(shut?'▴':'▾')+'</span>'};
- b.onclick=()=>{shut=!shut;set();try{localStorage.setItem('ldLegend',shut?'0':'1')}catch(e){}};
- L.prepend(b);set();})();
+ b.onclick=()=>{own=shut=!shut;set();if(typeof refitHome==='function')refitHome();try{localStorage.setItem('ldLegend',shut?'0':'1')}catch(e){}};
+ L.prepend(b);set();if(typeof refitHome==='function')refitHome()})();
 </script>
 <!-- ux-ld round 5: typography --><script>/* Round 5 (4 Dec 2026): typography helpers. Short labels instead of cut-off text; borough labels that do not overlap. */
 (function(){try{
