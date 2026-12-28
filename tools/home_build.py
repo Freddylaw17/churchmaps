@@ -116,7 +116,7 @@ def overview(cards, cities):
 INSIGHTS = """  <section id="insights" aria-labelledby="insight-title">
     <h2 id="insight-title">What can a church map tell us?</h2>
     <div class="stories">
-      <article><h3><a href="/london/facts/">Which London churches count towards the rate?</a></h3><p>London uses churches with confirmed venues. A directory entry alone does not establish where a congregation meets.</p></article>
+      <article><h3><a href="/london/facts/">Which London churches count towards the rate?</a></h3><p>London counts churches with a known or probable worship place. A directory entry alone does not establish where a congregation meets.</p></article>
       <article><h3><a href="/hk/district/">Why can a Hong Kong listing have no pin?</a></h3><p>Some records lack a precise location. Hong Kong includes them in its citywide rate. Compare the counting rules before comparing cities.</p></article>
       <article><h3><a href="/nyc/borough/">How do New York’s boroughs differ?</a></h3><p>Start with the number of listings, then compare the rate per 10,000 residents. A populous borough can have many listings and a low rate.</p></article>
     </div>

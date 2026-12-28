@@ -208,7 +208,7 @@ def facts(B, W, C, by_den, by_idx):
     hi, hi2 = by_den[-1], by_den[-2]
     big = sorted(B, key=lambda b: -B[b]["pts"])[:3]
     g = by_idx[:3]
-    venues = sum(w["chc"] for w in W)   # confirmed worship locations: the basis of the home-page card rate
+    venues = sum(w["chc"] for w in W)   # churches with a known or probable worship place: the basis of the home-page card rate
     r_all, r_ven = len(C) / pop * 1e4, venues / pop * 1e4
     nochc = sum(1 for w in W if not w["chc"])
     nochc_unc = sum(1 for w in W if not w["chc"] and w["ch"])
@@ -217,11 +217,11 @@ def facts(B, W, C, by_den, by_idx):
     qa = [
         ("How many churches are there in London?",
          f"The London church map lists {num(len(C))} churches across London's {nb} boroughs and {len(W)} wards "
-         f"(data updated {upd}). They meet at {num(venues)} confirmed worship locations. The difference is mostly "
-         f"churches that share a building, meet in a hired hall or a home, or whose meeting place could not be confirmed."),
+         f"(data updated {upd}). {num(venues)} of them have a known or probable worship place. The rest are mostly "
+         f"churches whose only address on record looks like a home or an office, so their meeting place could not be confirmed."),
         ("How many churches per 10,000 residents does London have?",
-         f"{r_all:.2f} on all {num(len(C))} listed churches, or {r_ven:.2f} on the {num(venues)} confirmed worship "
-         f"locations (the figure on the ChurchMaps home page). Both use the Census 2021 population of {num(pop)}. "
+         f"{r_all:.2f} on all {num(len(C))} listed churches, or {r_ven:.2f} on the {num(venues)} with a known or probable "
+         f"worship place (the figure on the ChurchMaps home page). Both use the Census 2021 population of {num(pop)}. "
          f"The borough figures on this page use all listed churches."),
         ("Which London borough has the fewest churches per person?",
          f"{lo[0]}: {B[lo[0]]['pts']} churches for {num(B[lo[0]]['pop'])} residents, {f1(lo[0])} per 10,000 people. "
@@ -233,7 +233,7 @@ def facts(B, W, C, by_den, by_idx):
          f"{big[0]} ({B[big[0]]['pts']}), then {big[1]} ({B[big[1]]['pts']}) and {big[2]} ({B[big[2]]['pts']})."),
         ("How many people are there for each church in London?",
          f"About {num(round(pop / len(C), -1))}: {num(pop)} residents (Census 2021) and {num(len(C))} listed churches. "
-         f"Counting only the {num(venues)} confirmed worship locations, about {num(round(pop / venues, -1))}."),
+         f"Counting only the {num(venues)} with a known or probable worship place, about {num(round(pop / venues, -1))}."),
         ("What share of Londoners are Christian?",
          f"{chr21:.1f}% said they were Christian in the 2021 Census, down from about {chr01:.0f}% in 2001 "
          f"(2001 figures re-estimated for today's ward boundaries)."),
@@ -245,9 +245,9 @@ def facts(B, W, C, by_den, by_idx):
          f"residents who are not Christian, deprivation (English Indices of Deprivation 2025), people per nearby church, "
          f"and projected population growth. Higher means a bigger gap."),
         ("How many London wards have no church?",
-         f"{nochc - nochc_unc} of {len(W)} wards have no church on record. A further {nochc_unc} have no confirmed worship "
+         f"{nochc - nochc_unc} of {len(W)} wards have no church on record. A further {nochc_unc} have no known or probable worship "
          f"place but do have at least one registered church whose meeting place could not be confirmed, often "
-         f"a hired hall or a home. The map counts confirmed worship places, so it can undercount churches "
+         f"a hired hall or a home. The map counts known or probable worship places, so it can undercount churches "
          f"without a building of their own."),
         ("How many London churches publish their Sunday attendance?",
          f"{num(rep)} of the {num(len(C))} churches on the map publish a Sunday attendance figure, almost always in the "
@@ -259,7 +259,7 @@ def facts(B, W, C, by_den, by_idx):
          "of Deprivation 2025. The data is open under the ODbL; the method and code are on GitHub."),
     ]
     quote = (f"ChurchMaps' London map lists {num(len(C))} churches with a public source across London's {nb} boroughs "
-             f"({upd}), meeting at {num(venues)} confirmed worship locations: {r_ven:.2f} per 10,000 residents counting those locations, or "
+             f"({upd}), {num(venues)} of them with a known or probable worship place: {r_ven:.2f} per 10,000 residents counting those, or "
              f"{r_all:.2f} on all {num(len(C))} listed churches, using the Census 2021 population of {num(pop)}. "
              f"Source: Freddy Law, 5000 London Churches and London Data, doi:10.5281/zenodo.25258058.")
     url = f"{BASE}facts/"
@@ -341,7 +341,7 @@ def spearman(a, b):
 
 
 def insight_boroughs(B, W, C):
-    """Boroughs on both bases: all listed churches and confirmed worship locations."""
+    """Boroughs on both bases: all listed churches, and those with a known or probable worship place."""
     upd = updated()
     url = BASE + "insights/boroughs/"
     rows = []
@@ -360,10 +360,10 @@ def insight_boroughs(B, W, C):
     both = sorted(bottom5("r_all") & bottom5("r_ven"))
     moved = max(rows, key=lambda r: abs(r["rk_a"] - r["rk_v"]))
     headline = "Which London boroughs have the fewest churches per resident?"
-    desc = (f"All {nb} London boroughs on two bases: every listed church, and confirmed worship locations only. "
-            f"{lo_a['b']} has the fewest listed churches per resident; {lo_v['b']} the fewest worship locations.")
+    desc = (f"All {nb} London boroughs on two bases: every listed church, and only those with a known or probable worship place. "
+            f"{lo_a['b']} has the fewest listed churches per resident; {lo_v['b']} the fewest with a known or probable worship place.")
     quote = (f"Of London's {nb} boroughs, leaving out the City of London, {lo_a['b']} has the fewest listed churches per "
-             f"resident ({lo_a['r_all']:.1f} per 10,000) and {lo_v['b']} the fewest confirmed worship locations "
+             f"resident ({lo_a['r_all']:.1f} per 10,000) and {lo_v['b']} the fewest with a known or probable worship place "
              f"({lo_v['r_ven']:.1f} per 10,000), using Census 2021 residents (ChurchMaps London map, {upd}).")
     fmt_rk = lambda x: f"{x:g}"
     trs = "".join(
@@ -373,20 +373,20 @@ def insight_boroughs(B, W, C):
         f"<td class=\"n\">{fmt_rk(r['rk_v'])}</td></tr>" for r in sorted(rows, key=lambda r: r["r_all"]))
     body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{INS}">Insights</a> › London boroughs</nav>
 <h1>{e(headline)}</h1>
-<p class="lead">Every London borough on two bases: all the churches on the London list, and only the places where worship is confirmed to happen. The two answers mostly agree, and where they differ, the difference says something about how churches in that borough meet.</p>
+<p class="lead">Every London borough on two bases: all the churches on the London list, and only the churches with a known or probable worship place. The two answers mostly agree, and where they differ, the difference says something about how churches in that borough meet.</p>
 <h2>How to quote this page</h2>
 <blockquote class="quote">{e(quote)}</blockquote>
 <h2>What the figures show</h2>
 <ul>
 <li><strong>The two bases rank the boroughs in much the same order</strong> (Spearman rank correlation {rho:.2f} across the {nb} boroughs).</li>
 <li><strong>{e(', '.join(both[:-1]) + ' and ' + both[-1] if len(both) > 1 else (both[0] if both else 'No borough'))}</strong> {'are' if len(both) > 1 else 'is'} among the five lowest on both bases (the City of London left out).</li>
-<li><strong>The most listed churches per resident</strong>, outside the City of London: {e(hi_a['b'])} ({hi_a['r_all']:.1f} per 10,000). <strong>The most worship locations per resident</strong>: {e(hi_v['b'])} ({hi_v['r_ven']:.1f}).</li>
-<li><strong>The biggest change of rank</strong> between the two bases is {e(moved['b'])}: {fmt_rk(moved['rk_a'])} on listed churches, {fmt_rk(moved['rk_v'])} on worship locations (1 = fewest). A large gap usually means many churches without a building of their own, or many sharing one.</li>
+<li><strong>The most listed churches per resident</strong>, outside the City of London: {e(hi_a['b'])} ({hi_a['r_all']:.1f} per 10,000). <strong>The most with a known or probable worship place</strong>: {e(hi_v['b'])} ({hi_v['r_ven']:.1f}).</li>
+<li><strong>The biggest change of rank</strong> between the two bases is {e(moved['b'])}: {fmt_rk(moved['rk_a'])} on listed churches, {fmt_rk(moved['rk_v'])} on those with a known or probable worship place (1 = fewest). A higher second rank means that more of the borough’s churches than usual have a known or probable place; a lower one means fewer do.</li>
 <li>The City of London has very few residents, so its rates ({rows[[r['b'] for r in rows].index('City of London')]['r_all']:.1f} and {rows[[r['b'] for r in rows].index('City of London')]['r_ven']:.1f}) are not comparable with the other boroughs.</li>
 </ul>
 <h2>All {nb} boroughs</h2>
-<div class="tw"><table><thead><tr><th>Borough</th><th>Residents (Census 2021)</th><th>Listed churches</th><th>Per 10,000</th><th>Rank</th><th>Confirmed worship locations</th><th>Per 10,000</th><th>Rank</th></tr></thead><tbody>{trs}</tbody></table></div>
-<p class="note">Rank 1 = fewest per resident. Listed churches are placed in a borough by their address or, when no meeting place is known, by their registered address. Worship locations are counted in the ward where worship is confirmed; several churches can share one.</p>
+<div class="tw"><table><thead><tr><th>Borough</th><th>Residents (Census 2021)</th><th>Listed churches</th><th>Per 10,000</th><th>Rank</th><th>With a known or probable worship place</th><th>Per 10,000</th><th>Rank</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="note">Rank 1 = fewest per resident. Listed churches are placed in a borough by their address or, when no meeting place is known, by their registered address. The second count puts each church in the ward of its known or probable worship place; several churches can share one building.</p>
 <h2>Limits</h2>
 <p>No list holds every congregation. Churches in homes, hired halls and other languages are the most often missed, and a borough with many of them will look thinner than it is. Use these figures to choose where to ask, then talk to the churches already there. Every figure can be checked in the <a href="{BASE}data/churches.csv">churches</a> and <a href="{BASE}data/wards.csv">wards</a> files; why the two counts differ is explained in <a href="{INS}counting-churches/">How many churches are there in a city?</a></p>
 {ins_cite(headline, url, upd)}

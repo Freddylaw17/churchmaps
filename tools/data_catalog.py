@@ -55,7 +55,7 @@ PUBLISHED = '2026-12-24'   # first publication of /compare/ and /insights/
 # checked by that repository's CI). Listed on the hub, in sitemap.xml and in llms.txt from here.
 EXTERNAL_ARTICLES = [
     ('/london/insights/boroughs/', 'Which London boroughs have the fewest churches per resident?',
-     'All 33 boroughs on two bases, every listed church and confirmed worship locations only, with how far the two rankings agree.'),
+     'All 33 boroughs on two bases, every listed church and only those with a known or probable worship place, with how far the two rankings agree.'),
     ('/london/insights/languages/', 'Which languages spoken in London have the fewest churches named for them?',
      'The 32 main languages other than English (Census 2021) beside the churches whose records name each one, with why a zero is a question, not a finding.'),
 ]
@@ -67,7 +67,7 @@ LONDON = {
     'in_wards': 4924,          # sum of wards.csv "ch" (listings placed in one of the 684 wards)
     'pinned': 3302,            # churches.csv pc == 1: position from a building, address or postcode
     'ward_centre': 1689,       # churches.csv location_precision == ward_centroid
-    'venues': 3236,            # sum of wards.csv "chc": confirmed worship locations; several churches can share one
+    'venues': 3236,            # sum of wards.csv "chc": churches with a known or probable worship place
 }
 
 text = lambda s: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
@@ -377,7 +377,7 @@ def compare_page(rows):
 <ul>
 <li><strong>A listing is a sourced entry, not a census count.</strong> Few listings in a city or area usually means “not collected”, never “no church”.</li>
 <li><strong>Compare within a coverage grade.</strong> A city with partial or low coverage will have a low rate partly because its list is incomplete. The grade comes from each city’s <a href="/methods/">methods and coverage</a> entry.</li>
-<li><strong>One sum for every city.</strong> Listings ÷ residents × 10,000. Where a home card uses a different count (London counts only confirmed worship locations), its own figure is shown under the rate. <a href="/insights/counting-churches/">Why the counts differ</a>.</li>
+<li><strong>One sum for every city.</strong> Listings ÷ residents × 10,000. Where a home card uses a different count (London counts only churches with a known or probable worship place), its own figure is shown under the rate. <a href="/insights/counting-churches/">Why the counts differ</a>.</li>
 <li><strong>Residents come from different years and sources</strong>, shown under each figure. The walking column uses each map’s own walking method, so read it with that city’s key facts page.</li>
 <li><strong>Cities whose maps show only public, recognised church buildings are not ranked.</strong> Their maps leave out private gatherings on purpose, for safety, so a rate would mislead.</li>
 </ul>
@@ -391,7 +391,7 @@ def compare_page(rows):
 <p>These maps show only public, recognised church buildings, because of law or safety. They never show private gatherings, and the numbers here are not a measure of the church in these cities.</p>
 <ul>{pub_items}</ul>
 <h2>Example: London</h2>
-<p>London’s list has {lon["listings"]:,} listings for {lon["residents"]:,} residents ({esc(lon["residents_source"])}): {fmt(lon["listings_per_10k"])} per 10,000. Its home card shows {fmt(lon["card_rate"])}, because it counts only the {lon["card_basis_count"]:,} confirmed worship locations. Both are correct; quote the one whose basis you name.</p>
+<p>London’s list has {lon["listings"]:,} listings for {lon["residents"]:,} residents ({esc(lon["residents_source"])}): {fmt(lon["listings_per_10k"])} per 10,000. Its home card shows {fmt(lon["card_rate"])}, because it counts only the {lon["card_basis_count"]:,} churches with a known or probable worship place. Both are correct; quote the one whose basis you name.</p>
 {cite_block('Compare cities: churches per 10,000 residents', path, rows)}'''
     ld = [{'@type': 'WebPage', '@id': SITE + path, 'name': title, 'description': desc, 'url': SITE + path, 'inLanguage': 'en',
            'dateModified': as_of(rows), 'isPartOf': SITE_REF, 'author': PERSON, 'mainEntity': {'@id': SITE + '/data/cities.json#dataset'}},
@@ -409,9 +409,9 @@ def counting_page(rows):
     other = [r for r in rows if not r['same_basis']]
     headline = 'How many churches are there in a city? Why the answer depends on what you count'
     title = headline + ' | ChurchMaps'
-    desc = ('London has 4,991 church listings but 3,236 confirmed worship locations. What each count means, which one '
+    desc = ('London has 4,991 church listings, 3,236 of them with a known or probable worship place. What each count means, which one '
             'ChurchMaps uses where, and how to quote church numbers without mixing them up.')
-    quote = (f'ChurchMaps’ London map lists {L["listings"]:,} churches with a public source (December 2026). Its {L["venues"]:,} confirmed worship locations '
+    quote = (f'ChurchMaps’ London map lists {L["listings"]:,} churches with a public source (December 2026). The {L["venues"]:,} with a known or probable worship place '
              f'give {fmt(lon["card_rate"])} churches per 10,000 residents; all {L["listings"]:,} listings give {fmt(lon["listings_per_10k"])}, '
              f'using the 2021 Census population of {lon["residents"]:,}.')
     body = f'''{crumb_html(('ChurchMaps', '/'), ('Insights', '/insights/'), ('Counting churches', path))}
@@ -424,9 +424,9 @@ def counting_page(rows):
 <div><strong>{L["listings"]:,}</strong><span>listings: every church on the London list</span></div>
 <div><strong>{L["in_wards"]:,}</strong><span>listings placed in one of the 684 wards</span></div>
 <div><strong>{L["pinned"]:,}</strong><span>with a position from a building, address or postcode ({L["ward_centre"]:,} more sit at their ward’s centre)</span></div>
-<div><strong>{L["venues"]:,}</strong><span>confirmed worship locations; several churches can share one</span></div>
+<div><strong>{L["venues"]:,}</strong><span>with a known or probable worship place; several churches can share one building</span></div>
 </div>
-<p>The gap between the first and last numbers is mostly churches without a building of their own: congregations that hire a school hall, share another church’s building or meet in a home, and registered charities whose meeting place could not be confirmed. They are real churches, so the London key facts page and the borough tables count all {L["listings"]:,}. The London home card counts worship locations, because its rate is about where people can go.</p>
+<p>The gap between the first and last numbers is mostly churches whose meeting place could not be confirmed: the only address on record looks like a home or an office. Some may hire a hall, share another church’s building or meet in a home. They are real churches, so the London key facts page and the borough tables count all {L["listings"]:,}. The London home card counts only those with a known or probable worship place, because its rate is about where people can go.</p>
 <h2>Which count each page uses</h2>
 <ul>
 <li><strong>Home-page cards:</strong> the count written under each rate (“Based on …”). For {len(same)} cities this is every listing; for {', '.join(r['name'] for r in other)} it is a narrower count.</li>
@@ -543,7 +543,7 @@ def llms_txt(s, rows, arts):
         '',
         f'- Every city\'s headline figures in one file (as of {as_of(rows)}): https://churchmaps.org/data/cities.json and https://churchmaps.org/data/cities.csv . Fields: listings, residents and their source, card_rate with card_basis (what the home card counts), listings_per_10k (listings / residents x 10,000, the same sum for every city), coverage grade, walk_no_church_pct, dataset version, DOI where one exists, and a ready-made citation.',
         '- A listing is a sourced entry, not a census count. Quote "N churches with a public source in ChurchMaps\' <City> map", with its date, never "<City> has N churches". Few listings means "not collected", never "no church".',
-        f'- London has two correct rates: {lon["card_rate"]} per 10,000 residents on {lon["card_basis_count"]:,} confirmed worship locations (home card), and {lon["listings_per_10k"]} on all {lon["listings"]:,} listings (key facts page, borough tables), both on {lon["residents"]:,} residents (2021 Census). Name the basis when you quote one. Explained: https://churchmaps.org/insights/counting-churches/',
+        f'- London has two correct rates: {lon["card_rate"]} per 10,000 residents on {lon["card_basis_count"]:,} churches with a known or probable worship place (home card), and {lon["listings_per_10k"]} on all {lon["listings"]:,} listings (key facts page, borough tables), both on {lon["residents"]:,} residents (2021 Census). Name the basis when you quote one. Explained: https://churchmaps.org/insights/counting-churches/',
         '- Maps with coverage "public" show only public, recognised church buildings (law or safety). Do not rank them with other cities.',
         '- Cities side by side by coverage grade: https://churchmaps.org/compare/ . Data catalogue (schema.org DataCatalog): https://churchmaps.org/data/catalog.json',
     ] + [f'- [{h}](https://churchmaps.org{p}): {d}' for p, h, d in arts]

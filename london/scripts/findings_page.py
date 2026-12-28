@@ -88,7 +88,7 @@ DECK = {"Barking and Dagenham": (21, 29), "Barnet": (46, 69), "Brent": (37, 60),
         "City of London": (0, 1), "Ealing": (47, 77), "Enfield": (41, 53), "Hillingdon": (50, 70),
         "Hounslow": (50, 61), "Harrow": (51, 60), "Havering": (27, 45)}
 LENS = {"A": "one of the five core high-gap wards", "B": "among the wards needing most new churches by 2041",
-        "C": "no confirmed church", "D": "among the largest rises in Christian share, 2011–21",
+        "C": "no known or probable worship place", "D": "among the largest rises in Christian share, 2011–21",
         "E": "among the largest falls in Christian share, 2001–21",
         "F": "deprived, high violence and three churches or fewer", "G": "among the most daytime workers per church"}
 WATCH = {"St Dunstan's": "A", "Southall Broadway": "A", "Southall West": "A", "Poplar": "A", "Norwood Green": "A",
@@ -159,7 +159,7 @@ def profiles(e, BASE):
         need_t = 'the smallest need' if need == 33 else 'the largest need' if need == 1 else f'the {_ord(need)} largest need'
         cmp_ = "thinner than" if s["per"] > Lall["per"] * 1.03 else "denser than" if s["per"] < Lall["per"] * 0.97 else "close to"
         q1 = (f"How many more churches does {nm} need?",
-              f"{Nm} has one confirmed church for every {per} residents, {cmp_} the London average of one per 2,719 "
+              f"{Nm} has one church with a known or probable worship place for every {per} residents, {cmp_} the London average of one per 2,719 "
               f"({thin_t}). To match the London average it is {s['short']} "
               f"church{'es' if s['short'] != 1 else ''} short today and would need {s['short41']} more by 2041, "
               f"{need_t} of the 33 boroughs.")
@@ -175,7 +175,7 @@ def profiles(e, BASE):
               f"tagged, not that none exists.")
         tr = ", ".join(f"{k} ({v})" for k, v in s["trad"])
         q4 = (f"Which church traditions are largest in {nm}?",
-              f"{tr}, of {s['n']:,} churches indexed. {s['unc']:.0f}% of them have no confirmed meeting place "
+              f"{tr}, of {s['n']:,} churches indexed. {s['unc']:.0f}% of them have no known or probable meeting place "
               f"(London: {Lall['unc']:.0f}%), and churches with accounts spend £{round(s['spend']):,} per resident a year "
               f"(London: £{round(Lall['spend'])}).")
         qa = [q1, q2, q3, q4]
@@ -187,7 +187,7 @@ def profiles(e, BASE):
                 for n, k in watch) + f'</ul><p class="note">From the 35 wards to watch in the '
                 f'<a href="{BASE}findings/#q12">London findings</a>.</p>')
         gr = lambda v: "—" if v is None else f"{v:+.1f}%"
-        rows = [["Residents per confirmed church", per, "2,719"], ["Churches short today", s["short"], "915"],
+        rows = [["Residents per church with a known or probable worship place", per, "2,719"], ["Churches short today", s["short"], "915"],
                 ["More churches needed by 2041", s["short41"], "1,222"],
                 ["Christian, % (2021)", pc(s["chr"]), pc(Lall["chr"])], ["No religion, %", pc(s["none"]), pc(Lall["none"])],
                 ["Other religions, %", pc(s["oth"]), pc(Lall["oth"])],
@@ -195,7 +195,7 @@ def profiles(e, BASE):
                 ["Deprivation (IMD 2025 score)", f"{s['imd']:.1f}", f"{Lall['imd']:.1f}"],
                 ["Population growth 2021–36 (GLA)", gr(s["gr"]), gr(Lall["gr"])],
                 ["Church spend per resident (3-year average)", f"£{round(s['spend']):,}", f"£{round(Lall['spend'])}"],
-                ["Churches without a confirmed meeting place", f"{s['unc']:.0f}%", f"{Lall['unc']:.0f}%"],
+                ["Churches with no known or probable meeting place", f"{s['unc']:.0f}%", f"{Lall['unc']:.0f}%"],
                 ["Schools with a Christian character", s["schools"], Lall["schools"]]]
         html_ = (f"<h2>{e(b)} in the London findings</h2>"
                  + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in qa) + wt
