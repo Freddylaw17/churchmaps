@@ -80,6 +80,8 @@ jobs:
         run: node tests/page_check.js
       - name: Phone and desktop layout, name order, card details on demand
         run: node tests/map_layout_check.js
+      - name: Churches near a postcode or the visitor, and nothing about the visitor sent
+        run: node tests/near_check.js
 
   phone-a11y:
     name: Phone layout and axe (WCAG 2.2 AA)

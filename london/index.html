@@ -753,6 +753,10 @@ h1 em{font-style:normal;color:var(--accent)}
 .findrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .findlbl{display:block;margin:0!important;font-family:var(--f-display);font-weight:600;font-size:var(--fs-3);margin-bottom:6px}
 .searchwrap{position:relative}
+.findline{display:flex;flex-direction:column;gap:8px}
+.nearme{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--accent);font:600 var(--fs-2) var(--f-body);white-space:nowrap;cursor:pointer}
+.nearme:hover{border-color:var(--accent)}.nearme[aria-busy=true] svg{animation:nmspin 1s linear infinite}@keyframes nmspin{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){.nearme[aria-busy=true] svg{animation:none;opacity:.5}}
+.nearme .nmn{display:none}@media (max-width:820px){.findline{flex-direction:row}.findline .searchwrap{flex:1;min-width:0}.nearme .nmn{display:inline}.nearme .nmw{display:none}}
 .sicon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .search{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 40px 12px 42px;font-size:var(--fs-3)}
 .search:focus{border-color:var(--accent);outline:none;background:var(--panel)}
@@ -1484,7 +1488,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
   <aside class="side">
     <div class="uxtabs" role="group" aria-label="Side panel"><button type="button" class="uxtab" data-p="c">Churches<small>find and list</small></button><button type="button" class="uxtab" data-p="w">Wards<small>colours and index</small></button><button type="button" class="uxtab" data-p="x">Layers<small>transport, housing</small></button></div>
     <div class="findbox"><div class="findrow"><label class="findlbl" for="q">Find a church</label><button class="reset" id="reset" type="button" hidden>Clear all filters</button></div>
-        <div class="searchwrap"><svg class="sicon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input class="search" id="q" type="search" autocomplete="off" placeholder="Name, pastor, borough, postcode, language…" aria-label="Search churches"><button class="sclear" id="qclear" type="button" aria-label="Clear search" hidden>×</button></div>
+        <div class="findline"><div class="searchwrap"><svg class="sicon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input class="search" id="q" type="search" autocomplete="off" placeholder="Name, pastor, borough, postcode, language…" aria-label="Search churches"><button class="sclear" id="qclear" type="button" aria-label="Clear search" hidden>×</button></div><button type="button" class="nearme" id="nearme" aria-label="Churches near me"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span><span class="nmw">Churches near me</span><span class="nmn">Near me</span></span></button></div>
       </div>
     <div class="side-top">
       <details class="filters ldata" id="ldata" open><summary><span>London data: colour the wards</span></summary><div class="fbody">
@@ -1769,22 +1773,35 @@ FILTERS.forEach(f=>{const all=new Map();TOP.forEach(d=>d._f[f.k].forEach(v=>all.
  f.vals=vals});
 const GROUPS=[...new Set(FILTERS.map(f=>f.g))];$('#fnum').textContent=FILTERS.length;
 $('#fgroups').innerHTML=GROUPS.map(g=>`<div class="fgroup"><div class="fgh">${esc(g)}</div><div class="fgrid">${FILTERS.filter(f=>f.g===g).map(f=>`<label class="fld"><span class="lbl">${esc(f.l)}</span><select data-f="${f.k}"></select></label>`).join('')}</div></div>`).join('');
+/* Search words. A postcode district is matched whole, so SE1 does not also find SE10 to SE19, and "SE1 9" finds that part of SE1 only. */
+const OUTC=new Set(TOP.map(d=>norm(d.postcode||'').split(' ')[0]).filter(o=>/^[a-z]{1,2}\d[a-z\d]?$/.test(o)));
+let _qt=null;
+function qTests(){if(_qt&&_qt.q===S.q)return _qt.t;
+  const word=r=>{const x=new RegExp('\\b'+r);return t=>x.test(t)};
+  const m=OUTC.has(S.q)?null:S.q.match(/^([a-z]{1,2}\d[a-z\d]?) ?(\d[a-z]{0,2})$/);
+  const t=m&&OUTC.has(m[1])?[word(m[1]+' '+m[2])]:S.q.split(/\s+/).map(w=>OUTC.has(w)?word(w+'\\b'):t=>t.includes(w));
+  _qt={q:S.q,t};return t}
 const passBase=d=>{
+  if(S.geo&&!d.pc)return false; /* "near" lists only churches with a known or probable place */
   if(S.scopes.size&&!S.scopes.has(d.scope))return false;
   if(S.hidden.has(COLORS[S.color].key(d)))return false;
-  if(S.q){if(d._t==null)d._t=norm([d.name,d.legal_name,d.borough,d.dg,d.denomination,d.pastor,d.postcode,(d.postcode||'').replace(/\s/g,''),d.heritage,d.address,[].concat(d.languages||[]).join(' '),JSON.stringify(d.sites||''),'#'+d.rank,d.n].join(' '));if(!S.q.split(/\s+/).every(w=>d._t.includes(w)))return false}
+  if(S.q){if(d._t==null)d._t=norm([d.name,d.legal_name,d.borough,d.dg,d.denomination,d.pastor,d.postcode,(d.postcode||'').replace(/\s/g,''),d.heritage,d.address,[].concat(d.languages||[]).join(' '),JSON.stringify(d.sites||''),'#'+d.rank,d.n].join(' '));if(!qTests().every(t=>t(d._t)))return false}
   return true};
 const failsOf=d=>{const r=[];for(const k in S.f){if(S.f[k]&&!d._f[k].includes(S.f[k]))r.push(k)}return r};
+/* The long menus under "More filters" are rewritten only while that box is open; opening it brings them up to date. */
 function renderFilterOptions(){
+  const shut=!$('#filters').open;
   const cnt={};FILTERS.forEach(f=>cnt[f.k]=new Map());
   TOP.forEach(d=>{if(!passBase(d))return;const fl=failsOf(d);if(fl.length>1)return;
     FILTERS.forEach(f=>{if(fl.length===1&&fl[0]!==f.k)return;d._f[f.k].forEach(v=>cnt[f.k].set(v,(cnt[f.k].get(v)||0)+1))})});
   document.querySelectorAll('#fgroups select').forEach(sel=>{const f=FILTERS.find(x=>x.k===sel.dataset.f);const cur=S.f[f.k]||'';
-    sel.innerHTML=`<option value="">Any</option>`+f.vals.map(v=>{const c=cnt[f.k].get(v)||0;return `<option value="${esc(v)}"${c||v===cur?'':' disabled'}>${esc(v)} (${c})</option>`}).join('');
+    if(shut&&sel.options.length&&!document.getElementById('uxf-'+f.k)){sel.value=cur;sel.classList.toggle('on',!!cur);return}
+    const h=`<option value="">Any</option>`+f.vals.map(v=>{const c=cnt[f.k].get(v)||0;return `<option value="${esc(v)}"${c||v===cur?'':' disabled'}>${esc(v)} (${c})</option>`}).join('');if(sel._h!==h){sel._h=h;sel.innerHTML=h}
     sel.value=cur;sel.classList.toggle('on',!!cur)});
   const chips=Object.entries(S.f).filter(([k,v])=>v).map(([k,v])=>{const f=FILTERS.find(x=>x.k===k);return `<button class="chip" data-chip="${k}" type="button" title="Remove filter">${esc(f.l)}: ${esc(v)} ×</button>`});
   $('#chips').innerHTML=chips.join('');$('#chips').hidden=!chips.length;
 }
+$('#filters').addEventListener('toggle',e=>{if(e.target.open)renderFilterOptions()});
 $('#fgroups').addEventListener('change',e=>{const k=e.target.dataset.f;if(!k)return;S.f[k]=e.target.value;update()});
 $('#chips').addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(!c)return;S.f[c.dataset.chip]='';update()});
 
@@ -1971,7 +1988,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('.xbtn');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);xtoast(`Downloaded ${lbl}.`)}});
 let XDL=null;if(window.claude&&claude.use){claude.use('downloads').then(d=>{XDL=d;if(!d)document.querySelectorAll('.xbtn[data-x=csv]').forEach(b=>b.hidden=true)}).catch(()=>{document.querySelectorAll('.xbtn[data-x=csv]').forEach(b=>b.hidden=true)})}
 function update(redrawMap=true){
-  let rows=TOP.filter(d=>match(d)).sort(SORTS[S.sort]);if(S.q){const nm=d=>norm(d.name+' '+(d.legal_name||'')).includes(S.q);rows=[...rows.filter(nm),...rows.filter(d=>!nm(d))]}if(!S.keepLim)S.lim=400;S.keepLim=false;S.rows=rows;
+  let rows=TOP.filter(d=>match(d)).sort(SORTS[S.sort]);if(S.q&&S.sort!=='near'){const nm=d=>norm(d.name+' '+(d.legal_name||'')).includes(S.q);rows=[...rows.filter(nm),...rows.filter(d=>!nm(d))]}if(!S.keepLim)S.lim=400;S.keepLim=false;S.rows=rows;
   CCACHE={};renderTiles();renderFilterOptions();renderList(rows);renderLegend();
   {const bb=$('#borback');if(bb){bb.hidden=!S.f.bor||S.view!=='map';bb.textContent=S.f.bor?`${S.f.bor} · ← Back to all of London`:''}}
   if(redrawMap||true)renderMap(rows);
@@ -2411,7 +2428,7 @@ if(st&&!box.parentNode){const ff=$1('#filters');ff?st.insertBefore(box,ff):st.ap
 
 const _rfo=renderFilterOptions;renderFilterOptions=function(){_rfo();
   MAIN.forEach(k=>{const src=fg&&fg.querySelector(`select[data-f="${k}"]`),dst=$1('#uxf-'+k);if(!src||!dst)return;
-    dst.innerHTML=src.innerHTML;dst.value=S.f[k]||'';dst.classList.toggle('on',!!S.f[k])});
+    if(dst._h!==src._h){dst._h=src._h;dst.innerHTML=src._h}dst.value=S.f[k]||'';dst.classList.toggle('on',!!S.f[k])});
   /* counts for the preset buttons, ignoring the preset itself */
   const keep=S.f.pre;S.f.pre='';let all=0,pre=0;
   TOP.forEach(d=>{if(!passBase(d))return;if(failsOf(d).length)return;all++;if(d._f.pre[0]===PRE)pre++});
@@ -2449,11 +2466,11 @@ const CTL=CFG.ld?$a('select[id],input[id]').filter(e=>!e.closest('#fgroups,#uxma
 const defOf=e=>e.type==='checkbox'?e.defaultChecked:e.tagName==='SELECT'?((([...e.options].find(o=>o.defaultSelected)||e.options[0])||{}).value||''):e.defaultValue;
 const curOf=e=>e.type==='checkbox'?e.checked:e.value;
 const C0=CFG.quiet?'one':'denom';
-function snap(){const o={};const qv=($1('#q')||{}).value||'';if(qv)o.q=qv;
+function snap(){const o={};const qv=($1('#q')||{}).value||'';if(qv&&!/\b[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{1,2}\b/i.test(qv))o.q=qv;/* a full postcode is not kept in the link */
   const f={};for(const k in S.f)if(S.f[k])f[k]=S.f[k];if(Object.keys(f).length)o.f=f;
   if(S.scopes.size)o.s=[...S.scopes];if(S.color!==C0)o.c=S.color;if(S.hidden.size)o.h=[...S.hidden];
-  if(S.sort&&S.sort!=='name')o.o=S.sort;if(S.view&&S.view!=='map')o.v=S.view;
-  if(moved){const c=map.getCenter();o.m=[+map.getZoom().toFixed(2),+c.lat.toFixed(4),+c.lng.toFixed(4)]}
+  if(S.sort&&S.sort!=='name'&&S.sort!=='near')o.o=S.sort;if(S.view&&S.view!=='map')o.v=S.view;
+  if(moved&&!S.geo){const c=map.getCenter();o.m=[+map.getZoom().toFixed(2),+c.lat.toFixed(4),+c.lng.toFixed(4)]}
   if(S.sel)o.n=S.sel;if(S.wsel)o.w=S.wsel;
   const x={};CTL.forEach(e=>{const v=curOf(e);if(v!==defOf(e))x[e.id]=v});if(Object.keys(x).length)o.x=x;
   return o}

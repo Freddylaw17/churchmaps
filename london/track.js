@@ -4,9 +4,11 @@
 (function(){try{
  const send=(n,p)=>{try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}};
  const city=(document.currentScript&&document.currentScript.dataset.map)||'London';
+ /* a full postcode is close to a home address: only its district is counted (SE1 9DA becomes SE1) */
+ const noPC=v=>v.replace(/\b([a-z]{1,2}\d[a-z\d]?)\s*\d[a-z]{1,2}\b/gi,'$1');
  let t=0,last='';
  document.addEventListener('input',e=>{const q=e.target;if(!q||q.id!=='q')return;clearTimeout(t);
-  t=setTimeout(()=>{const v=(q.value||'').trim().slice(0,60);if(v.length<2||v===last)return;last=v;send('search',{search_term:v,map:city})},1500)},true);
+  t=setTimeout(()=>{const v=noPC((q.value||'').trim().slice(0,60));if(v.length<2||v===last)return;last=v;send('search',{search_term:v,map:city})},1500)},true);
  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button,a');if(!b)return;
   if(b.id==='ux12exp'||b.id==='hkexp')send('export_image',{map:city});
   else if(b.id==='uxcopy'||b.id==='sharev'||(b.classList&&b.classList.contains('uxshare')))send('share',{method:'copy_link',map:city});
