@@ -34,10 +34,19 @@ def render(city, record):
     if slug=='london':
         rate += '<p>Counting all 5,090 directory entries gives 5.78 per 10,000. Use the confirmed venue figure for comparisons of physical locations. <a href="/insights/counting-churches/">How the two counts differ</a></p>'
     source = esc(city['residents_source'] or 'See key facts')
+    image = 'https://churchmaps.org/' + ('tokyo/preview.png' if slug == 'tokyo' else f'previews/{slug}.png')
     page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} church data and downloads | ChurchMaps</title>
 <meta name="description" content="{intro}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChurchMaps">
+<meta property="og:title" content="{name} church data and downloads | ChurchMaps">
+<meta property="og:description" content="{intro}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{image}">
 <link rel="canonical" href="{url}">
 <script type="application/ld+json">{schema}</script>
 <style>
