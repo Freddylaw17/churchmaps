@@ -2133,7 +2133,7 @@
    "residents_source": "2021 Census",
    "card_rate": 3.68,
    "card_basis_count": 3236,
-   "card_basis": "Based on 3,236 churches with a known or probable worship place",
+   "card_basis": "Based on 3,236 known or probable worship places",
    "region": "europe",
    "listings_per_10k": 5.67,
    "same_basis": false,

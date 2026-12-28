@@ -426,7 +426,7 @@ def counting_page(rows):
 <div><strong>{L["pinned"]:,}</strong><span>with a position from a building, address or postcode ({L["ward_centre"]:,} more sit at their ward’s centre)</span></div>
 <div><strong>{L["venues"]:,}</strong><span>with a known or probable worship place; several churches can share one building</span></div>
 </div>
-<p>The gap between the first and last numbers is mostly churches whose meeting place could not be confirmed: the only address on record looks like a home or an office. Many of them hire a hall, share another church’s building or meet in a home. They are real churches, so the London key facts page and the borough tables count all {L["listings"]:,}. The London home card counts only those with a known or probable worship place, because its rate is about where people can go.</p>
+<p>The gap between the first and last numbers is mostly churches whose meeting place could not be confirmed: the only address on record looks like a home or an office. Some may hire a hall, share another church’s building or meet in a home. They are real churches, so the London key facts page and the borough tables count all {L["listings"]:,}. The London home card counts only those with a known or probable worship place, because its rate is about where people can go.</p>
 <h2>Which count each page uses</h2>
 <ul>
 <li><strong>Home-page cards:</strong> the count written under each rate (“Based on …”). For {len(same)} cities this is every listing; for {', '.join(r['name'] for r in other)} it is a narrower count.</li>
