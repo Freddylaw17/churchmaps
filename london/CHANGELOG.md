@@ -1,5 +1,17 @@
 # Changelog
 
+## 28 December 2026 (denominations, service times and languages from church websites)
+
+- The websites of 162 churches with no recorded denomination were read; 120 gave readable text. 31 churches now have a denomination (29 from their own website, 2 from their name), 64 have weekly service times and 8 have a worship language. 1,142 records still say "not stated" (was 1,173).
+- A denomination is recorded only when the church names it, names the body it belongs to, or publishes a statement of faith that settles it. The words, page and date behind every fact are in `data/review/london_website_facts.csv`, with the churches where nothing clear was found.
+- 23 churches meet at a postcode that differs from the address on the map. The service times say where; the map points have not moved.
+
+## 28 December 2026 (newer church accounts, monthly register download)
+
+- 74 churches show a newer year of accounts from the Charity Commission register extract of 28 December 2026, listed in `data/review/london_accounts_updates.csv`. 3,137 churches are now ranked by average yearly spending (was 3,135). The total is £555.4 million (was £554.6 million) and the 100 highest still account for 37.1%.
+- Ruach City Church moves to its present charity number, 1204959. The earlier charity, 1046218, was taken off the register on 15 December 2026 after passing on its funds. Its accounts stay on the card, with a note, because the new charity has filed only nil accounts so far. Old links still work.
+- New `scripts/fetch/charity_register.py` runs on the 1st of each month and stores the register's figures in `data/sources/charity_register.json`. `scripts/apply_charity_register.py` puts newer accounts on the map; a person runs it and reviews the result. Records whose address is withheld are not looked up, so their accounts are not refreshed.
+
 ## 28 December 2026 (churches near a postcode or near you)
 
 - A full London postcode now lists churches from the nearest, with distances, and numbers the ten nearest on the map. A "Churches near me" button does the same from the visitor's location. Only churches with a known or probable worship place are listed this way.

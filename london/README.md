@@ -165,6 +165,18 @@ the merged records below. Its opening note says what the rebuilt method
 reproduces exactly and what only closely. `data/review/london_ward_changes_2026_12_28.csv`
 gives each ward before and after.
 
+Church accounts: `scripts/fetch/charity_register.py` downloads the Charity Commission extract on the
+1st of each month and keeps the lines for our churches in `data/sources/charity_register.json`.
+`scripts/apply_charity_register.py --check` says which churches have newer accounts and which charities have
+left the register; without `--check` it updates them, renumbers the spending ranks and logs each change in
+`data/review/london_accounts_updates.csv`. Then run `scripts/build.py`, `scripts/build_area_pages.py` and
+`../build/london/ward_rebuild.py`, and check the totals in `scripts/findings_body.html` and `data/about.json`.
+Records whose address is withheld are not looked up. A record with `acc_from` shows an earlier charity's accounts.
+
+Website facts: `data/review/london_website_facts.csv` holds denominations, service times and languages read on
+churches' own websites, one line per fact with the words on the page. `scripts/apply_website_facts.py` fills blank
+fields from it.
+
 Duplicate records: `data/review/london_duplicate_check.csv` lists the 144 pairs of
 nearby records with the same website or a similar name, with a verdict for each.
 101 pairs were the same church listed twice (two charity registrations, or the
