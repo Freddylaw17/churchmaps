@@ -5,6 +5,9 @@ data/review/london_meeting_places.csv: one line per church, read by hand on the 
 An earlier step (scripts/apply_postcodes.py) had moved most of these points from the meeting place to the charity's
 registered postcode, which is often an office or a home. The record then takes its address, postcode, borough, ward
 and point from the meeting place; the point is the centre of the postcode (data/sources/postcodes_io.json).
+Where the website could not be read, `source` names the public directory that lists the building instead.
+data/review/london_address_hidden.csv: churches whose address nothing confirms as a meeting place. The address and
+phone are removed and the point goes to the centre of the ward, as for addresses the register withholds.
 data/review/london_website_links.csv: links that changed address, or that no longer lead to the church (new = blank).
 Safe to run again: python3 scripts/apply_meeting_places.py [--check]
 """
@@ -20,6 +23,10 @@ from validate import edge_m, locate, polygons  # noqa: E402
 
 DATA = ROOT / "data"
 CONTACT = re.compile(r"\s*Map point is the charity's contact address on the register[^.]*\.")
+
+HIDDEN = "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+HIDDEN_NOTE = ("No public source confirms the registered address as a meeting place, so it is not shown; "
+               "the map point is the centre of its ward, not the place of worship.")
 
 
 def rows(name):
@@ -40,7 +47,8 @@ def main():
     wards = {w["c"]: w for w in json.loads((DATA / "wards.json").read_text(encoding="utf-8"))}
     polys = {f["properties"]["ward24_code"]: polygons(f["geometry"])
              for f in json.loads((DATA / "ward_boundaries.geojson").read_text(encoding="utf-8"))["features"]}
-    changed = {"places": 0, "links": 0}
+    centre = {d["wc"]: (d["lat"], d["lon"]) for d in churches if d["location_basis"] == HIDDEN}
+    changed = {"places": 0, "hidden": 0, "links": 0}
     for f in rows("london_meeting_places.csv"):
         d, p = by[f["id"]], pcs[f["postcode"]]
         if (d["location_basis"] or "").startswith("Address withheld"):
@@ -48,9 +56,10 @@ def main():
         wc = ward_of(p, wards, polys)
         new = {"address": f["address"], "postcode": f["postcode"], "lat": round(p["lat"], 6), "lon": round(p["lon"], 6),
                "borough": p["borough"], "wc": wc, "wn": wards[wc]["n"], "location_precision": "postcode",
-               "location_basis": f"Meeting place given on the church website (read {f['read_on']}); "
+               "location_basis": f"Meeting place given on the {f['source']} (read {f['read_on']}); "
                                  f"point at the centre of postcode {f['postcode']}",
-               "ps": "Worship place (church website)", "pc": 1}
+               "ps": "Worship place (church website)" if f["source"] == "church website" else "Worship place (from source)",
+               "pc": 1}
         if d.get("worship_postcode"):
             new["worship_postcode"] = f["postcode"]
         if d.get("services"):
@@ -63,6 +72,18 @@ def main():
             if d.get("uncertain_tags"):
                 d["uncertain_tags"] = [t for t in d["uncertain_tags"] if t != "location"]
             changed["places"] += 1
+    for f in rows("london_address_hidden.csv"):
+        d = by[f["id"]]
+        if d["location_basis"] == HIDDEN:
+            continue
+        d["postcode"] = d["postcode"].split()[0]
+        d["lat"], d["lon"] = centre[d["wc"]]
+        for k in ("address", "phone", "worship_postcode"):
+            d.pop(k, None)
+        d.update(location_basis=HIDDEN, location_precision="ward_centroid", ps="Not confirmed", pc=0)
+        d["uncertain"] = " ".join(filter(None, [d.get("uncertain"), HIDDEN_NOTE]))
+        d["uncertain_tags"] = ["location"] + [t for t in d.get("uncertain_tags") or [] if t != "location"]
+        changed["hidden"] += 1
     for f in rows("london_website_links.csv"):
         d = by[f["id"]]
         if (d.get("website") or "") != f["new"]:

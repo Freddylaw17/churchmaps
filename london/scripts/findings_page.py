@@ -48,13 +48,13 @@ def check():
         "christian 2021 %": 40.7, "no religion %": 27.1, "other religion %": 25.3,
         "wards where Christian share rose": 27, "average ward change 2001-21": -17.3,
         "average ward change 2011-21": -7.8, "steepest ward fall": -47,
-        "confirmed worship places": 3236, "residents per confirmed church": 2719,
-        "wards with no confirmed church": 15, "robust high-gap wards": 25,
+        "confirmed worship places": 3221, "residents per confirmed church": 2732,
+        "wards with no confirmed church": 16, "robust high-gap wards": 25,
         "Church of England": 1044, "Pentecostal": 805, "Catholic": 357, "Baptist": 331, "Methodist": 221,
         "Independent evangelical": 385, "African Initiated (Aladura)": 178, "no denomination group": 1138,
         "founding year known": 624, "registration date known": 3549,
         "top 10 gap wards": ["St Dunstan's", "Southall Broadway", "Southall West", "Poplar", "Norwood Green",
-                             "Lansbury", "Bromley South", "Hounslow Heath", "Loxford", "Bromley North"],
+                             "Lansbury", "Bromley South", "Hounslow Heath", "Bromley North", "Loxford"],
     }
     return [f"{k}: page says {want[k]}, data gives {got[k]}" for k in want if want[k] != got[k]]
 
@@ -84,9 +84,9 @@ def build(page, e, BASE, upd_iso):
 # 2041" pair printed in the briefing for eleven boroughs; profiles() stops the
 # build if the computed pair differs, which keeps this code tied to the briefing's method. The pairs were set to the
 # rebuilt ward figures on 28 Dec 2026 (build/london/ward_rebuild.py); the briefing itself printed, for example, Ealing 49, 84.
-DECK = {"Barking and Dagenham": (22, 30), "Barnet": (46, 69), "Brent": (38, 60), "Camden": (18, 20),
-        "City of London": (0, 1), "Ealing": (46, 77), "Enfield": (41, 53), "Hillingdon": (50, 70),
-        "Hounslow": (50, 61), "Harrow": (50, 59), "Havering": (27, 45)}
+DECK = {"Barking and Dagenham": (24, 33), "Barnet": (50, 72), "Brent": (41, 64), "Camden": (15, 16),
+        "City of London": (0, 1), "Ealing": (47, 79), "Enfield": (43, 55), "Hillingdon": (52, 73),
+        "Hounslow": (47, 59), "Harrow": (48, 57), "Havering": (25, 44)}
 LENS = {"A": "one of the five core high-gap wards", "B": "among the wards needing most new churches by 2041",
         "C": "no known or probable worship place", "D": "among the largest rises in Christian share, 2011–21",
         "E": "among the largest falls in Christian share, 2001–21",
@@ -140,7 +140,7 @@ def profiles(e, BASE):
     Lall["gr"] = L["gr"]
     bad = [f"{b}: briefing {DECK[b]}, data {(S[b]['short'], S[b]['short41'])}" for b in DECK
            if DECK[b] and DECK[b] != (S[b]["short"], S[b]["short41"])]
-    if (Lall["short"], Lall["short41"], round(Lall["per"])) != (920, 1228, 2719):
+    if (Lall["short"], Lall["short41"], round(Lall["per"])) != (934, 1241, 2732):
         bad.append(f"London totals: {(Lall['short'], Lall['short41'], round(Lall['per']))}")
     if bad:
         raise SystemExit("borough profiles disagree with the briefing:\n  " + "\n  ".join(bad))
@@ -159,7 +159,7 @@ def profiles(e, BASE):
         need_t = 'the smallest need' if need == 33 else 'the largest need' if need == 1 else f'the {_ord(need)} largest need'
         cmp_ = "thinner than" if s["per"] > Lall["per"] * 1.03 else "denser than" if s["per"] < Lall["per"] * 0.97 else "close to"
         q1 = (f"How many more churches does {nm} need?",
-              f"{Nm} has one church with a known or probable worship place for every {per} residents, {cmp_} the London average of one per 2,719 "
+              f"{Nm} has one church with a known or probable worship place for every {per} residents, {cmp_} the London average of one per {Lall['per']:,.0f} "
               f"({thin_t}). To match the London average it is {s['short']} "
               f"church{'es' if s['short'] != 1 else ''} short today and would need {s['short41']} more by 2041, "
               f"{need_t} of the 33 boroughs.")
@@ -187,8 +187,8 @@ def profiles(e, BASE):
                 for n, k in watch) + f'</ul><p class="note">From the 35 wards to watch in the '
                 f'<a href="{BASE}findings/#q12">London findings</a>.</p>')
         gr = lambda v: "—" if v is None else f"{v:+.1f}%"
-        rows = [["Residents per church with a known or probable worship place", per, "2,719"], ["Churches short today", s["short"], "915"],
-                ["More churches needed by 2041", s["short41"], "1,222"],
+        rows = [["Residents per church with a known or probable worship place", per, f"{Lall['per']:,.0f}"], ["Churches short today", s["short"], f"{Lall['short']:,}"],
+                ["More churches needed by 2041", s["short41"], f"{Lall['short41']:,}"],
                 ["Christian, % (2021)", pc(s["chr"]), pc(Lall["chr"])], ["No religion, %", pc(s["none"]), pc(Lall["none"])],
                 ["Other religions, %", pc(s["oth"]), pc(Lall["oth"])],
                 ["Born outside the UK, %", pc(s["abroad"]), pc(Lall["abroad"])],
