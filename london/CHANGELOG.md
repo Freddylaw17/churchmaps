@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 (one name for the 3,236 count)
+
+- Every current page now says "known or probable worship place" where some said "confirmed worship location" or "confirmed venue". The numbers are unchanged.
+- The explanation of the gap between 4,991 and 3,236 is corrected. The count is of churches, not of separate buildings, and the churches left out are mostly the 1,689 whose only address on record looks like a home or an office or could not be confirmed. Sharing a building is not the reason.
+
 ## 28 December 2026 (duplicate records merged, ward figures rebuilt)
 
 - 99 records that listed the same church twice were merged into the fuller record: 5,090 records become 4,991, and 3,335 worship places counted in ward statistics become 3,236. No church was removed: old links to a merged record open the kept one.
