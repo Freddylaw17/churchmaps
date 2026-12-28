@@ -1,5 +1,13 @@
 # Changelog
 
+## 28 December 2026 (churches near a postcode or near you)
+
+- A full London postcode now lists churches from the nearest, with distances, and numbers the ten nearest on the map. A "Churches near me" button does the same from the visitor's location. Only churches with a known or probable worship place are listed this way.
+- Postcodes are looked up in this site's own copy of the ONS Postcode Directory (`data/postcodes/`, 180,958 live London postcodes, made by `scripts/fetch/ons_postcodes.py`). The visitor's location and full postcode never leave the browser and are not kept in a shared link. Visitor statistics (Google Analytics) used to receive search words as typed, full postcodes included; they now get the district only.
+- Searching for a postcode district matches the whole district: "SE1" no longer also finds SE10 to SE19.
+- Typing in the search box is quicker: the long menus under "More filters" are rewritten only while that box is open.
+- New `tests/near_check.js` runs on every push.
+
 ## 28 December 2026 (one name for the 3,236 count)
 
 - Every current page now says "known or probable worship place" where some said "confirmed worship location" or "confirmed venue". The numbers are unchanged.

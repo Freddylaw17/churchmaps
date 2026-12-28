@@ -73,7 +73,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const w = await p.evaluate(() => document.querySelector('#cardwait').innerText); await p.unroute('**/js/church/barnet.js*');
   await p.locator('#cardwait button').click(); await p.waitForTimeout(800);
   check(/did not load/.test(w) && await p.evaluate(() => !document.querySelector('#cardwait') && !!document.querySelector('#card .uxgo')), 'a failed download says so, and "Try again" works');
-  await p.evaluate(() => { const s = document.querySelector('#sort'); s.value = 'spend'; s.dispatchEvent(new Event('change', {bubbles: true})); document.querySelector('#card .close').click(); }); await p.waitForTimeout(900);
+  await p.evaluate(() => { const s = document.querySelector('#sort'); s.value = 'spend'; s.dispatchEvent(new Event('change', {bubbles: true})); document.querySelector('#card .close').click(); }); await p.waitForFunction(() => location.hash && UX.snap().o === 'spend' && !UX.snap().n && location.hash === '#v-' + UX.enc(JSON.stringify(UX.snap())), null, {timeout: 15000});
   const link = await p.evaluate(() => location.hash); await c.close();
   ({c, p, errs} = await open({viewport: {width: 1440, height: 900}}, link));
   check(await p.evaluate(() => S.sort === 'spend' && S.rows[0].rank === Math.min(...S.rows.map(d => d.rank || 1e9))), 'a shared link keeps its own order'); await c.close();

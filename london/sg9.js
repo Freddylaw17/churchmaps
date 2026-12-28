@@ -84,6 +84,7 @@ function attach(o){
     const top=sc.length?sc[0][0]:0;pick=pick.filter(x=>x[0]>=top-2.5);pc=pc.filter(x=>x[0]>=top-2.5);
     const placesFirst=pick.length&&(!pc.length||pick[0][0]>=pc[0][0]-1);
     const groups=placesFirst?[[o.placeHead||'Places',pick],[o.churchHead||'Churches',pc]]:[[o.churchHead||'Churches',pc],[o.placeHead||'Places',pick]];
+    const dyn=o.dynamic?o.dynamic(q):[];if(dyn.length)groups.unshift([o.dynamicHead||'Near you',dyn.map(it=>[9,it])]);
     res=[];let h='';let k=0;
     for(const [head,arr] of groups){if(!arr.length)continue;h+=`<div class="sg9h" aria-hidden="true">${esc(head)}</div>`;
       for(const [s,it] of arr){res.push(it);h+=`<button type="button" class="sg9o" role="option" id="sg9o${k}" data-i="${k}" aria-selected="false" tabindex="-1"><span class="sg9k${it.p?' pl':''}">${esc(it.k)}</span><span class="sg9t"><div class="sg9l">${hl(it.l,qt)}</div>${it.s?`<div class="sg9s">${esc(it.s)}</div>`:''}</span></button>`;k++}}
@@ -154,19 +155,66 @@ const wN={};WD.forEach(w=>wN[w.c]=0);DATA.forEach(d=>{if(d.wc in wN)wN[d.wc]++})
 S.sg9=null;
 {const _m=match;match=function(d,s){if(S.sg9&&!S.sg9.ids.has(d.n))return false;return _m(d,s)}}
 const pill=document.createElement('div');pill.className='sg9pill';pill.hidden=true;
-const sw=$('.searchwrap');sw&&sw.parentNode.insertBefore(pill,sw.nextSibling);
-function drawPill(){if(!S.sg9){pill.hidden=true;pill.innerHTML='';return}pill.hidden=false;
+const sw=$('.searchwrap');{const at=$('.findline')||sw;at&&at.parentNode.insertBefore(pill,at.nextSibling)}
+function drawPill(){if(S.geo){pill.hidden=false;pill.innerHTML=`<span>Nearest first from <b>${esc(S.geo.label)}</b>. Churches with no known place are left out.</span><button type="button" data-sg9x aria-label="Show all London">✕ All London</button>`;return}
+  if(!S.sg9){pill.hidden=true;pill.innerHTML='';return}pill.hidden=false;
   pill.innerHTML=`<span>Showing <b>${esc(S.sg9.label)}</b> (${fmt(S.sg9.ids.size)})</span><button type="button" data-sg9x aria-label="Show all London">✕ All London</button>`}
-pill.addEventListener('click',e=>{if(e.target.closest('[data-sg9x]')){S.sg9=null;drawPill();update();homeFit()}});
+pill.addEventListener('click',e=>{if(e.target.closest('[data-sg9x]')){S.sg9=null;dropGeo();drawPill();update();homeFit()}});
 inp.addEventListener('input',()=>{if(S.sg9&&inp.value.trim()){S.sg9=null;drawPill();update()}});
-['#reset','#qclear'].forEach(s=>{const b=$(s);b&&b.addEventListener('click',()=>{if(S.sg9){S.sg9=null;drawPill();setTimeout(update,0)}})});
+['#reset','#qclear'].forEach(s=>{const b=$(s);b&&b.addEventListener('click',()=>{if(S.sg9||(S.geo&&s==='#reset')){S.sg9=null;if(s==='#reset')dropGeo();drawPill();setTimeout(update,0)}})});
 let hl=null;
 function outline(bs){if(hl){map.removeLayer(hl);hl=null}const ls=bLayer.getLayers().filter(l=>bs.includes(l.feature.properties.name));if(!ls.length)return null;
   hl=L.featureGroup(ls.map(l=>L.geoJSON(l.feature,{style:{color:'#2d2777',weight:3,fill:false,dashArray:'6 4'},interactive:false}))).addTo(map);setTimeout(()=>{if(hl){map.removeLayer(hl);hl=null}},15000);return hl.getBounds()}
 const phone=()=>innerWidth<=820;
 function setQ(v){inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}))}
 function closeCard(){const c=document.querySelector('#card');if(c&&phone())c.hidden=true}
-function clearOther(){S.ward='';if(S.near)S.near=null;if(S.f)S.f.bor=''}
+// ---- churches near a postcode or near the visitor: nearest first, straight-line distance ----
+S.geo=null;let geoMark=null,geoTen=null,tenKey='',geoPrev='name',geoAsk=0;const PCF={};
+SORTS.near=(a,b)=>(a._gd??1e9)-(b._gd??1e9)||a.name.localeCompare(b.name);
+const metres=(a,b,c,e)=>{const r=Math.PI/180,x=(e-b)*r*Math.cos((a+c)*r/2),y=(c-a)*r;return Math.hypot(x,y)*6371000};
+const dist=m=>m<950?Math.max(10,Math.round(m/10)*10)+' m':(m/1000).toFixed(1)+' km';
+const sortSel=$('#sort');
+function dropGeo(){geoAsk++;if(!S.geo)return;S.geo=null;if(geoMark){map.removeLayer(geoMark);geoMark=null}tenMarks();
+  const o=sortSel&&sortSel.querySelector('[value=near]');if(o)o.remove();if(S.sort==='near'){S.sort=geoPrev;if(sortSel)sortSel.value=geoPrev}}
+/* the ten nearest get a number on the map, the same order as in the list; the numbers follow the filters */
+function tenMarks(){const ten=S.geo&&S.sort==='near'?(S.rows||[]).slice(0,10):[];const k=ten.map(d=>d.n).join();if(k===tenKey)return;tenKey=k;if(geoTen){map.removeLayer(geoTen);geoTen=null}if(!ten.length)return;
+  const at=new Map();ten.forEach((d,i)=>{const p=d.lat+','+d.lon;(at.get(p)||at.set(p,[]).get(p)).push([d,i+1])});
+  geoTen=L.layerGroup([...at.values()].map(a=>{const no=a.length>1?a[0][1]+'–'+a[a.length-1][1]:a[0][1],w=a.length>1?42:28;const t=a.map(x=>x[1]+'. '+x[0].name+', '+dist(x[0]._gd)).join('; ');
+    return L.marker([a[0][0].lat,a[0][0].lon],{title:t,alt:t,zIndexOffset:800-a[0][1],icon:L.divIcon({className:'sg9no',iconSize:[w,28],html:`<b>${no}</b>`})}).on('click',()=>select(a[0][0].n))})).addTo(map)}
+function goNear(lat,lon,label,me){
+  DATA.forEach(d=>{d._gd=d.pc?metres(lat,lon,d.lat,d.lon):null});
+  dropGeo();S.sg9=null;clearOther();closeCard();S.geo={label};
+  if(S.sort!=='near')geoPrev=S.sort||'name';
+  sortSel.insertAdjacentHTML('afterbegin','<option value="near">Sort: nearest first</option>');S.sort='near';sortSel.value='near';
+  inp.value='';S.q='';drawPill();update();/* one redraw, not two */
+  geoMark=L.marker([lat,lon],{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:'sg9here',iconSize:[22,22],html:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="#fff" stroke="#1d426f" stroke-width="3"/><circle cx="11" cy="11" r="3.6" fill="#1d426f"/></svg>'})}).addTo(map);
+  const ten=(S.rows||[]).slice(0,10);tenMarks();const b=L.latLngBounds([[lat,lon],...ten.map(d=>[d.lat,d.lon])]);
+  setTimeout(()=>{map.invalidateSize();map.fitBounds(b,{padding:[30,30],maxZoom:16})},80);
+  if(!ten.length){SG9.toast('No listed church matches your other filters. Clear them to see the nearest churches.',9000);return}
+  done(`Nearest listed church ${me?'to you':'to '+esc(label)}: ${esc(ten[0].name)}, ${dist(ten[0]._gd)}.`)}
+{const _r=renderList;renderList=function(){const r=_r.apply(this,arguments);
+  const lk=$('#listkey');if(lk){lk._t=lk._t||lk.innerHTML;lk.innerHTML=S.geo&&S.sort==='near'?lk._t.replace('In name order.','Nearest first, in a straight line.'):lk._t}
+  if(S.geo&&S.sort==='near'){const by=S.geo.by||(S.geo.by=new Map(DATA.map(d=>[d.n,d])));document.querySelectorAll('#list .item').forEach(it=>{const d=by.get(it.dataset.n),sub=it.querySelector('.sub');if(d&&sub&&d._gd!=null)sub.insertAdjacentHTML('afterbegin',`<b class="sg9d">${dist(d._gd)}</b> · `)})}
+  tenMarks();return r}}
+/* A postcode is looked up in this site's own copy of the ONS list, one file per district: it is not sent to anyone else. */
+const fullPC=q=>{const m=String(q).toUpperCase().replace(/[^A-Z\d]/g,'').match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);return m?[m[1],m[2]]:null};
+function nearPC([o,i]){const lab=o+' '+i,my=++geoAsk;
+  const get=PCF[o]||(PCF[o]=fetch('data/postcodes/'+o+'.json').then(r=>{if(r.ok)return r.json();if(r.status===404)return {};throw new Error(r.status)}).catch(e=>{delete PCF[o];throw e}));
+  return get.then(f=>{if(my!==geoAsk)return;const c=f[i];if(c)goNear(c[0]/1e4,c[1]/1e4,lab);else SG9.toast(`${esc(lab)} is not a current London postcode. Check it, or search for an area by name.`,8000)},
+    ()=>{if(my===geoAsk)SG9.toast('The postcode list did not load. Check your connection and try again.',8000)})}
+const LB=()=>bLayer.getBounds().pad(.02);
+const geoBtn=$('#nearme');/* written in the HTML, so that nothing moves when this script starts */
+{const st=document.createElement('style');st.textContent='.sg9d{color:var(--ink)}.sg9no b{display:flex;align-items:center;justify-content:center;height:28px;box-sizing:border-box;border-radius:14px;border:2px solid #fff;background:#1d426f;color:#fff;font:700 13px/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.35)}.sg9no:focus-visible{outline:3px solid #1d426f;outline-offset:2px;border-radius:14px}';document.head.appendChild(st)}
+geoBtn.addEventListener('click',()=>{
+  if(!navigator.geolocation){SG9.toast('This browser cannot share a location. Type your postcode instead.',8000);return}
+  if(geoBtn.getAttribute('aria-busy')==='true')return;const my=++geoAsk;geoBtn.setAttribute('aria-busy','true');geoBtn.setAttribute('aria-label','Finding your location');
+  const end=()=>{geoBtn.removeAttribute('aria-busy');geoBtn.setAttribute('aria-label','Churches near me')};
+  navigator.geolocation.getCurrentPosition(p=>{end();if(my!==geoAsk)return;const {latitude:a,longitude:b}=p.coords;
+    if(!LB().contains([a,b])){SG9.toast('You seem to be outside London, and this map covers London only. Type a London postcode instead.',9000);return}
+    goNear(a,b,'your location',true)},
+   e=>{end();if(my!==geoAsk)return;SG9.toast(e.code===1?'Location is turned off for this site. Type your postcode instead.':'Your location could not be found. Type your postcode instead.',8000)},
+   {enableHighAccuracy:false,timeout:12000,maximumAge:300000})});
+function clearOther(){dropGeo();S.ward='';if(S.near)S.near=null;if(S.f)S.f.bor=''}
 function showList(){const l=$('#list');if(l&&phone())setTimeout(()=>{(document.querySelector('.listwrap')||l).scrollIntoView({behavior:'smooth',block:'start'})},150)}
 function done(msg){if(phone())SG9.toast(msg+' <button type="button" data-sg9list>List</button>',7000)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-sg9list]')){document.querySelectorAll('.sg9toast').forEach(t=>t.remove());showList()}});
@@ -176,14 +224,16 @@ function goSet(label,arr,bounds){clearOther();closeCard();S.sg9={label,ids:new S
 function items(){const out=[];
   AREAS.forEach(([lab,key,src,al])=>{const bs=A[key];const arr=bs.flatMap(b=>byB[b]||[]);
     out.push({p:1,k:'Area',l:lab,s:`${src}: ${bs.length} boroughs, ${fmt(arr.length)} churches`,t:[lab,...al],w:0.9,go:()=>{const bb=outline(bs);goSet(lab,arr,bb)}})});
-  BN.forEach(b=>{const n=(byB[b]||[]).length;out.push({p:1,k:'Borough',l:b,s:`London borough, ${fmt(n)} churches`,t:[b,b.replace(/ upon Thames| and /g,' ')],w:1,go:()=>{S.sg9=null;drawPill();setQ('');S.near=null;borFilter(b);done(`${esc(b)}: ${fmt(n)} churches.`)}})});
-  WD.forEach(w=>out.push({p:1,k:'Ward',l:w.n,s:`Ward in ${w.b}, ${fmt(wN[w.c]||0)} churches`,t:[w.n],w:0.5,go:()=>{S.sg9=null;drawPill();setQ('');S.near=null;if(S.f)S.f.bor='';wardFilter(w.c);done(`${esc(w.n)} ward: ${fmt(wN[w.c]||0)} churches.`)}}));
+  BN.forEach(b=>{const n=(byB[b]||[]).length;out.push({p:1,k:'Borough',l:b,s:`London borough, ${fmt(n)} churches`,t:[b,b.replace(/ upon Thames| and /g,' ')],w:1,go:()=>{S.sg9=null;dropGeo();drawPill();setQ('');S.near=null;borFilter(b);done(`${esc(b)}: ${fmt(n)} churches.`)}})});
+  WD.forEach(w=>out.push({p:1,k:'Ward',l:w.n,s:`Ward in ${w.b}, ${fmt(wN[w.c]||0)} churches`,t:[w.n],w:0.5,go:()=>{S.sg9=null;dropGeo();drawPill();setQ('');S.near=null;if(S.f)S.f.bor='';wardFilter(w.c);done(`${esc(w.n)} ward: ${fmt(wN[w.c]||0)} churches.`)}}));
   Object.keys(byPA).forEach(a=>{const arr=byPA[a];out.push({p:1,k:'Postcode',l:a+' postcode area',s:`${PCA[a]||''}${PCA[a]?', ':''}${fmt(arr.length)} churches`,t:[a,a+' postcode'],w:0.6,go:()=>goSet(a+' postcode area',arr)})});
   Object.keys(byOC).forEach(o=>{const arr=byOC[o];const bs=[...new Set(arr.map(d=>d.borough))];out.push({p:1,k:'Postcode',l:o,s:`Postcode district in ${bs.slice(0,2).join(', ')}${bs.length>2?'…':''}, ${fmt(arr.length)} churches`,t:[o],w:0.8,go:()=>goSet('Postcode '+o,arr)})});
   DATA.forEach(d=>{const sub=[d.borough,d.postcode,d.dg||d.denom_group].filter(Boolean).join(' · ');
-    out.push({k:'Church',l:d.name,s:sub,t:[d.name,d.legal_name,d.postcode,d.address,d.pastor,d.denomination,d.wn],w:d.spend?Math.min(0.8,Math.log10(d.spend+1)/7):0,go:()=>{S.sg9=null;drawPill();clearOther();setQ(d.name);select(d.n)}})});
+    out.push({k:'Church',l:d.name,s:sub,t:[d.name,d.legal_name,d.postcode,d.address,d.pastor,d.denomination,d.wn],w:d.spend?Math.min(0.8,Math.log10(d.spend+1)/7):0,go:()=>{S.sg9=null;clearOther();drawPill();setQ(d.name);select(d.n)}})});
   return out}
-SG9.attach({input:inp,items,label:'Church and place suggestions',placeHead:'Places',churchHead:'Churches',
+SG9.attach({input:inp,items,dynamicHead:'Nearest churches',
+  dynamic:q=>{const p=fullPC(q);return p?[{p:1,k:'Near',l:'Churches near '+p.join(' '),s:'Nearest first, with distances',go:()=>nearPC(p)}]:[]},
+  label:'Church and place suggestions',placeHead:'Places',churchHead:'Churches',
   count:q=>{const t=($('#count')||{}).textContent||'';const m=t.match(/^([\d,]+) of/);return m?+m[1].replace(/,/g,''):(/^All/.test(t)?null:null)},
   allText:(n,q)=>`Show all ${fmt(n)} churches matching “${esc(q)}” in the list`,
   noneText:q=>`No church or place matches “${esc(q)}”. Try part of a church name, a borough, ward or postcode (e.g. SW18).`,
