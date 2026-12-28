@@ -1,0 +1,145 @@
+id_a,name_a,id_b,name_b,metres,same_website,verdict
+1204021,Beneficial Veracious Christ Church,1028128,Beneficial Veracious Christ Church,0,yes,merge: two charity registrations
+1092297,Bethany Church of God,1199429,Bethany Faith Ministries,142,yes,merge: two charity registrations
+1197719,Bonny Downs Baptist Church,1136987,Bonny Downs Baptist Church [newham London],214,yes,merge: two charity registrations
+1131202,Chatsworth Baptist Church,1213270,Chatsworth Baptist Church,73,no,merge: two charity registrations
+ACNY15463,Chelsea Old Church,297739,The Chelsea Old Church Trust,3,yes,merge: two charity registrations
+1116502,Chiltern Church,1213465,Chiltern Church,57,yes,merge: two charity registrations
+1132845,Christ Church Brixton,802522,Christ Church Brixton Road Halls Trust,0,no,merge: two charity registrations
+1132870,Christ Church Bromley,1213890,The Christ Church Bromley Workers Trust,66,no,merge: two charity registrations
+1143331,Christ Church Surbiton Hill,1054542,The Christ Church Trust,0,yes,merge: two charity registrations
+1143331,Christ Church Surbiton Hill,1212422,The Christ Church Trust,51,yes,merge: two charity registrations
+1068566,Elpis Christian Ministries,1201597,Elpis Ministries CIO,0,yes,merge: two charity registrations
+1188984,Emmanuel Community Church International,1054405,Emmanuel Community Church International,0,yes,merge: two charity registrations
+1150359,Everyday Church,1133177,"Queens Road Church, Wimbledon",0,yes,merge: two charity registrations
+1150885,Frampton Park Baptist Church,1172790,Frampton Park Baptist Church,30,yes,merge: two charity registrations
+1145089,Good Shepherd Jesus Christ Church,1206935,Good Shepherd Jesus Christ Church,0,yes,merge: two charity registrations
+1121781,Grace Church Hackney,1195110,Gch Community,0,yes,merge: two charity registrations
+235525,Grove Hill Church (Grove Hill Evangelical Church),1215977,Grove Hill Evangelical Church,69,yes,merge: two charity registrations
+1141258,Hampstead Garden Suburb Free Church,1220325,Hampstead Garden Suburb Free Church CIO,0,yes,merge: two charity registrations
+297746,Highgate International Church,1192094,Highgate International Church,52,yes,merge: two charity registrations
+1131544,Perivale Christian Centre,293404,The Perivale Christian Centre,0,yes,merge: two charity registrations
+1048696,Praise House,1212998,Praise House,0,yes,merge: two charity registrations
+1046218,Ruach City Church,1204959,Ruach City Church,0,yes,merge: two charity registrations
+1129360,Southborough Lane Baptist Church,1213349,Southborough Lane Baptist Church,0,yes,merge: two charity registrations
+1197407,"St George's Parish Church, Beckenham",1129429,St George's Beckenham,0,yes,merge: two charity registrations
+1198307,St John's Upper Holloway,1134078,"St John the Evangelist, Upper Holloway",117,yes,merge: two charity registrations
+1130681,"St Luke's Church, Redcliffe Square",1064596,St Luke's (South Kensington) Trust,0,yes,merge: two charity registrations
+1129949,St Mary & St John Coptic Orthodox Church,1207077,St John's Coptic Orthodox Church,0,yes,merge: two charity registrations
+1057133,St Mary and St George Coptic Orthodox Charity,1219944,St Mary and St George Coptic Orthodox Church in East London,0,yes,merge: two charity registrations
+1133805,"St Michael and All Angels, Bedford Park",1099117,The St Michael and All Angels Church Bedford Park Trust,108,yes,merge: two charity registrations
+1139694,"St Paul's Church, Hadley Wood, in the Ecclesiastical Parish of Trent As a Conventional District in the L B of Enfield",1197668,"St Paul's Church, Hadley Wood, Trust",92,yes,merge: two charity registrations
+1132313,Streatham Baptist Church,1209583,Streatham Baptist Church,187,yes,merge: two charity registrations
+1054542,The Christ Church Trust,1212422,The Christ Church Trust,51,yes,merge: two charity registrations
+1097140,The Church in Bassett Street (New Life Church North London),1211386,New Life Church North London,0,yes,merge: two charity registrations
+1183581,The Potter's House Waltham Forest,1065494,The Potters House Waltham Forest,221,yes,merge: two charity registrations
+1173777,The Slade Church,241336,The Slade Evangelical Church,77,yes,merge: two charity registrations
+1207651,Upminster Baptist Church,1141721,Upminster Baptist Church,92,yes,merge: two charity registrations
+1139705,Wembley Christian Fellowship,1214005,Wembley Christian Fellowship,0,yes,merge: two charity registrations
+1140110,Woodside Green Christian Centre,1165509,Woodside Green Christian Centre,0,yes,merge: two charity registrations
+1048925,World Harvest Christian Centre,1160851,World Harvest Christian Centre,0,yes,merge: two charity registrations
+1130423,Battersea Fields Parish Churches,OSMw338597168,Saint Saviour,40,yes,merge: same church from two sources
+1054409,Bethany Church (Bedfont),OSMw750263093,Bethany Church,103,no,merge: same church from two sources
+1151059,Carshalton Baptist Church,OSMw97421119,Strawberry Lane Baptist Church,78,yes,merge: same church from two sources
+1134780,Cheam Parish Church,OSMw360992092,Saint Dunstan's Church,47,yes,merge: same church from two sources
+1212247,Church on the Farm,ACNY19559,Church on the Farm,1,yes,merge: same church from two sources
+1195129,Court Farm Evangelical Church,OSMn423213358,Court Farm Angelical Church,77,no,merge: same church from two sources
+1172415,Crossway Stratford,OSMw144342888,St Matthews Church,65,yes,merge: same church from two sources
+1134803,Dagenham Parish Church,OSMw88440418,Dagenham Parish Church of SS Peter & Paul,89,yes,merge: same church from two sources
+298368,Dominion Centre (Universal Prayer Group Ministries),OSMw191478843,Dominion Centre,24,yes,merge: same church from two sources
+1132526,"Farnborough in the Diocese of Rochester, Kent",OSMw189090584,St Giles the Abbot,133,yes,merge: same church from two sources
+1150868,Forest Hill Team Ministry,OSMw860090427,Saint George's Church,164,yes,merge: same church from two sources
+1195110,Gch Community,ACNY28366,Grace Church Hackney,134,yes,merge: same church from two sources
+OSMw483999279,Grace Baptist Church (E15 1SN),1220421,Grace Baptist Church Stratford,78,yes,merge: same church from two sources
+1111740,Grace Church Dulwich,ACNY33220,Grace Church Dulwich,135,no,merge: same church from two sources
+1121781,Grace Church Hackney,ACNY28366,Grace Church Hackney,134,yes,merge: same church from two sources
+OSMw26637290,Guards Chapel,ACNY33177,The Royal Military Chapel (The Guards' Chapel),17,yes,merge: same church from two sources
+1181824,Harrow International Christian Centre (HICC),OSMn1977202060,Harrow International Christian Centre,57,yes,merge: same church from two sources
+1134045,Herne Hill Parish,OSMw126772872,St. Paul's Church,106,yes,merge: same church from two sources
+OSMw372702620,Holy Redeemer Church,1218247,Streatham Vale in the Diocese of Southwark,81,yes,merge: same church from two sources
+1164343,Hope Church Hounslow,OSMw866212974,St. Paul's,103,yes,merge: same church from two sources
+1130900,Hope Church Islington,OSMw27813921,St Mary Magdalene,74,yes,merge: same church from two sources
+1127683,Ilford High Road Baptist Church,OSMw1156173855,Baptist Church at High Road,106,no,merge: same church from two sources
+OSMw196841446,Keston Parish Church,1216047,"Keston, in the Diocese of Rochester",140,yes,merge: same church from two sources
+1180315,Newlife Church Palmers Green,OSMn968663964,Palmers Green Baptist Church,24,yes,merge: same church from two sources
+1134717,North Lambeth,OSMr15754103,St Anselm Kennington Cross,22,yes,merge: same church from two sources
+1147040,Oasis Church Colliers Wood,OSMw956606361,Oasis Church,114,yes,merge: same church from two sources
+1054392,Oasis Church Feltham,OSMw753120791,Oasis Church,117,no,merge: same church from two sources
+1190690,Orange Street Covenant Church,OSMw150920322,Orange Street Congregational Church,11,no,merge: same church from two sources
+1129382,"Parchmore Methodist Church, Youth & Community Centre",OSMw1209169342,Parchmore Methodist Church,88,yes,merge: same church from two sources
+1132334,Parish of Alexandra Park,OSMw77993260,St Andrew's,110,yes,merge: same church from two sources
+1128611,Parish of Brentford,OSMw882870880,St Paul's Church,116,yes,merge: same church from two sources
+1127847,Parish of East Ham,OSMw700175452,St Mary Magdalene,77,yes,merge: same church from two sources
+1155199,Pcr Or Praise Chapel,OSMw901344758,Praise Chapel Rainham,81,yes,merge: same church from two sources
+1151560,RCCG Trinity Chapel,OSMn10951827845,The Brook,18,yes,merge: same church from two sources
+254025,Russian Orthodox Cathedral of the Dormition (Patriarchal Parish),OSMw34228039,Cathedral of the Dormition and All Saints,34,yes,merge: same church from two sources
+1210635,"Saint Andrew, Catford, in the Diocese of Southwark",OSMw851411204,St Andrew the Apostle,154,yes,merge: same church from two sources
+1093623,Salvation of God Ministry (Cherubim and Seraphim Church),OSMw119857078,Cherubim and Seraphim Church,3,no,merge: same church from two sources
+1130319,Sanderstead Parish Church,OSMw204867647,All Saints Sanderstead,154,yes,merge: same church from two sources
+1156050,South Harrow Christian Fellowship,OSMw80231014,South Harrow Christian Fellowship,67,yes,merge: same church from two sources
+1200866,Southwark Cathedral,ACNY812,Southwark Cathedral,33,no,merge: same church from two sources
+1141233,Springfield Church Wallington,ACNY856,"Springfield Church, Wallington",0,yes,merge: same church from two sources
+1158545,St John at Hackney (Hackney Church),OSMw368739366,Hackney Church,181,yes,merge: same church from two sources
+1132457,St John's Waterloo,ACNY873,"St John's, Waterloo",15,yes,merge: same church from two sources
+1213214,St Mary Abchurch,ACNY15387,St Mary Abchurch,118,yes,merge: same church from two sources
+1140177,St Mary le Strand,ACNY15778,St Mary le Strand,234,yes,merge: same church from two sources
+1131167,"St Mary, Beddington",OSMw140561119,St. Mary the Virgin,2,yes,merge: same church from two sources
+1132838,"St Nicholas Church, Chiswick",OSMw211662193,Chiswick Parish Church,128,yes,merge: same church from two sources
+1127618,Stratford Methodist Church (Bryant Street),OSMw624257056,Bryant Street Methodist Church,38,no,merge: same church from two sources
+1205712,Temple Church,OSMw128454313,"Temple Church, Temple",41,yes,merge: same church from two sources
+1165652,The Arc Forest Gate,OSMw146355475,ARC Church,77,yes,merge: same church from two sources
+1186698,The Chapel on the High Road,OSMw138165981,Tottenham Baptist Church,72,yes,merge: same church from two sources
+1174906,The Grove Community Church,ACNY28365,The Grove Community Church,146,yes,merge: same church from two sources
+1210919,"The Parish of the Ascension, Lavender Hill",OSMw95973053,The Ascension of Our Lord,69,yes,merge: same church from two sources
+1024684,The Redeemed Evangelical Mission,OSMw144168565,Heritage Hub,24,yes,merge: same church from two sources
+OSMn13285057042,The Salvation Army (Chalk Farm),OSMw304558111,"The Salvation Army, Haverstock Hill",1,yes,merge: same church from two sources
+1139238,Trinity Church Harrow,OSMn239965407,Trinity Church,47,yes,merge: same church from two sources
+1151334,Unity Church Orpington,OSMw812589503,Unity Church,206,yes,merge: same church from two sources
+1128875,Uxbridge Parish,OSMw360910471,St Andrew's Church,140,yes,merge: same church from two sources
+1054381,Wellspring Pentecostal Church (Welling),OSMw189669253,Wellspring Pentecostal Church,51,yes,merge: same church from two sources
+1209469,Whetstone in the Diocese of London,OSMw554750055,Saint John the Apostle,40,yes,merge: same church from two sources
+1099842,Worship Tabernacle Ministries,OSMw485753098,The Citadel,1,yes,merge: same church from two sources
+1059975,Yahweh Christian Fellowship,OSMw923962205,Fairlight Christian Centre,70,yes,merge: same church from two sources
+1127526,Bromley Methodist Church,1151857,Methodist Church Bromley Circuit,125,yes,keep both: parent body and its host church
+1129515,Croydon Methodist Circuit,OSMw168695296,West Croydon Methodist Church,59,yes,keep both: parent body and its host church
+1134888,Methodist Church in Tower Hamlets,1146240,Bow Road Methodist Church,0,yes,keep both: parent body and its host church
+1004343,New Covenant Church,1152376,New Covenant Church Bermondsey,42,no,keep both: parent body and its host church
+264885,New Testament Assembly Tooting,1109284,The New Testament Assembly,0,no,keep both: parent body and its host church
+1134245,Richmond and Hounslow Methodist Circuit,1217688,Hounslow Methodist Church,35,no,keep both: parent body and its host church
+1149276,Teddington Methodist Circuit,1127553,Teddington Methodist Church,176,no,keep both: parent body and its host church
+1133739,West London Mission (Hinde Street Methodist),1134023,Hinde Street Methodist Church,0,no,keep both: parent body and its host church
+1116360,Calvary Charismatic Baptist Church,1214359,Calvary Premier Chapel,0,yes,keep both: not certain
+1152061,Christ Church Mayfair,1187524,Christ Church Down Street,0,yes,keep both: not certain
+1138786,Destiny House International,1054415,New Life Community Church New Life Christian Academy,0,yes,keep both: not certain
+1159493,Euston Church,OSMw40205768,Church of Christ the King,29,yes,keep both: not certain
+277078,Greek Orthodox Cathedral of the Holy Cross and St Michael,1220551,Greek Orthodox Community of Barnet,50,yes,keep both: not certain
+1045257,South West London Vineyard,OSMn706611730,The Yard,239,yes,keep both: not certain
+1131866,St George's Campden Hill,1169173,"Saint John the Baptist, Holland Road, Diocese of Kensington",92,yes,keep both: not certain
+1131501,St Helen's Bishopsgate,OSMw150335045,Saint Andrew Undershaft,3,yes,keep both: not certain
+1211351,The Bridge Church,1054354,Purford Green Community Centre,0,yes,keep both: not certain
+214779,The Salvation Army (UK & Ireland Territory),500194,Welcome Mission Trust (Now Known As Ronkswood Baptist Chapel),0,yes,keep both: not certain
+1162655,Vineyard 61,OSMw715714492,West Side Church,54,yes,keep both: not certain
+1176710,Bush Hill Park United Reformed Church,1188212,Bush Hill Park Community Church,222,no,keep both: different church or congregation
+ACNY33303,"Chapel Royal of St Peter ad Vincula, H M Tower of London",OSMw1002735350,St John the Evangelist,22,yes,keep both: different church or congregation
+1193212,Cheam Baptist Church,1134780,Cheam Parish Church,118,no,keep both: different church or congregation
+1134780,Cheam Parish Church,CN1024,Cheam Parish – Welcome from Hong Kong,0,yes,keep both: different church or congregation
+CN1024,Cheam Parish – Welcome from Hong Kong,OSMw360992092,Saint Dunstan's Church,47,yes,keep both: different church or congregation
+1048945,Clapham Parish of Celestial Church of Christ,OSMn11747234587,Celestial Church of Christ - Alafia Parish,148,no,keep both: different church or congregation
+OSMw50938531,Eltham Park Methodist Church,OSMw41713627,Saint Luke Eltham Park,197,no,keep both: different church or congregation
+CN41,Gospel Church UK – North London,CN42,Gospel Church UK – Youth Congregation,0,yes,keep both: different church or congregation
+OSMn370187938,Hornsey Moravian Church,251211,Moravian Church British Province,201,yes,keep both: different church or congregation
+ACNY21721,"King's College London, College Chapel",OSMw202759278,The King’s Chapel of the Savoy,198,no,keep both: different church or congregation
+1186263,Lombard Churches,OSMw166437171,Saint Edmund King and Martyr,126,yes,keep both: different church or congregation
+1147040,Oasis Church Colliers Wood,OSMw357278354,Christ Church Colliers Wood,148,no,keep both: different church or congregation
+RC078,Our Lady of Lebanon,RC058,Our Lady of Sorrows,21,no,keep both: different church or congregation
+1169957,Pinner Baptist Church,1130752,Pinner Parish Church (St John the Baptist),172,no,keep both: different church or congregation
+1150077,"St Chad's, Chadwell Heath",OSMw1041272436,Chadwell Heath Baptist Church,153,no,keep both: different church or congregation
+1128998,"St Edward the Confessor, Romford",RC324,St Edward the Confessor,241,no,keep both: different church or congregation
+1132254,St James Clerkenwell,210271,Clerkenwell Christian Centre,118,no,keep both: different church or congregation
+1138030,"St Luke's, West Kilburn",1204067,West Kilburn Baptist Church,156,no,keep both: different church or congregation
+OSMw54486345,St Margaret's Church,ACNY15356,Westminster Abbey,84,yes,keep both: different church or congregation
+1130768,"St Mark and St Stephen, Bush Hill Park",1188212,Bush Hill Park Community Church,96,no,keep both: different church or congregation
+1213731,St Paul Ruislip Manor,OSMn256341253,Ruislip Manor Methodist Church,132,no,keep both: different church or congregation
+1096848,St Peter's Barge,CN1020,St Peter's Barge – Cantonese Fellowship,76,yes,keep both: different church or congregation
+1131736,"St Silas, Kentish Town",OSMw294665977,Kentish Town Evangelical Church,205,no,keep both: different church or congregation
+1179777,"St Thomas's Church, Finsbury Park, London",OSMw837611028,Finsbury Park Methodist Church,175,no,keep both: different church or congregation

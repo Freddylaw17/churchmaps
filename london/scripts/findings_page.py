@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EDITION = "December 2026"
-DATA_DATE = "10 December 2026"
+DATA_DATE = "28 December 2026"
 
 
 def _f(x):
@@ -44,17 +44,17 @@ def check():
         "top 10 gap wards": top10,
     }
     want = {
-        "churches": 5090, "wards": 684, "residents": 8799689,
+        "churches": 4991, "wards": 684, "residents": 8799689,
         "christian 2021 %": 40.7, "no religion %": 27.1, "other religion %": 25.3,
         "wards where Christian share rose": 27, "average ward change 2001-21": -17.3,
         "average ward change 2011-21": -7.8, "steepest ward fall": -47,
-        "confirmed worship places": 3335, "residents per confirmed church": 2639,
+        "confirmed worship places": 3236, "residents per confirmed church": 2719,
         "wards with no confirmed church": 15, "robust high-gap wards": 25,
-        "Church of England": 1088, "Pentecostal": 797, "Catholic": 357, "Baptist": 344, "Methodist": 224,
-        "Independent evangelical": 387, "African Initiated (Aladura)": 178, "no denomination group": 1182,
-        "founding year known": 625, "registration date known": 3586,
+        "Church of England": 1044, "Pentecostal": 784, "Catholic": 357, "Baptist": 331, "Methodist": 221,
+        "Independent evangelical": 378, "African Initiated (Aladura)": 178, "no denomination group": 1173,
+        "founding year known": 624, "registration date known": 3549,
         "top 10 gap wards": ["St Dunstan's", "Southall Broadway", "Southall West", "Poplar", "Norwood Green",
-                             "Lansbury", "Bromley South", "Hounslow Heath", "Bromley North", "Loxford"],
+                             "Lansbury", "Bromley South", "Hounslow Heath", "Loxford", "Bromley North"],
     }
     return [f"{k}: page says {want[k]}, data gives {got[k]}" for k in want if want[k] != got[k]]
 
@@ -74,7 +74,7 @@ def build(page, e, BASE, upd_iso):
     title = "Understanding London's church landscape | ChurchMaps"
     desc = "Fourteen findings on faith, church locations, language, resources and mission in London, with evidence, methods and limitations."
     body = (ROOT / 'scripts/findings_body.html').read_text(encoding='utf-8').rstrip('\n')
-    ld = json.loads("{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Report\", \"@id\": \"https://churchmaps.org/london/findings/#report\", \"url\": \"https://churchmaps.org/london/findings/\", \"headline\": \"Understanding London's church landscape\", \"name\": \"Understanding London's church landscape | ChurchMaps\", \"description\": \"Fourteen findings on faith, church locations, language, resources and mission in London, with evidence, methods and limitations.\", \"inLanguage\": \"en-GB\", \"datePublished\": \"2026-12-11\", \"dateModified\": \"2026-12-19\", \"author\": {\"@type\": \"Person\", \"name\": \"Freddy Law\", \"url\": \"https://linktr.ee/freddylaw\"}, \"publisher\": {\"@type\": \"Organization\", \"name\": \"ChurchMaps\", \"url\": \"https://churchmaps.org/\"}, \"license\": \"https://opendatacommons.org/licenses/odbl/1-0/\", \"about\": [{\"@type\": \"Place\", \"name\": \"London\"}, {\"@type\": \"Thing\", \"name\": \"Churches in London\"}, {\"@type\": \"Thing\", \"name\": \"Religion in London\"}], \"isBasedOn\": {\"@id\": \"https://churchmaps.org/london/#dataset\"}, \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"ChurchMaps\", \"url\": \"https://churchmaps.org/\"}}, {\"@type\": \"Dataset\", \"@id\": \"https://churchmaps.org/london/#dataset\", \"name\": \"The London Church Index: 5,090 churches and 684 wards\", \"description\": \"Directory records and ward-level indicators for Greater London; not a complete census of active congregations.\", \"url\": \"https://churchmaps.org/london/\", \"license\": \"https://opendatacommons.org/licenses/odbl/1-0/\", \"isAccessibleForFree\": true, \"creator\": {\"@type\": \"Person\", \"name\": \"Freddy Law\", \"url\": \"https://linktr.ee/freddylaw\"}, \"dateModified\": \"2026-12-10\", \"temporalCoverage\": \"2001/2026\", \"spatialCoverage\": {\"@type\": \"Place\", \"name\": \"Greater London, United Kingdom\"}, \"keywords\": [\"churches\", \"London\", \"Census 2021\", \"religion\", \"wards\", \"denominations\", \"missiology\"], \"variableMeasured\": [\"denomination\", \"location\", \"languages\", \"annual spending\", \"Christian share of residents\", \"Church Presence Gap Index\", \"churches per 10,000 residents\"], \"distribution\": [{\"@type\": \"DataDownload\", \"encodingFormat\": \"text/csv\", \"contentUrl\": \"https://churchmaps.org/london/data/churches.csv\"}, {\"@type\": \"DataDownload\", \"encodingFormat\": \"text/csv\", \"contentUrl\": \"https://churchmaps.org/london/data/wards.csv\"}, {\"@type\": \"DataDownload\", \"encodingFormat\": \"application/geo+json\", \"contentUrl\": \"https://churchmaps.org/london/data/churches_points.geojson\"}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"ChurchMaps\", \"item\": \"https://churchmaps.org/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"London\", \"item\": \"https://churchmaps.org/london/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Findings\", \"item\": \"https://churchmaps.org/london/findings/\"}]}]}")
+    ld = json.loads("{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Report\", \"@id\": \"https://churchmaps.org/london/findings/#report\", \"url\": \"https://churchmaps.org/london/findings/\", \"headline\": \"Understanding London's church landscape\", \"name\": \"Understanding London's church landscape | ChurchMaps\", \"description\": \"Fourteen findings on faith, church locations, language, resources and mission in London, with evidence, methods and limitations.\", \"inLanguage\": \"en-GB\", \"datePublished\": \"2026-12-11\", \"dateModified\": \"2026-12-28\", \"author\": {\"@type\": \"Person\", \"name\": \"Freddy Law\", \"url\": \"https://linktr.ee/freddylaw\"}, \"publisher\": {\"@type\": \"Organization\", \"name\": \"ChurchMaps\", \"url\": \"https://churchmaps.org/\"}, \"license\": \"https://opendatacommons.org/licenses/odbl/1-0/\", \"about\": [{\"@type\": \"Place\", \"name\": \"London\"}, {\"@type\": \"Thing\", \"name\": \"Churches in London\"}, {\"@type\": \"Thing\", \"name\": \"Religion in London\"}], \"isBasedOn\": {\"@id\": \"https://churchmaps.org/london/#dataset\"}, \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"ChurchMaps\", \"url\": \"https://churchmaps.org/\"}}, {\"@type\": \"Dataset\", \"@id\": \"https://churchmaps.org/london/#dataset\", \"name\": \"The London Church Index: 4,991 churches and 684 wards\", \"description\": \"Directory records and ward-level indicators for Greater London; not a complete census of active congregations.\", \"url\": \"https://churchmaps.org/london/\", \"license\": \"https://opendatacommons.org/licenses/odbl/1-0/\", \"isAccessibleForFree\": true, \"creator\": {\"@type\": \"Person\", \"name\": \"Freddy Law\", \"url\": \"https://linktr.ee/freddylaw\"}, \"dateModified\": \"2026-12-28\", \"temporalCoverage\": \"2001/2026\", \"spatialCoverage\": {\"@type\": \"Place\", \"name\": \"Greater London, United Kingdom\"}, \"keywords\": [\"churches\", \"London\", \"Census 2021\", \"religion\", \"wards\", \"denominations\", \"missiology\"], \"variableMeasured\": [\"denomination\", \"location\", \"languages\", \"annual spending\", \"Christian share of residents\", \"Church Presence Gap Index\", \"churches per 10,000 residents\"], \"distribution\": [{\"@type\": \"DataDownload\", \"encodingFormat\": \"text/csv\", \"contentUrl\": \"https://churchmaps.org/london/data/churches.csv\"}, {\"@type\": \"DataDownload\", \"encodingFormat\": \"text/csv\", \"contentUrl\": \"https://churchmaps.org/london/data/wards.csv\"}, {\"@type\": \"DataDownload\", \"encodingFormat\": \"application/geo+json\", \"contentUrl\": \"https://churchmaps.org/london/data/churches_points.geojson\"}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"ChurchMaps\", \"item\": \"https://churchmaps.org/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"London\", \"item\": \"https://churchmaps.org/london/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Findings\", \"item\": \"https://churchmaps.org/london/findings/\"}]}]}")
     return page(title, desc, f'{BASE}findings/', body, ld)
 
 
@@ -82,10 +82,11 @@ def build(page, e, BASE, upd_iso):
 # The briefing's appendix has one slide per borough. The same figures are computed here from the open data,
 # so all 33 boroughs are covered and the numbers move with the data. DECK holds the "short today, needed by
 # 2041" pair printed in the briefing for eleven boroughs; profiles() stops the
-# build if the computed pair differs, which keeps this code tied to the briefing's method.
-DECK = {"Barking and Dagenham": (24, 34), "Barnet": (50, 75), "Brent": (44, 64), "Camden": (16, 18),
-        "City of London": (0, 1), "Ealing": (49, 84), "Enfield": (45, 60), "Hillingdon": (52, 73),
-        "Hounslow": (50, 61), "Harrow": (48, 58), "Havering": (28, 45)}
+# build if the computed pair differs, which keeps this code tied to the briefing's method. The pairs were set to the
+# rebuilt ward figures on 28 Dec 2026 (build/london/ward_rebuild.py); the briefing itself printed, for example, Ealing 49, 84.
+DECK = {"Barking and Dagenham": (21, 29), "Barnet": (46, 69), "Brent": (37, 60), "Camden": (19, 21),
+        "City of London": (0, 1), "Ealing": (47, 77), "Enfield": (41, 53), "Hillingdon": (50, 70),
+        "Hounslow": (50, 61), "Harrow": (51, 60), "Havering": (27, 45)}
 LENS = {"A": "one of the five core high-gap wards", "B": "among the wards needing most new churches by 2041",
         "C": "no confirmed church", "D": "among the largest rises in Christian share, 2011–21",
         "E": "among the largest falls in Christian share, 2001–21",
@@ -139,7 +140,7 @@ def profiles(e, BASE):
     Lall["gr"] = L["gr"]
     bad = [f"{b}: briefing {DECK[b]}, data {(S[b]['short'], S[b]['short41'])}" for b in DECK
            if DECK[b] and DECK[b] != (S[b]["short"], S[b]["short41"])]
-    if (Lall["short"], Lall["short41"], round(Lall["per"])) != (978, 1292, 2639):
+    if (Lall["short"], Lall["short41"], round(Lall["per"])) != (915, 1222, 2719):
         bad.append(f"London totals: {(Lall['short'], Lall['short41'], round(Lall['per']))}")
     if bad:
         raise SystemExit("borough profiles disagree with the briefing:\n  " + "\n  ".join(bad))
@@ -158,7 +159,7 @@ def profiles(e, BASE):
         need_t = 'the smallest need' if need == 33 else 'the largest need' if need == 1 else f'the {_ord(need)} largest need'
         cmp_ = "thinner than" if s["per"] > Lall["per"] * 1.03 else "denser than" if s["per"] < Lall["per"] * 0.97 else "close to"
         q1 = (f"How many more churches does {nm} need?",
-              f"{Nm} has one confirmed church for every {per} residents, {cmp_} the London average of one per 2,639 "
+              f"{Nm} has one confirmed church for every {per} residents, {cmp_} the London average of one per 2,719 "
               f"({thin_t}). To match the London average it is {s['short']} "
               f"church{'es' if s['short'] != 1 else ''} short today and would need {s['short41']} more by 2041, "
               f"{need_t} of the 33 boroughs.")
@@ -186,8 +187,8 @@ def profiles(e, BASE):
                 for n, k in watch) + f'</ul><p class="note">From the 35 wards to watch in the '
                 f'<a href="{BASE}findings/#q12">London findings</a>.</p>')
         gr = lambda v: "—" if v is None else f"{v:+.1f}%"
-        rows = [["Residents per confirmed church", per, "2,639"], ["Churches short today", s["short"], "978"],
-                ["More churches needed by 2041", s["short41"], "1,292"],
+        rows = [["Residents per confirmed church", per, "2,719"], ["Churches short today", s["short"], "915"],
+                ["More churches needed by 2041", s["short41"], "1,222"],
                 ["Christian, % (2021)", pc(s["chr"]), pc(Lall["chr"])], ["No religion, %", pc(s["none"]), pc(Lall["none"])],
                 ["Other religions, %", pc(s["oth"]), pc(Lall["oth"])],
                 ["Born outside the UK, %", pc(s["abroad"]), pc(Lall["abroad"])],

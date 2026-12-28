@@ -125,14 +125,14 @@
    "named": "St. Helen's (E05009404)",
    "point_in": "E05009394",
    "edge_m": 9,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Church building at its charity register address (OpenStreetMap place of worship of the same name, 27 Dec 2026)"
   },
   "1143469": {
    "name": "St Mary's Battersea",
    "named": "St Mary's (E05014018)",
    "point_in": "no ward (on a boundary or in a gap)",
    "edge_m": 12,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Church building at its charity register address (OpenStreetMap place of worship of the same name, 27 Dec 2026)"
   },
   "1154174": {
    "name": "Grace Church Brockley",
@@ -146,7 +146,7 @@
    "named": "Marylebone (E05013801)",
    "point_in": "no ward (on a boundary or in a gap)",
    "edge_m": 4,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Venue named in its charity register address (a hall, school or another church's building)"
   },
   "1169864": {
    "name": "The Liberty Church",
@@ -160,7 +160,7 @@
    "named": "Marylebone (E05013801)",
    "point_in": "no ward (on a boundary or in a gap)",
    "edge_m": 4,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Church building at its charity register address (OpenStreetMap place of worship of the same name, 27 Dec 2026)"
   },
   "1191717": {
    "name": "Lighthouse Ministry",
@@ -174,7 +174,7 @@
    "named": "Kidbrooke Park (E05014083)",
    "point_in": "E05014074",
    "edge_m": 3,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Venue named in its charity register address (a hall, school or another church's building)"
   },
   "OSMn403850652": {
    "name": "Honor Oak Baptist Church",
@@ -239,14 +239,14 @@
    "named": "Barking and Dagenham",
    "ward": "Goodmayes (E05011244), in Redbridge",
    "edge_m": 33,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Charity register contact address: a postal or office address, not a meeting place (scope is National body (headquarters/denominational charity))"
   },
   "1129207": {
    "name": "Deptford Methodist Church",
    "named": "Greenwich",
    "ward": "Deptford (E05013719), in Lewisham",
    "edge_m": 15,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Church building at its charity register address (OpenStreetMap place of worship of the same name, 27 Dec 2026)"
   },
   "1138293": {
    "name": "All Saints Church, Queensbury (Diocese of London)",
@@ -288,7 +288,7 @@
    "named": "Islington",
    "ward": "Hoxton West (E05009378), in Hackney",
    "edge_m": 22,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Charity register contact address: not where it meets (church website, 28 Dec 2026)"
   },
   "1202143": {
    "name": "Believers Worship Centre",
@@ -302,21 +302,21 @@
    "named": "Islington",
    "ward": "Hoxton West (E05009378), in Hackney",
    "edge_m": 22,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Charity register contact address: a postal or office address, not a meeting place (Office; known company-services/virtual-office address)"
   },
   "1208660": {
    "name": "East London Alliance Church",
    "named": "Greenwich",
    "ward": "Deptford (E05013719), in Lewisham",
    "edge_m": 15,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Charity register contact address: a postal or office address, not a meeting place (c/o address; Floor in a building)"
   },
   "1214626": {
    "name": "London Debre Ydras Saint George Ethiopian Orthodox Tewahdo Church",
    "named": "Islington",
    "ward": "Hoxton West (E05009378), in Hackney",
    "edge_m": 22,
-   "location_basis": "Charity register contact address"
+   "location_basis": "Church building at its charity register address (the address names the church's own building, 27 Dec 2026)"
   },
   "252930": {
    "name": "St Peter's Italian Church",
@@ -400,14 +400,6 @@
    "edge_m": 465,
    "postcode": "SE8",
    "address": ""
-  },
-  "1156050": {
-   "name": "South Harrow Christian Fellowship",
-   "named": "Brent",
-   "point_in": "Harrow",
-   "edge_m": 1214,
-   "postcode": "HA3 0UF",
-   "address": "553 Kenton Road, Harrow"
   },
   "1162861": {
    "name": "The Living Ark Apostolic Ministry Limited",

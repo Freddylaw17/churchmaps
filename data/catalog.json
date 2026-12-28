@@ -1916,7 +1916,7 @@
    "@id": "https://churchmaps.org/london/#dataset",
    "name": "5000 London Churches and London Data",
    "url": "https://churchmaps.org/london/",
-   "description": "5,090 listings with a public source for London, United Kingdom (broad coverage), with area data. A sourced directory with stated gaps, not a census.",
+   "description": "4,991 listings with a public source for London, United Kingdom (broad coverage), with area data. A sourced directory with stated gaps, not a census.",
    "creator": {
     "@id": "https://churchmaps.org/about/#freddy-law"
    },

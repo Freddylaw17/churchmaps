@@ -155,7 +155,7 @@ const SCAN = () => {
     const sc = await page.evaluate(async () => { const g = () => (document.getElementById('uxscope') || {}).textContent || '', w = () => new Promise(f => setTimeout(f, 250)), col = () => JSON.stringify(WD.slice(0, 40).map(wcol)); const r = {none: g(), c0: col()};
       S.f = {lang: 'Cantonese'}; update(); await w(); r.idx = g(); r.n = S.rows.length; r.c1 = col(); S.wm = 'chr'; update(); await w(); r.chr = g(); S.f = {}; S.wm = 'idx'; update(); await w(); r.after = g(); return r; });
     check(sc.none === '' && sc.after === '', 'no such line when no filter is on');
-    check(sc.n > 0 && sc.n < 5090 && new RegExp('still use all 5,090 churches, not only the ' + sc.n + ' in your list').test(sc.idx), `with Language: Cantonese the legend says colours still use all 5,090 churches, not the ${sc.n} listed`);
+    check(sc.n > 0 && sc.n < 4991 && new RegExp('still use all 4,991 churches, not only the ' + sc.n + ' in your list').test(sc.idx), `with Language: Cantonese the legend says colours still use all 4,991 churches, not the ${sc.n} listed`);
     check(sc.c0 === sc.c1, 'and the ward colours really are unchanged by the filter');
     check(/not affected by your filters/.test(sc.chr), 'a census measure says colours are not affected by filters');
 
@@ -165,7 +165,7 @@ const SCAN = () => {
       const o = {w: r.canvas.width, h: r.canvas.height, text: r.text, colours: seen.size, n: S.rows.length, hash: location.hash, size: r.blob.size, btn: !!document.getElementById('ux12exp'), theme: document.documentElement.dataset.theme || ''};
       S.f = {}; S.wsel = null; update(); const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); return o; });
     check(ex.btn && ex.w === 1600 && ex.h === 900 && ex.size > 20000 && ex.colours > 8, `the button is there and the picture is 1600 x 900 with a drawn map (${ex.colours} colours sampled)`);
-    check(/^Old Kent Road, Southwark ｜ Showing \d+ churches: .*Cantonese ｜ Colour: Church Presence Gap Index.*\(all 5,090 churches\)/.test(ex.text), 'its title names the area, the filter, and that the colours count all 5,090 churches');
+    check(/^Old Kent Road, Southwark ｜ Showing \d+ churches: .*Cantonese ｜ Colour: Church Presence Gap Index.*\(all 4,991 churches\)/.test(ex.text), 'its title names the area, the filter, and that the colours count all 4,991 churches');
     check(/Darker areas have a higher/.test(ex.text) && /Data updated \d+ \w+ \d{4}/.test(ex.text) && /ODbL/.test(ex.text), 'it carries the legend meaning, the data date and the licence');
     check(ex.text.includes(base + '/' + ex.hash) && /^#v-/.test(ex.hash), 'it carries the link back to this view');
 

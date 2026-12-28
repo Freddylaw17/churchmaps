@@ -20,6 +20,7 @@ how each was used, with dates and caveats.
 | Source | What was used | Terms |
 |---|---|---|
 | Office for National Statistics: Census 2021 and Census 2001 (via [Nomis](https://www.nomisweb.co.uk)), LSOA lookups, ward and borough boundaries | Religion, ethnicity, language and other ward statistics; boundaries | Open Government Licence v3.0. Source: Office for National Statistics. Contains OS data © Crown copyright and database right 2026. |
+| Office for National Statistics: Census 2021 table TS030 by LSOA (via Nomis), LSOA 2021 centre points and boundaries, LSOA to 2024 ward lookup (ONS Open Geography Portal, read 28 December 2026) | `build/london/lsoa_2021.csv` and `lsoa_grid.npz`, used to rebuild the ward figures | Open Government Licence v3.0. Source: Office for National Statistics. Contains OS data © Crown copyright and database right 2026. |
 | Ministry of Housing, Communities and Local Government: English Indices of Deprivation 2025 | Deprivation by ward | Open Government Licence v3.0 |
 | Greater London Authority: [London Datastore](https://data.london.gov.uk) (2024-based housing-led population projections, Opportunity Area boundaries and pen portraits, Metropolitan Police ward crime) and Planning London Datahub | Population projections, new homes, Opportunity Areas, crime | Open Government Licence v3.0 |
 | Department for Education: Get Information About Schools | Schools | Open Government Licence v3.0 |

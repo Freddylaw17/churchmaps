@@ -7,10 +7,12 @@ on:
     branches: [main]
     paths:
       - 'london/**'
+      - 'build/london/**'
       - '.github/workflows/check-london.yml'
   pull_request:
     paths:
       - 'london/**'
+      - 'build/london/**'
       - '.github/workflows/check-london.yml'
 
 permissions:
@@ -34,6 +36,12 @@ jobs:
         run: python3 scripts/validate.py
       - name: Postcode moves are applied
         run: python3 scripts/apply_postcodes.py --check
+      - name: Ward figures match the church list
+        run: |
+          pip install --quiet numpy==2.5.3 scipy==1.18.1
+          python3 ../build/london/ward_rebuild.py --check
+      - name: Duplicate records stay merged
+        run: python3 scripts/migrations/2026_12_28b_merge_duplicates.py --check
       - name: Borough pages match the data
         run: python3 scripts/build_area_pages.py --check
       - name: Every page carries the ChurchMaps brand look
