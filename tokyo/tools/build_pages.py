@@ -415,7 +415,7 @@ def patch_shell():
 def patch_site(urls):
     p = os.path.join(ROOT, 'sitemap.xml')
     s = open(p, encoding='utf8').read()
-    s = re.sub(r'  <url><loc>https://churchmaps\.org/tokyo/(?!research/)[^<]*</loc><lastmod>[^<]*</lastmod></url>\n', '', s)
+    s = re.sub(r'  <url><loc>https://churchmaps\.org/tokyo/(?!research/|data/|ja/data/)[^<]*</loc><lastmod>[^<]*</lastmod></url>\n', '', s)
     lines = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in [BASE] + urls)
     s = s.replace('  <url><loc>https://churchmaps.org/tokyo/research/', lines + '  <url><loc>https://churchmaps.org/tokyo/research/', 1)
     open(p, 'w', encoding='utf8').write(s)

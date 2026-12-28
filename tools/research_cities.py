@@ -53,7 +53,7 @@ def section():
     for slug in sorted((k for k in cities if not k.startswith('_')), key=lambda s: nm.get(s, s).lower()):
         meta = cities[slug]
         name = nm.get(slug, slug)
-        links = [f'<a href="/{slug}/">Map</a>']
+        links = [f'<a href="/{slug}/">Map</a>', f'<a href="/{slug}/data/">Data and citation</a>']
         if os.path.exists(os.path.join(ROOT, slug, 'facts', 'index.html')):
             links.append(f'<a href="/{slug}/facts/">Key facts</a>')
         if os.path.exists(os.path.join(ROOT, slug, 'churches', 'index.html')):
