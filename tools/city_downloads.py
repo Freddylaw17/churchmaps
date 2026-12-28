@@ -4,10 +4,13 @@ import re
 from html import escape as esc
 from brand_shell import brand, snippet
 
-def render(city, record):
+def render(city, record, ja=False):
     slug = city['slug']
     path = slug + '/data/index.html'
     url = city['map_url'] + 'data/'
+    if ja:
+        assert slug == 'tokyo'
+        path, url = 'tokyo/ja/data/index.html', city['map_url']+'ja/data/'
     ds = city['dataset']
     name = esc(city['name'])
     public = city['coverage'] == 'public'
@@ -35,6 +38,26 @@ def render(city, record):
         rate += '<p>Counting all 5,090 directory entries gives 5.78 per 10,000. Use the confirmed venue figure for comparisons of physical locations. <a href="/insights/counting-churches/">How the two counts differ</a></p>'
     source = esc(city['residents_source'] or 'See key facts')
     image = 'https://churchmaps.org/' + ('tokyo/preview.png' if slug == 'tokyo' else f'previews/{slug}.png')
+    extras = ''
+    language_link = ''
+    if slug == 'tokyo':
+        from analytics import TRACK
+        en = city['map_url']+'data/'
+        jp = city['map_url']+'ja/data/'
+        crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'ChurchMaps','item':'https://churchmaps.org/'},
+            {'@type':'ListItem','position':2,'name':'東京' if ja else 'Tokyo','item':city['map_url']},
+            {'@type':'ListItem','position':3,'name':'データ' if ja else 'Data','item':url}]}
+        extras = TRACK + ''.join(f'<link rel="alternate" hreflang="{lang}" href="{href}">' for lang,href in
+                                 [('en',en),('ja',jp),('x-default',en)])
+        extras += '<script type="application/ld+json">'+json.dumps(crumbs,ensure_ascii=False)+'</script>'
+        language_link = '<a href="/tokyo/data/" lang="en">English</a>' if ja else '<a href="/tokyo/ja/data/" lang="ja">日本語</a>'
+    if ja:
+        intro = f"東京23区の教会データ（掲載数{city['listings']:,}件）。教会の所在地、礼拝、区別統計をダウンロードできます。掲載範囲、出典、引用方法もご確認ください。"
+        rate = f'<p>人口1万人当たりの掲載数は{city["card_rate"]}件です。掲載数を人口で割り、1万を掛けて算出しています。</p>'
+        warning = '公開資料に基づく部分的な一覧です。すべての教会を網羅していません。所在地は町域の代表点を示す場合があります。'
+        source = '住民登録人口（'+esc(city['residents_source'])+'）'
+        unit = '掲載件数'
     page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} church data and downloads | ChurchMaps</title>
@@ -47,7 +70,7 @@ def render(city, record):
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{extras}
 <script type="application/ld+json">{schema}</script>
 <style>
 main{{max-width:940px;margin:auto;padding:32px 5% 72px;overflow-wrap:anywhere}}
@@ -61,7 +84,7 @@ footer{{margin-top:32px;border-top:1px solid var(--line)}}@media(max-width:680px
 </style>
 </head><body>
 <main id="main">
-<nav aria-label="Breadcrumb"><a href="/research/#every-city">All datasets</a> / <a href="/{slug}/">{name} map</a></nav>
+<nav aria-label="Breadcrumb"><a href="/research/#every-city">All datasets</a> / <a href="/{slug}/">{name} map</a></nav>{language_link}
 <p class="kicker">{esc(city['country'])} · {coverage}</p>
 <h1>{name} church data</h1>
 <p>Updated {esc(ds['dateModified'])}{version}</p>
@@ -73,6 +96,19 @@ footer{{margin-top:32px;border-top:1px solid var(--line)}}@media(max-width:680px
 <p><a href="{esc(ds['license'])}">Database licence</a> · Census and boundary data retain their original licences.</p></footer>
 </main></body></html>
 '''
+    if ja:
+        translations = {
+            '<html lang="en">':'<html lang="ja">', 'Tokyo church data and downloads':'東京23区の教会データとダウンロード',
+            'All datasets':'全都市のデータ', 'Tokyo map':'東京の地図', 'Japan · Partial coverage':'日本 · 一部の教会を掲載',
+            'Tokyo church data</h1>':'東京23区の教会データ</h1>', 'Updated ':'更新日 ', '>residents<':'>人口<',
+            'Download files':'ファイルをダウンロード', 'Reading the figures':'数値の見方',
+            '/tokyo/facts/':'/tokyo/ja/facts/', 'Key facts and sources for Tokyo':'東京の基本情報と出典',
+            '>Methods<':'>調査方法（英語）<','Cite this dataset':'引用方法','Database licence':'データベースのライセンス',
+            'Census and boundary data retain their original licences.':'統計と境界データには各提供元のライセンスが適用されます。',
+            '>Tokyo<small>':'>東京の全データ<small>', '>Churches<small>':'>教会一覧<small>',
+            '>Services<small>':'>礼拝一覧<small>', '>Wards<small>':'>区別統計<small>'}
+        for original, translated in translations.items():
+            page = page.replace(original,translated)
     return path, brand(path,page,snippet('fonts.snippet'),snippet('header.snippet'))
 
 def add_pages(out):
@@ -83,6 +119,10 @@ def add_pages(out):
         out[path] = page
         date = max('2026-12-28',c['dataset']['dateModified'][:10])
         links.append(f'  <url><loc>{c["map_url"]}data/</loc><lastmod>{date}</lastmod></url>')
+        if c['slug'] == 'tokyo':
+            path, page = render(c,records[c['map_url']],ja=True)
+            out[path] = page
+            links.append(f'  <url><loc>{c["map_url"]}ja/data/</loc><lastmod>{date}</lastmod></url>')
     xml = re.sub(r'  <!-- downloads:start -->.*?<!-- downloads:end -->\n','',out['sitemap.xml'],flags=re.S)
     block = '  <!-- downloads:start -->\n'+'\n'.join(links)+'\n  <!-- downloads:end -->\n'
     out['sitemap.xml'] = xml.replace('</urlset>',block+'</urlset>')

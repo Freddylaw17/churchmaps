@@ -62,7 +62,7 @@ for(const [w,h] of SIZES){const tag=w+'x'+h;
 // 5 text pages
 {const p=await b.newPage({javaScriptEnabled:false});await p.route('**/*',r=>new URL(r.request().url()).host===host?r.continue():r.abort());
  await p.goto(BASE+'/tokyo/');const t=await p.evaluate(()=>document.body.innerText);ok(/436|listings/.test(t)&&t.length>600,'no-script summary present ('+t.length+' chars)');
- const sm=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8').match(/https:\/\/churchmaps\.org\/tokyo\/[^<]*/g);ok(sm.length===52,'sitemap Tokyo URLs '+sm.length);
+ const sm=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8').match(/https:\/\/churchmaps\.org\/tokyo\/[^<]*/g);ok(sm.length===54 && ['data/','ja/data/'].every(p=>sm.includes('https://churchmaps.org/tokyo/'+p)),'sitemap Tokyo URLs '+sm.length);
  // hreflang pairs, one canonical, structured data that parses, analytics tag
  {const info={};for(const u of sm){const f=u.replace('https://churchmaps.org/','');const file=path.join(ROOT,f.endsWith('/')?f+'index.html':f);if(!file.endsWith('.html'))continue;const h=fs.readFileSync(file,'utf8');
    const canon=[...h.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),alt={};for(const m of h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g))alt[m[1]]=m[2];
