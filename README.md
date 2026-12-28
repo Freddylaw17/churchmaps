@@ -225,6 +225,10 @@ compares the summary with an independent sum of the area data and with the page'
 the public-buildings wording, the rank-1 area card, the area search and the prayer sheet, and fails on any JavaScript error.
 `.github/workflows/check-mission.yml` runs it on every pull request.
 
+## Retired area pages (rule set 28 Dec 2026)
+
+When an area leaves a map's stable high-gap set, `tools/area_pages.js` no longer deletes its page: it leaves a redirect to the city's area list (`noindex`, canonical to the list) and records the slug in `tools/area_retired.json`, so search results and links do not end in "Not found". Search Console reported 404s on 27 Dec 2026 for nine Lagos and Manila pages removed on 24 Dec.
+
 ## Approximate places (rule set 27 Dec 2026)
 
 A sample audit (26 Dec 2026) found that some points sit at the centre of a locality or at a contact address, and the map did not show it.
