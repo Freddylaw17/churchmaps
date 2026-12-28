@@ -36,6 +36,8 @@ jobs:
         run: python3 scripts/validate.py
       - name: Postcode moves are applied
         run: python3 scripts/apply_postcodes.py --check
+      - name: Meeting places and website facts are applied
+        run: python3 scripts/apply_meeting_places.py --check && python3 scripts/apply_website_facts.py --check
       - name: Ward figures match the church list
         run: |
           pip install --quiet numpy==2.5.3 scipy==1.18.1

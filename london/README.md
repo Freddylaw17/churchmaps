@@ -177,6 +177,12 @@ Website facts: `data/review/london_website_facts.csv` holds denominations, servi
 churches' own websites, one line per fact with the words on the page. `scripts/apply_website_facts.py` fills blank
 fields from it.
 
+Meeting places: `data/review/london_meeting_places.csv` lists churches placed at the meeting place their own website
+gives, with the words and page. `scripts/apply_postcodes.py` had moved most of them to the charity's registered
+postcode; `scripts/apply_meeting_places.py` puts them back and corrects links listed in
+`data/review/london_website_links.csv`. Both can be checked with `--check`. The same earlier step moved other
+points from a website address in the same way; those are not yet re-read.
+
 Duplicate records: `data/review/london_duplicate_check.csv` lists the 144 pairs of
 nearby records with the same website or a similar name, with a verdict for each.
 101 pairs were the same church listed twice (two charity registrations, or the

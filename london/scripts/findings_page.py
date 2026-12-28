@@ -50,8 +50,8 @@ def check():
         "average ward change 2011-21": -7.8, "steepest ward fall": -47,
         "confirmed worship places": 3236, "residents per confirmed church": 2719,
         "wards with no confirmed church": 15, "robust high-gap wards": 25,
-        "Church of England": 1044, "Pentecostal": 802, "Catholic": 357, "Baptist": 331, "Methodist": 221,
-        "Independent evangelical": 384, "African Initiated (Aladura)": 178, "no denomination group": 1142,
+        "Church of England": 1044, "Pentecostal": 805, "Catholic": 357, "Baptist": 331, "Methodist": 221,
+        "Independent evangelical": 385, "African Initiated (Aladura)": 178, "no denomination group": 1138,
         "founding year known": 624, "registration date known": 3549,
         "top 10 gap wards": ["St Dunstan's", "Southall Broadway", "Southall West", "Poplar", "Norwood Green",
                              "Lansbury", "Bromley South", "Hounslow Heath", "Loxford", "Bromley North"],
@@ -84,9 +84,9 @@ def build(page, e, BASE, upd_iso):
 # 2041" pair printed in the briefing for eleven boroughs; profiles() stops the
 # build if the computed pair differs, which keeps this code tied to the briefing's method. The pairs were set to the
 # rebuilt ward figures on 28 Dec 2026 (build/london/ward_rebuild.py); the briefing itself printed, for example, Ealing 49, 84.
-DECK = {"Barking and Dagenham": (21, 29), "Barnet": (46, 69), "Brent": (37, 60), "Camden": (19, 21),
-        "City of London": (0, 1), "Ealing": (47, 77), "Enfield": (41, 53), "Hillingdon": (50, 70),
-        "Hounslow": (50, 61), "Harrow": (51, 60), "Havering": (27, 45)}
+DECK = {"Barking and Dagenham": (22, 30), "Barnet": (46, 69), "Brent": (38, 60), "Camden": (18, 20),
+        "City of London": (0, 1), "Ealing": (46, 77), "Enfield": (41, 53), "Hillingdon": (50, 70),
+        "Hounslow": (50, 61), "Harrow": (50, 59), "Havering": (27, 45)}
 LENS = {"A": "one of the five core high-gap wards", "B": "among the wards needing most new churches by 2041",
         "C": "no known or probable worship place", "D": "among the largest rises in Christian share, 2011–21",
         "E": "among the largest falls in Christian share, 2001–21",
@@ -140,7 +140,7 @@ def profiles(e, BASE):
     Lall["gr"] = L["gr"]
     bad = [f"{b}: briefing {DECK[b]}, data {(S[b]['short'], S[b]['short41'])}" for b in DECK
            if DECK[b] and DECK[b] != (S[b]["short"], S[b]["short41"])]
-    if (Lall["short"], Lall["short41"], round(Lall["per"])) != (915, 1222, 2719):
+    if (Lall["short"], Lall["short41"], round(Lall["per"])) != (920, 1228, 2719):
         bad.append(f"London totals: {(Lall['short'], Lall['short41'], round(Lall['per']))}")
     if bad:
         raise SystemExit("borough profiles disagree with the briefing:\n  " + "\n  ".join(bad))

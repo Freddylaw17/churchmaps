@@ -1,5 +1,12 @@
 # Changelog
 
+## 28 December 2026 (meeting places and website links)
+
+- 33 churches now sit at the meeting place their own website gives, instead of the charity's registered address. 29 records change ward and 17 change borough. An earlier step (`scripts/apply_postcodes.py`) had moved most of them from the meeting place to the registered postcode, up to 18 km away. Each line, with the words and page, is in `data/review/london_meeting_places.csv`.
+- Ward and borough figures were recalculated. The 25 areas that stay high under every setting are the same. One of the 50 highest wards changes: Feltham North replaces High Street. The London planning scenario is 920 places (was 915), or 1,228 by 2041 (was 1,222).
+- 13 website links were corrected: 6 no longer lead to the church and were removed, 3 churches moved to a new address, and 4 sites have no secure version, so the link on the card failed. Reasons are in `data/review/london_website_links.csv`.
+- Correction: the entry below says 120 of 162 websites were readable and counted 24 addresses as not found. That was a fault in the reading program. Opened in a browser, 148 can be read. They add 4 denominations, 12 service times and 2 sets of languages; 1,138 records still say "not stated".
+
 ## 28 December 2026 (denominations, service times and languages from church websites)
 
 - The websites of 162 churches with no recorded denomination were read; 120 gave readable text. 31 churches now have a denomination (29 from their own website, 2 from their name), 64 have weekly service times and 8 have a worship language. 1,142 records still say "not stated" (was 1,173).

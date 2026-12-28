@@ -106,6 +106,13 @@
    "edge_m": 2,
    "location_basis": "Charity register contact address"
   },
+  "1126744": {
+   "name": "Wembley Family Church",
+   "named": "Northwick Park (E05013505)",
+   "point_in": "no ward (on a boundary or in a gap)",
+   "edge_m": 9,
+   "location_basis": "Meeting place given on the church website (read 2026-12-28); point at the centre of postcode HA0 2QA"
+  },
   "1128611": {
    "name": "Parish of Brentford",
    "named": "Brentford West (E05013608)",
@@ -161,13 +168,6 @@
    "point_in": "no ward (on a boundary or in a gap)",
    "edge_m": 4,
    "location_basis": "Church building at its charity register address (OpenStreetMap place of worship of the same name, 27 Dec 2026)"
-  },
-  "1191717": {
-   "name": "Lighthouse Ministry",
-   "named": "Greenwich Peninsula (E05014082)",
-   "point_in": "no ward (on a boundary or in a gap)",
-   "edge_m": 94,
-   "location_basis": "Worship address (church website, postcode) Point moved to the centre of postcode SE10 0YE (ONS Postcode Directory via postcodes.io, 2026-12-09): it was 9477 m away."
   },
   "801409": {
    "name": "The Charlton and Blackheath Christian Fellowship Trust",

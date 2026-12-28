@@ -1937,6 +1937,15 @@
 "ward": "Figge's Marsh",
 "ward_code": "E05013814"
 },
+"CR4 3AF": {
+"lat": 51.401711,
+"lon": -0.168938,
+"terminated": false,
+"borough": "Merton",
+"borough_code": "E09000024",
+"ward": "Cricket Green",
+"ward_code": "E05013813"
+},
 "CR4 3AU": {
 "lat": 51.403912,
 "lon": -0.170533,
@@ -2890,6 +2899,15 @@
 "borough_code": "E09000004",
 "ward": "Belvedere",
 "ward_code": "E05011218"
+},
+"DA17 6HT": {
+"lat": 51.485254,
+"lon": 0.160705,
+"terminated": false,
+"borough": "Bexley",
+"borough_code": "E09000004",
+"ward": "Erith",
+"ward_code": "E05011225"
 },
 "DA17 6JR": {
 "lat": 51.49351,
@@ -4295,6 +4313,15 @@
 "ward": "Maryland",
 "ward_code": "E05013917"
 },
+"E15 1HB": {
+"lat": 51.547527,
+"lon": 0.00755,
+"terminated": false,
+"borough": "Newham",
+"borough_code": "E09000025",
+"ward": "Maryland",
+"ward_code": "E05013917"
+},
 "E15 1JA": {
 "lat": 51.546879,
 "lon": 0.005503,
@@ -5126,6 +5153,15 @@
 "E18 2PU": {
 "lat": 51.599547,
 "lon": 0.018131,
+"terminated": false,
+"borough": "Redbridge",
+"borough_code": "E09000026",
+"ward": "Churchfields",
+"ward_code": "E05011238"
+},
+"E18 2QS": {
+"lat": 51.597443,
+"lon": 0.021763,
 "terminated": false,
 "borough": "Redbridge",
 "borough_code": "E09000026",
@@ -6239,6 +6275,15 @@
 "ward": "Shacklewell",
 "ward_code": "E05009382"
 },
+"E8 2LE": {
+"lat": 51.549179,
+"lon": -0.07491,
+"terminated": false,
+"borough": "Hackney",
+"borough_code": "E09000012",
+"ward": "Dalston",
+"ward_code": "E05009370"
+},
 "E8 2LJ": {
 "lat": 51.548919,
 "lon": -0.069512,
@@ -6904,6 +6949,15 @@
 "borough_code": "E09000001",
 "ward": "Portsoken",
 "ward_code": "E05009308"
+},
+"EC3N 2NR": {
+"lat": 51.510712,
+"lon": -0.077354,
+"terminated": false,
+"borough": "City of London",
+"borough_code": "E09000001",
+"ward": "Tower",
+"ward_code": "E05009310"
 },
 "EC3N 4AB": {
 "lat": 51.508275,
@@ -7984,6 +8038,15 @@
 "borough_code": "E09000015",
 "ward": "Headstone",
 "ward_code": "E05013550"
+},
+"HA2 0AH": {
+"lat": 51.571707,
+"lon": -0.353985,
+"terminated": false,
+"borough": "Harrow",
+"borough_code": "E09000015",
+"ward": "West Harrow",
+"ward_code": "E05013563"
 },
 "HA2 0HP": {
 "lat": 51.570612,
@@ -10568,6 +10631,15 @@
 "ward": "Hoxton West",
 "ward_code": "E05009378"
 },
+"N1 7PT": {
+"lat": 51.531389,
+"lon": -0.089617,
+"terminated": false,
+"borough": "Hackney",
+"borough_code": "E09000012",
+"ward": "Hoxton West",
+"ward_code": "E05009378"
+},
 "N1 7QG": {
 "lat": 51.5309,
 "lon": -0.091598,
@@ -11233,6 +11305,15 @@
 "borough_code": "E09000012",
 "ward": "Stoke Newington",
 "ward_code": "E05009385"
+},
+"N16 8TS": {
+"lat": 51.553252,
+"lon": -0.081994,
+"terminated": false,
+"borough": "Hackney",
+"borough_code": "E09000012",
+"ward": "Clissold",
+"ward_code": "E05009369"
 },
 "N16 9BN": {
 "lat": 51.556213,
@@ -13970,6 +14051,15 @@
 "ward": "Haverstock",
 "ward_code": "E05013660"
 },
+"NW5 4AP": {
+"lat": 51.553622,
+"lon": -0.150987,
+"terminated": false,
+"borough": "Camden",
+"borough_code": "E09000007",
+"ward": "Gospel Oak",
+"ward_code": "E05013658"
+},
 "NW5 4LB": {
 "lat": 51.550541,
 "lon": -0.157444,
@@ -15656,6 +15746,15 @@
 "RM9 4SJ": {
 "lat": 51.538539,
 "lon": 0.125171,
+"terminated": false,
+"borough": "Barking and Dagenham",
+"borough_code": "E09000002",
+"ward": "Eastbury",
+"ward_code": "E05014060"
+},
+"RM9 4UN": {
+"lat": 51.533335,
+"lon": 0.126486,
 "terminated": false,
 "borough": "Barking and Dagenham",
 "borough_code": "E09000002",
@@ -18830,6 +18929,15 @@
 "ward": "West Thamesmead",
 "ward_code": "E05014091"
 },
+"SE28 0ER": {
+"lat": 51.492772,
+"lon": 0.082691,
+"terminated": false,
+"borough": "Greenwich",
+"borough_code": "E09000011",
+"ward": "West Thamesmead",
+"ward_code": "E05014091"
+},
 "SE28 0HR": {
 "lat": 51.499902,
 "lon": 0.087814,
@@ -18847,6 +18955,15 @@
 "borough_code": "E09000011",
 "ward": "West Thamesmead",
 "ward_code": "E05014091"
+},
+"SE28 8AA": {
+"lat": 51.503215,
+"lon": 0.117692,
+"terminated": false,
+"borough": "Greenwich",
+"borough_code": "E09000011",
+"ward": "Thamesmead Moorings",
+"ward_code": "E05014090"
 },
 "SE28 8AS": {
 "lat": 51.505195,
@@ -19091,6 +19208,15 @@
 "ward": "Crofton Park",
 "ward_code": "E05013718"
 },
+"SE4 2JD": {
+"lat": 51.456864,
+"lon": -0.042638,
+"terminated": false,
+"borough": "Lewisham",
+"borough_code": "E09000023",
+"ward": "Telegraph Hill",
+"ward_code": "E05013732"
+},
 "SE4 2SA": {
 "lat": 51.46035,
 "lon": -0.033866,
@@ -19202,6 +19328,15 @@
 "SE5 7HG": {
 "lat": 51.476757,
 "lon": -0.091181,
+"terminated": false,
+"borough": "Southwark",
+"borough_code": "E09000028",
+"ward": "Camberwell Green",
+"ward_code": "E05011096"
+},
+"SE5 7HN": {
+"lat": 51.477,
+"lon": -0.091228,
 "terminated": false,
 "borough": "Southwark",
 "borough_code": "E09000028",
@@ -19796,6 +19931,15 @@
 "SE9 1DH": {
 "lat": 51.451491,
 "lon": 0.05024,
+"terminated": false,
+"borough": "Greenwich",
+"borough_code": "E09000011",
+"ward": "Eltham Town & Avery Hill",
+"ward_code": "E05014079"
+},
+"SE9 1HA": {
+"lat": 51.451538,
+"lon": 0.057798,
 "terminated": false,
 "borough": "Greenwich",
 "borough_code": "E09000011",
@@ -20684,6 +20828,15 @@
 "ward": "South Beddington & Roundshaw",
 "ward_code": "E05013763"
 },
+"SM6 9QU": {
+"lat": 51.357358,
+"lon": -0.138635,
+"terminated": false,
+"borough": "Sutton",
+"borough_code": "E09000029",
+"ward": "South Beddington & Roundshaw",
+"ward_code": "E05013763"
+},
 "SM6 9RP": {
 "lat": 51.357353,
 "lon": -0.141106,
@@ -20813,6 +20966,15 @@
 "SW11 2DE": {
 "lat": 51.465862,
 "lon": -0.177372,
+"terminated": false,
+"borough": "Wandsworth",
+"borough_code": "E09000032",
+"ward": "Falconbrook",
+"ward_code": "E05014012"
+},
+"SW11 2FR": {
+"lat": 51.465125,
+"lon": -0.172751,
 "terminated": false,
 "borough": "Wandsworth",
 "borough_code": "E09000032",
@@ -23393,6 +23555,15 @@
 "ward": "Nine Elms",
 "ward_code": "E05014015"
 },
+"SW8 4DJ": {
+"lat": 51.477582,
+"lon": -0.141997,
+"terminated": false,
+"borough": "Wandsworth",
+"borough_code": "E09000032",
+"ward": "Shaftesbury & Queenstown",
+"ward_code": "E05014019"
+},
 "SW8 4FE": {
 "lat": 51.477564,
 "lon": -0.147081,
@@ -23414,6 +23585,15 @@
 "SW9 0DA": {
 "lat": 51.471572,
 "lon": -0.116985,
+"terminated": false,
+"borough": "Lambeth",
+"borough_code": "E09000022",
+"ward": "Stockwell East",
+"ward_code": "E05014110"
+},
+"SW9 0QH": {
+"lat": 51.472421,
+"lon": -0.121716,
 "terminated": false,
 "borough": "Lambeth",
 "borough_code": "E09000022",
@@ -24400,6 +24580,15 @@
 "borough_code": "E09000018",
 "ward": "Heston Central",
 "ward_code": "E05013617"
+},
+"TW5 9PD": {
+"lat": 51.487616,
+"lon": -0.406506,
+"terminated": false,
+"borough": "Hounslow",
+"borough_code": "E09000018",
+"ward": "Cranford",
+"ward_code": "E05013612"
 },
 "TW5 9RG": {
 "lat": 51.481887,
