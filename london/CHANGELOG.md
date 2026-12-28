@@ -1,5 +1,12 @@
 # Changelog
 
+## 28 December 2026 (duplicate records merged, ward figures rebuilt)
+
+- 99 records that listed the same church twice were merged into the fuller record: 5,090 records become 4,991, and 3,335 worship places counted in ward statistics become 3,236. No church was removed: old links to a merged record open the kept one.
+- Ward figures now follow the map. They had not been recomputed since 205 points were moved earlier in December. New London totals: one worship place per 2,719 residents (was 2,639), 915 places short of an even spread (978), 1,222 by 2041 (1,292), and 1.5% of residents more than 1 km from a place (1.7%).
+- The ranking is stable: 48 of the 50 highest-scoring wards stay in the top 50, the same 25 stay there under all five weightings, and the middle change in rank is 8 places of 684.
+- New `build/london/ward_rebuild.py` recalculates all of this from the church list; `--check` runs on every push.
+
 ## 24 December 2026 (phone layout and accessibility)
 
 - The brand is now written as one word, "ChurchMaps", in page titles, share tags, the credit line and breadcrumbs (Freddy, 24 Dec 2026).

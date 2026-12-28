@@ -157,7 +157,7 @@ const pill=document.createElement('div');pill.className='sg9pill';pill.hidden=tr
 const sw=$('.searchwrap');sw&&sw.parentNode.insertBefore(pill,sw.nextSibling);
 function drawPill(){if(!S.sg9){pill.hidden=true;pill.innerHTML='';return}pill.hidden=false;
   pill.innerHTML=`<span>Showing <b>${esc(S.sg9.label)}</b> (${fmt(S.sg9.ids.size)})</span><button type="button" data-sg9x aria-label="Show all London">✕ All London</button>`}
-pill.addEventListener('click',e=>{if(e.target.closest('[data-sg9x]')){S.sg9=null;drawPill();update();map.fitBounds(bLayer.getBounds(),{padding:[10,10]})}});
+pill.addEventListener('click',e=>{if(e.target.closest('[data-sg9x]')){S.sg9=null;drawPill();update();homeFit()}});
 inp.addEventListener('input',()=>{if(S.sg9&&inp.value.trim()){S.sg9=null;drawPill();update()}});
 ['#reset','#qclear'].forEach(s=>{const b=$(s);b&&b.addEventListener('click',()=>{if(S.sg9){S.sg9=null;drawPill();setTimeout(update,0)}})});
 let hl=null;

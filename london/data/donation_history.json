@@ -2303,18 +2303,6 @@
   "don_trend": "Rising (over +15%)",
   "res_trend": "Steady (within ±15%)"
  },
- "1028128": {
-  "don_hist": [
-   [
-    "2022-03-31",
-    0,
-    952112,
-    1008724
-   ]
-  ],
-  "don_trend": null,
-  "res_trend": null
- },
  "1152061": {
   "don_hist": [
    [
@@ -4997,18 +4985,6 @@
   "don_trend": "Rising (over +15%)",
   "res_trend": "Rising (over +15%)"
  },
- "1054405": {
-  "don_hist": [
-   [
-    "2021-08-31",
-    401228,
-    537878,
-    206156
-   ]
-  ],
-  "don_trend": null,
-  "res_trend": null
- },
  "1172998": {
   "don_hist": [
    [
@@ -7188,6 +7164,18 @@
     602581,
     607821,
     50000
+   ]
+  ],
+  "don_trend": null,
+  "res_trend": null
+ },
+ "1204021": {
+  "don_hist": [
+   [
+    "2022-03-31",
+    0,
+    952112,
+    1008724
    ]
   ],
   "don_trend": null,

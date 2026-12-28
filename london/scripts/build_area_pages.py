@@ -3,7 +3,7 @@
 
 Every figure is worked out the same way as the map's borough card (index.html, borCard and
 bval), from the committed data:
-- data/wards.json: residents (pop, Census 2021), share Christian (chr, chr01), confirmed church
+- data/wards.json: residents (pop, Census 2021), share Christian (chr, chr01), known or probable worship place
   buildings (chc), Church Presence Gap Index (worked out from P1, P2, P3b and P4 with equal
   weights, as the map does by default, and ranked across the 684 wards). Borough shares and the
   index are ward figures averaged, weighted by residents; chc is summed.
@@ -133,7 +133,7 @@ def build():
 <div class="kpi"><div><b>{num(v['pts'])}</b><span>churches on the map</span></div>
 <div><b>{v['per10k']:.1f}</b><span>per 10,000 people · rank {rd} of {nb} (1 = fewest)</span></div>
 <div><b>{num(v['pop'])}</b><span>residents, Census 2021 · {len(v['ws'])} wards</span></div>
-<div><b>{num(v['chc'])}</b><span>confirmed church buildings · {v['chc'] / v['pop'] * 1e4:.1f} per 10,000</span></div>
+<div><b>{num(v['chc'])}</b><span>known or probable worship places · {v['chc'] / v['pop'] * 1e4:.1f} per 10,000</span></div>
 <div><b>{v['chr']:.0f}%</b><span>Christian in 2021 (2001: {v['chr01']:.0f}%)</span></div>
 <div><b>{v['idx']:.1f}</b><span>Church Presence Gap Index · {ordinal(v['rk_idx'])} of {nb}</span></div></div>
 <p class="note">The Church Presence Gap Index (0–100) combines four ward measures: residents who are not Christian,

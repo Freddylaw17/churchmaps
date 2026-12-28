@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25258058.svg)](https://doi.org/10.5281/zenodo.25258058)
 
-An interactive map of 5,090 churches in Greater London, set on top of public data
+An interactive map of 4,991 churches in Greater London, set on top of public data
 about the people who live around them: faith, deprivation, language, population
 growth, transport, schools, house prices and crime, ward by ward (684 wards in
 33 boroughs). It includes the Church Presence Gap Index, which ranks wards by how
@@ -32,7 +32,7 @@ and used on its own.
 
 | File | Contents |
 |---|---|
-| `churches.json` | 5,090 churches, 91 fields: name, denomination, borough, ward, address, coordinates and how they were found (`location_basis`), contacts, service times, languages, finances and five-year history (for registered charities), sources. `n` is the id: the charity number for registered charities, `OS…` for OpenStreetMap, `RC…` for Catholic parishes. |
+| `churches.json` | 4,991 churches, 96 fields: name, denomination, borough, ward, address, coordinates and how they were found (`location_basis`), contacts, service times, languages, finances and five-year history (for registered charities), sources. `n` is the id: the charity number for registered charities, `OS…` for OpenStreetMap, `RC…` for Catholic parishes. |
 | `attendance_reported.json` | Sunday attendance for the 224 churches that publish a figure, with what is counted, the year and the source, keyed by `n`. No estimates. |
 | `donation_history.json` | Donation and reserves trends, keyed by `n`. |
 | `wards.json` | 684 wards with all ward statistics shown on the map. |
@@ -104,6 +104,9 @@ python3 -m http.server 8000
 
 1. Edit the JSON in `data/`.
 2. Run `python3 scripts/build.py` to regenerate the CSV, GeoJSON and `data/js/` copies.
+   `data/js/churches.js` holds only what the map, list and filters need; the rest of each church
+   card is in `data/js/church/<borough>.js`, which the page fetches when a card is opened.
+   `node tests/data_split_check.js` checks that the two parts together equal `churches.json`.
 3. Run `python3 scripts/validate.py` to check the data.
 4. Run `python3 scripts/build_area_pages.py` to rebuild the borough pages in `borough/`.
 
@@ -119,6 +122,9 @@ search, church card or compare table stop working. It also checks that
 `vendor/leaflet-1.9.4.js` is the published file. GitHub Actions runs it on every
 push. To run it yourself: `npm install --no-save playwright`, then
 `npx playwright install chromium`.
+
+**Map layout.** `node tests/map_layout_check.js` checks the phone map height, the colour key, the card
+panel, 44 px controls, that no panel hides London on a desktop, and card details on demand.
 
 **Phone layout and accessibility.** `node tests/phone_a11y_check.js` serves the
 page at /london/ as churchmaps.org does and opens it on 360 and 390 px phones and a
@@ -146,14 +152,27 @@ point lies inside the borough and the ward its record names.
   1,117 m to 65 m at the 90th percentile; 3 remain more than 500 m away, listed with
   8 church-building points far from their postcode in
   `data/review/london_postcode_disagree.csv`.
-- 11 points still lie more than 100 m inside another borough (10 have no full
+- 10 points still lie more than 100 m inside another borough (all have no full
   postcode). They carry `point_check: "outside_borough"` and `point_borough`,
   and the page says "Map point may be wrong".
 - 12 borough, 19 ward and 19 ward-to-borough mismatches lie within 100 m of a
   boundary: the ward and borough layers are drawn at different detail.
 
 Ward-level figures in `data/wards.json` (churches per ward and the measures
-built on them) were made before these moves and have not been recomputed.
+built on them), the distance grid and the "churches needed" figures were rebuilt
+on 28 December 2026 by `build/london/ward_rebuild.py`, from the moved points and
+the merged records below. Its opening note says what the rebuilt method
+reproduces exactly and what only closely. `data/review/london_ward_changes_2026_12_28.csv`
+gives each ward before and after.
+
+Duplicate records: `data/review/london_duplicate_check.csv` lists the 144 pairs of
+nearby records with the same website or a similar name, with a verdict for each.
+101 pairs were the same church listed twice (two charity registrations, or the
+register and a building), so 99 records were merged into the fuller one
+(`scripts/migrations/2026_12_28b_merge_duplicates.py`,
+`data/review/london_merged_records.csv`). The kept record carries the old ids in
+`merged_ids`, so old links still open it. Accounts were not added together.
+Records whose address is withheld were not searched.
 
 All of them are listed in `data/known_issues.json`. A new mismatch, or a listed
 one that no longer occurs, fails the check; after a fix run
