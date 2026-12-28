@@ -57,8 +57,8 @@
   <url><loc>https://churchmaps.org/tokyo/ja/ward/adachi/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://churchmaps.org/tokyo/ja/ward/katsushika/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://churchmaps.org/tokyo/ja/ward/edogawa/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://churchmaps.org/tokyo/research/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://churchmaps.org/research/</loc></url>
+  <url><loc>https://churchmaps.org/tokyo/research/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/research/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://churchmaps.org/london/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://churchmaps.org/london/facts/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://churchmaps.org/london/findings/</loc><lastmod>2026-12-11</lastmod></url>
@@ -1792,4 +1792,82 @@
   <url><loc>https://churchmaps.org/warsaw/areas/wilanow-niski/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://churchmaps.org/warsaw/areas/zawady/</loc><lastmod>2026-12-23</lastmod></url>
   <!-- area_pages:end -->
+  <!-- downloads:start -->
+  <url><loc>https://churchmaps.org/accra/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/addis-ababa/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/algiers/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/almaty/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/amsterdam/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/athens/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/auckland/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/baghdad/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/bangkok/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/bogota/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/brussels/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/bucharest/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/budapest/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/buenos-aires/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/cairo/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/caracas/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/casablanca/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/copenhagen/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/dar-es-salaam/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/dhaka/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/doha/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/dubai/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/dublin/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/frankfurt/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/geneva/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/havana/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/helsinki/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/hk/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/ho-chi-minh-city/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/istanbul/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/jakarta/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/jerusalem/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/johannesburg/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/kabul/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/kampala/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/karachi/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/khartoum/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/kinshasa/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/kuala-lumpur/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/kyiv/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/lagos/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/lima/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/lisbon/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/london/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/luanda/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/luxembourg/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/madrid/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/manila/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/mexico-city/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/milan/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/moscow/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/mumbai/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/nairobi/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/niamey/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/nyc/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/oslo/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/paris/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/phnom-penh/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/prague/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/riyadh/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/sanaa/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/santiago/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/sao-paulo/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/seoul/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/shenzhen/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/singapore/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/stockholm/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/sydney/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/taipei/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/tehran/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/tokyo/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/toronto/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/tunis/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/vienna/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/warsaw/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://churchmaps.org/yangon/data/</loc><lastmod>2026-12-28</lastmod></url>
+  <!-- downloads:end -->
 </urlset>

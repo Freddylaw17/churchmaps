@@ -573,6 +573,8 @@ def outputs():
     out['research/index.html'] = research_html(read('research/index.html'), rows)
     out['sitemap.xml'] = sitemap_xml(read('sitemap.xml'), ['/compare/', '/insights/'] + [a[0] for a in arts if a[0] != '/compare/' and a not in EXTERNAL_ARTICLES] + [a[0] for a in EXTERNAL_ARTICLES], rows)
     out['llms.txt'] = llms_txt(read('llms.txt'), rows, arts)
+    from city_downloads import add_pages
+    add_pages(out)
     return out
 
 
