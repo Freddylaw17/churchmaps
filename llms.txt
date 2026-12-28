@@ -324,7 +324,7 @@ Key facts (December 2026):
 - [Mexico City: neighbourhoods with the largest church presence gap](https://churchmaps.org/mexico-city/areas/): 29 areas, each with its own page.
 - [Milan: neighbourhoods with the largest church presence gap](https://churchmaps.org/milan/areas/): 2 areas, each with its own page.
 - [Moscow: districts with the largest church presence gap](https://churchmaps.org/moscow/areas/): 4 areas, each with its own page.
-- [Mumbai: areas with the largest church presence gap](https://churchmaps.org/mumbai/areas/): 16 areas, each with its own page.
+- [Mumbai: areas with the largest church presence gap](https://churchmaps.org/mumbai/areas/): 15 areas, each with its own page.
 - [Nairobi: wards with the largest church presence gap](https://churchmaps.org/nairobi/areas/): 5 areas, each with its own page.
 - [Niamey: areas with the largest church presence gap](https://churchmaps.org/niamey/areas/): 9 areas, each with its own page.
 - [Oslo: sub-districts with the largest church presence gap](https://churchmaps.org/oslo/areas/): 1 areas, each with its own page.

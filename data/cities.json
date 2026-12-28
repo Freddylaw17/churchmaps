@@ -2535,7 +2535,7 @@
    "listings_per_10k": 0.1,
    "same_basis": true,
    "comparable": true,
-   "walk_no_church_pct": 51.0,
+   "walk_no_church_pct": 50.0,
    "map_url": "https://churchmaps.org/mumbai/",
    "facts_url": "https://churchmaps.org/mumbai/facts/",
    "churches_url": "https://churchmaps.org/mumbai/churches/",

@@ -1,0 +1,228 @@
+ward,gap_rank,stable_top_fifth,share_of_200_draws_stable,rank_p5_in_draws,rank_p95_in_draws
+"Ward 39, Appapada",1,yes,0.99,1,1
+"Ward 26, Damu Nagar",2,yes,0.94,2,15
+"Ward 28, Kandivali East",3,yes,0.62,3,68
+"Ward 161, Asalpha",4,yes,0.91,2,18
+"Ward 38, Appapada",5,yes,0.96,4,13
+"Ward 4, Ashokvan",6,yes,1.0,4,11
+"Ward 115, Jamil Nagar",7,yes,1.0,5,12
+"Ward 3, Dahisar East",8,yes,0.98,8,24
+"Ward 160, Narayan Nagar",9,yes,1.0,8,17
+"Ward 151, Sai Baba Nagar",10,yes,1.0,9,16
+"Ward 145, Cheeta Camp",11,yes,1.0,10,17
+"Ward 31, Gandhinagar",12,,0.19,11,39
+"Ward 135, Mankhurd",13,yes,0.7,5,105
+"Ward 129, Azad Nagar",14,yes,0.98,15,23
+"Ward 37, Kurar",15,,0.01,16,27
+"Ward 96, Behram Pada",16,yes,0.88,18,26
+"Ward 140, Tata Nagar",17,yes,0.48,16,67
+"Ward 134, Shanti Nagar",18,,0.38,3,36
+"Ward 133, Ramabai Sahakar Nagar",19,,0.0,20,61
+"Ward 29, Kandivali East",20,,0.0,23,123
+"Ward 138, Milan Colony",21,,0.3,3,46
+"Ward 171, Hill Road Nagar",22,,0.0,22,30
+"Ward 128, Ghatkopar West",23,,0.0,14,36
+"Ward 136, Adarsh Nagar",24,,0.34,4,37
+"Ward 127, Jagdusha Nagar",25,,0.07,18,41
+"Ward 36, Malad East",26,,0.0,25,39
+"Ward 42, Appapada",27,,0.0,25,32
+"Ward 5, Ravanpada",28,,0.0,26,49
+"Ward 137, Shivaji Nagar",29,,0.23,5,40
+"Ward 139, New Limboni Baug",30,,0.0,19,126
+"Ward 143, Maharashtra Nagar",31,,0.0,14,131
+"Ward 148, Prayag Nagar",32,,0.0,29,36
+"Ward 20, Bunder Pakhadi Gaon",33,,0.0,30,39
+"Ward 123, Varsha Nagar",34,,0.0,33,49
+"Ward 62, Motilal Nagar I",35,,0.0,19,95
+"Ward 6, Ovaripada",36,,0.0,35,93
+"Ward 179, Nadkarni Park",37,,0.0,35,56
+"Ward 78, Prem Nagar",38,,0.25,4,54
+"Ward 150, Garib Janta Nagar",39,,0.0,37,45
+"Ward 175, Sardar Vallabhbhai Patel Nagar",40,,0.0,26,147
+"Ward 23, Kandivali East",41,,0.0,39,123
+"Ward 53, Aarey Milk Colony",42,,0.0,32,51
+"Ward 49, Madh",43,,0.0,29,65
+"Ward 114, Sai Nagar",44,,0.0,40,48
+"Ward 11, Daulat Nagar",45,,0.0,18,98
+"Ward 77, Takshila Colony",46,,0.0,33,70
+"Ward 116, Kanjur West",47,,0.0,43,53
+"Ward 170, Naik Nagar",48,,0.0,45,61
+"Ward 112, Bhandup West",49,,0.0,47,57
+"Ward 41, Adivasi Nagar",50,,0.0,47,55
+"Ward 74, Sriput Nagar",51,,0.0,42,62
+"Ward 94, Golibar",52,,0.0,46,57
+"Ward 73, Shyam Nagar",53,,0.07,21,75
+"Ward 181, Panchsheel Nagar",54,,0.46,2,96
+"Ward 2, N. L. Complex",55,,0.0,53,80
+"Ward 163, Sunder Baug",56,,0.0,53,61
+"Ward 141, Govandi East",57,,0.55,7,91
+"Ward 92, Bandra Kurla Complex",58,,0.0,54,63
+"Ward 183, Kala Qila",59,,0.0,42,99
+"Ward 40, Nagari Niwara Colony",60,,0.0,57,66
+"Ward 27, Anita Nagar",61,,0.0,60,133
+"Ward 173, Anik Nagar",62,,0.0,55,128
+"Ward 125, Ghatkopar",63,,0.0,57,129
+"Ward 44, Pathanwadi",64,,0.0,62,130
+"Ward 169, Kurla East",65,,0.0,63,78
+"Ward 162, Jarimari",66,,0.0,44,135
+"Ward 156, Tunga Village",67,,0.0,61,139
+"Ward 19, Charkop",68,,0.0,66,114
+"Ward 52, Dindoshi",69,,0.0,64,88
+"Ward 142, Lallubhai Compound",70,,0.53,7,82
+"Ward 168, Kurla West",71,,0.0,56,74
+"Ward 61, Oshiwara",72,,0.0,48,133
+"Ward 119, Hariyali",73,,0.0,67,77
+"Ward 176, Indira Nagar",74,,0.0,45,134
+"Ward 159, Asalpha",75,,0.0,71,86
+"Ward 167, Buddha Colony",76,,0.0,66,86
+"Ward 12, Mafco Colony",77,,0.0,35,165
+"Ward 197, Mahalakshmi",78,,0.0,66,138
+"Ward 118, Vikhroli East",79,,0.0,72,83
+"Ward 124, Pirojsha Godrej Nagar",80,,0.0,70,93
+"Ward 45, Malad East",81,,0.0,75,129
+"Ward 95, Kherwadi",82,,0.0,75,86
+"Ward 72, Natwar Nagar",83,,0.0,60,129
+"Ward 84, Irla Gaon",84,,0.0,69,134
+"Ward 66, Dhangar Wadi",85,,0.0,31,121
+"Ward 126, Damodar Park",86,,0.0,58,95
+"Ward 111, Bhandup Village East",87,,0.0,78,88
+"Ward 48, Malwani",88,,0.0,41,137
+"Ward 180, Antop Hill",89,,0.0,20,114
+"Ward 87, Dauri Nagar",90,,0.0,81,92
+"Ward 155, Mahul",91,,0.0,76,188
+"Ward 18, Charkop Sector 7",92,,0.0,84,92
+"Ward 59, Versova Koliwada",93,,0.0,86,94
+"Ward 80, Andheri East",94,,0.0,85,131
+"Ward 187, Bhatiya Nagar",95,,0.0,77,125
+"Ward 186, Saibaba Nagar",96,,0.0,50,99
+"Ward 25, Thakur Village",97,,0.0,89,140
+"Ward 57, Bhagat Singh Nagar",98,,0.0,87,98
+"Ward 206, Cotton Green",99,,0.0,58,103
+"Ward 56, Motilal Nagar III",100,,0.0,93,112
+"Ward 79, Aghadi Nagar",101,,0.0,80,128
+"Ward 184, Dharavi",102,,0.0,61,134
+"Ward 174, Wadala",103,,0.0,59,182
+"Ward 88, Anand Nagar",104,,0.0,95,106
+"Ward 89, Lasunwadi",105,,0.0,96,107
+"Ward 14, Rajendra Nagar",106,,0.0,88,168
+"Ward 99, Khar Danda Koliwada",107,,0.0,96,107
+"Ward 1, I C Colony",108,,0.0,80,167
+"Ward 43, Koknipada",109,,0.0,99,116
+"Ward 113, Govind Nagar",110,,0.0,102,111
+"Ward 109, Tanajiwadi",111,,0.0,103,113
+"Ward 35, Orlem",112,,0.0,104,117
+"Ward 204, Lal Baug",113,,0.0,94,123
+"Ward 166, Kismat Nagar",114,,0.0,105,121
+"Ward 83, Bamanwada",115,,0.0,109,121
+"Ward 97, Santacruz West",116,,0.0,109,126
+"Ward 46, Malad West",117,,0.0,111,125
+"Ward 117, Bhandup East",118,,0.0,110,123
+"Ward 157, Lumbini Buddha Vihar",119,,0.0,114,127
+"Ward 215, Tulsi Wadi",120,,0.0,118,203
+"Ward 93, Bandra East",121,,0.0,114,127
+"Ward 21, Renuka Nagar",122,,0.0,115,127
+"Ward 154, Deonar",123,,0.0,94,132
+"Ward 34, Janakalyan Nagar",124,,0.0,39,130
+"Ward 185, Joglekar Nagar",125,,0.0,95,131
+"Ward 47, Orlem",126,,0.0,123,133
+"Ward 188, Sheshwadi",127,,0.0,102,136
+"Ward 164, Kamani",128,,0.0,122,132
+"Ward 198, BDD Chawl",129,,0.0,122,168
+"Ward 199, Shantinagar",130,,0.0,97,171
+"Ward 90, Kalina",131,,0.0,128,136
+"Ward 158, Chandivali",132,,0.0,124,139
+"Ward 10, Govind Nagar",133,,0.0,132,169
+"Ward 146, Anushakti Nagar",134,,0.0,75,183
+"Ward 58, Motilal Nagar I",135,,0.0,133,144
+"Ward 165, Hallow Pul",136,,0.0,132,146
+"Ward 104, Vijay Nagar",137,,0.0,135,144
+"Ward 22, Kandivali West",138,,0.0,136,148
+"Ward 205, Dock Labour Colony",139,,0.0,68,147
+"Ward 85, Shastri Nagar",140,,0.0,125,186
+"Ward 76, Kondivita Village",141,,0.0,139,150
+"Ward 82, Greater Indra Nagar",142,,0.0,139,165
+"Ward 147, Fertilizer Colony",143,,0.0,131,157
+"Ward 64, Jogeshwari West",144,,0.0,102,182
+"Ward 203, Railway Colony",145,,0.0,143,161
+"Ward 216, Bharat Nagar",146,,0.0,143,166
+"Ward 30, Kamala Nagar",147,,0.0,145,157
+"Ward 121, Paspoli Village",148,,0.0,146,156
+"Ward 196, Worli",149,,0.0,132,212
+"Ward 91, Mathuradas Colony",150,,0.0,143,154
+"Ward 9, Juipada",151,,0.0,151,220
+"Ward 120, Vikhroli West",152,,0.0,149,160
+"Ward 17, Sai Baba Nagar",153,,0.0,153,163
+"Ward 153, Nagesh Patil Wadi",154,,0.0,148,160
+"Ward 60, Lokhandwala Complex",155,,0.0,153,192
+"Ward 33, Kharodi",156,,0.0,76,171
+"Ward 16, Ashtavinayak Nagar",157,,0.0,153,164
+"Ward 105, Mulund East",158,,0.0,156,165
+"Ward 15, Kora Kendra",159,,0.0,155,199
+"Ward 201, Sewri",160,,0.0,145,166
+"Ward 63, Jogeshwari West",161,,0.0,99,173
+"Ward 54, Jawahar Nagar",162,,0.0,89,186
+"Ward 65, Azad Nagar",163,,0.0,131,179
+"Ward 209, Darukhana",164,,0.0,111,195
+"Ward 51, Goregaon East",165,,0.0,82,174
+"Ward 202, Mahadevchi Wadi",166,,0.0,108,174
+"Ward 7, Kandarpada",167,,0.0,133,169
+"Ward 130, Vidya Vihar West",168,,0.0,162,179
+"Ward 131, Ghatkopar East",169,,0.0,92,176
+"Ward 189, Matunga Labour Camp",170,,0.0,165,177
+"Ward 81, MIDC",171,,0.0,166,173
+"Ward 75, Shivaji Nagar",172,,0.0,167,176
+"Ward 13, Borivali East",173,,0.0,66,181
+"Ward 50, Bangur Nagar",174,,0.0,171,192
+"Ward 152, Chembur",175,,0.0,171,179
+"Ward 223, Dongri",176,,0.0,171,205
+"Ward 110, Sonapur",177,,0.0,176,182
+"Ward 144, Govandi West",178,,0.0,105,198
+"Ward 103, Rampada",179,,0.0,177,184
+"Ward 214, Cumballa Hill",180,,0.0,177,187
+"Ward 213, Kamathipura",181,,0.0,181,203
+"Ward 195, Lower Parel",182,,0.0,171,191
+"Ward 211, Nagpada",183,,0.0,174,198
+"Ward 192, Kasarwadi",184,,0.0,183,192
+"Ward 191, Dadar West",185,,0.0,184,200
+"Ward 182, Mahim",186,,0.0,176,193
+"Ward 220, Gulal Wadi",187,,0.0,168,195
+"Ward 86, Saki Naka",188,,0.0,171,197
+"Ward 68, Versova",189,,0.0,185,206
+"Ward 102, Lal Mati (Lal Mitti)",190,,0.0,188,194
+"Ward 149, Chheda Nagar",191,,0.0,188,196
+"Ward 132, Vidya Vihar East",192,,0.0,184,203
+"Ward 172, Guru Tegh Bahadur Nagar",193,,0.0,176,206
+"Ward 208, Anjeer Wadi",194,,0.0,160,218
+"Ward 70, Vile Parle West",195,,0.0,137,196
+"Ward 24, Kandivali East",196,,0.0,84,187
+"Ward 32, Marve",197,,0.0,194,199
+"Ward 193, Worli Koliwada",198,,0.0,155,206
+"Ward 55, Goregaon West",199,,0.0,195,219
+"Ward 122, Powai",200,,0.0,196,202
+"Ward 177, Matunga East",201,,0.0,196,206
+"Ward 207, Shantinagar",202,,0.0,181,212
+"Ward 8, Dahisar West",203,,0.0,199,206
+"Ward 69, Juhu",204,,0.0,199,216
+"Ward 217, Gamdevi",205,,0.0,199,214
+"Ward 212, Byculla West",206,,0.0,168,211
+"Ward 71, Chandrabai Nagar",207,,0.0,196,208
+"Ward 67, Andheri West",208,,0.0,188,218
+"Ward 106, Hariom Nagar",209,,0.0,205,211
+"Ward 178, Wadala Village",210,,0.0,207,212
+"Ward 107, Mulund West",211,,0.0,207,213
+"Ward 194, Prabhadevi",212,,0.0,195,214
+"Ward 108, Mulund Colony",213,,0.0,210,214
+"Ward 190, Matunga West",214,,0.0,193,219
+"Ward 224, Masjid Bunder",215,,0.0,209,217
+"Ward 226, Cuffe Parade",216,,0.0,213,217
+"Ward 210, Mazgaon",217,,0.0,204,219
+"Ward 200, Parel",218,,0.0,216,219
+"Ward 98, Khar",219,,0.0,216,219
+"Ward 219, Malabar Hill",220,,0.0,220,221
+"Ward 218, Girgaon",221,,0.0,217,223
+"Ward 100, Linking Road Shopping area",222,,0.0,221,222
+"Ward 101, Bandra West",223,,0.0,222,223
+"Ward 227, Colaba",224,,0.0,224,225
+"Ward 221, Bhuleshwar",225,,0.0,224,225
+"Ward 222, Kalbadevi",226,,0.0,226,226
+"Ward 225, Fort",227,,0.0,227,227
