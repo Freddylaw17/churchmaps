@@ -66,8 +66,8 @@ LONDON = {
     'listings': 4991,          # rows in data/churches.csv
     'in_wards': 4924,          # sum of wards.csv "ch" (listings placed in one of the 684 wards)
     'pinned': 3302,            # churches.csv pc == 1: position from a building, address or postcode
-    'ward_centre': 1689,       # churches.csv location_precision == ward_centroid
-    'venues': 3236,            # sum of wards.csv "chc": churches with a known or probable worship place
+    'ward_centre': 1704,       # churches.csv location_precision == ward_centroid
+    'venues': 3221,            # sum of wards.csv "chc": churches with a known or probable worship place
 }
 
 text = lambda s: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
@@ -409,7 +409,7 @@ def counting_page(rows):
     other = [r for r in rows if not r['same_basis']]
     headline = 'How many churches are there in a city? Why the answer depends on what you count'
     title = headline + ' | ChurchMaps'
-    desc = ('London has 4,991 church listings, 3,236 of them with a known or probable worship place. What each count means, which one '
+    desc = ('London has 4,991 church listings, 3,221 of them with a known or probable worship place. What each count means, which one '
             'ChurchMaps uses where, and how to quote church numbers without mixing them up.')
     quote = (f'ChurchMaps’ London map lists {L["listings"]:,} churches with a public source (December 2026). The {L["venues"]:,} with a known or probable worship place '
              f'give {fmt(lon["card_rate"])} churches per 10,000 residents; all {L["listings"]:,} listings give {fmt(lon["listings_per_10k"])}, '

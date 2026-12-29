@@ -1,5 +1,20 @@
 # Changelog
 
+## 28 December 2026 (every other point placed from a church website, read again)
+
+- 178 more records placed from a church website were read again, one by one. 158 now have an address confirmed by the church website (153) or by a public directory of worship places (5). 116 points move more than 1 km, 51 more than 5 km, the furthest 22 km. The words, page and date for each are in `data/review/london_meeting_places.csv`.
+- 15 addresses are now hidden, because no public source shows that the church meets there and some look like homes. The points show the centre of the ward, and the address and phone number are gone from the data. The ids and reasons are in `data/review/london_address_hidden.csv`; the log of earlier moves no longer lists their postcodes. 5 records were already right.
+- 1,704 addresses are hidden in all (was 1,689). 3,221 records have a known or probable worship place (was 3,236): one per 2,732 residents (was 2,719). The London planning scenario is 934 places (was 920), or 1,241 by 2041 (was 1,228). About 150,000 residents live more than 1 km from a mapped worship place.
+- The 25 areas that stay high under every setting and the ten highest wards are the same; the ninth and tenth change places. Heston Central and Stratford Olympic Park replace Hounslow Central and Upper Edmonton among the 50 highest.
+- Correction: the site said 25 of 30 moved points were right. That check used the registered address, not where the church meets. Of 178 moved points read again, 166 were better before the move. The findings and methodology pages now say so.
+
+## 28 December 2026 (meeting places and website links)
+
+- 33 churches now sit at the meeting place their own website gives, instead of the charity's registered address. 29 records change ward and 17 change borough. An earlier step (`scripts/apply_postcodes.py`) had moved most of them from the meeting place to the registered postcode, up to 18 km away. Each line, with the words and page, is in `data/review/london_meeting_places.csv`.
+- Ward and borough figures were recalculated. The 25 areas that stay high under every setting are the same. One of the 50 highest wards changes: Feltham North replaces High Street. The London planning scenario is 920 places (was 915), or 1,228 by 2041 (was 1,222).
+- 13 website links were corrected: 6 no longer lead to the church and were removed, 3 churches moved to a new address, and 4 sites have no secure version, so the link on the card failed. Reasons are in `data/review/london_website_links.csv`.
+- Correction: the entry below says 120 of 162 websites were readable and counted 24 addresses as not found. That was a fault in the reading program. Opened in a browser, 148 can be read. They add 4 denominations, 12 service times and 2 sets of languages; 1,138 records still say "not stated".
+
 ## 28 December 2026 (denominations, service times and languages from church websites)
 
 - The websites of 162 churches with no recorded denomination were read; 120 gave readable text. 31 churches now have a denomination (29 from their own website, 2 from their name), 64 have weekly service times and 8 have a worship language. 1,142 records still say "not stated" (was 1,173).

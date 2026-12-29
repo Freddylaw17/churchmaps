@@ -147,7 +147,8 @@ point lies inside the borough and the ward its record names.
   `scripts/apply_postcodes.py` then moved 205 points to their postcode's centre
   (93 that lay inside another borough, 112 more than 500 m from their own
   postcode), only where the postcode lies in the borough the record lists. Each
-  move is logged in `data/review/london_point_moves.csv`. For records not placed
+  move was logged in `data/review/london_point_moves.csv`; 192 of the 205 were later
+  corrected or hidden (see "Meeting places" below), and the log now holds the other 13. For records not placed
   on a church building, the distance from point to postcode fell from
   1,117 m to 65 m at the 90th percentile; 3 remain more than 500 m away, listed with
   8 church-building points far from their postcode in
@@ -176,6 +177,13 @@ Records whose address is withheld are not looked up. A record with `acc_from` sh
 Website facts: `data/review/london_website_facts.csv` holds denominations, service times and languages read on
 churches' own websites, one line per fact with the words on the page. `scripts/apply_website_facts.py` fills blank
 fields from it.
+
+Meeting places: `data/review/london_meeting_places.csv` lists churches placed at the meeting place their own website
+gives, with the words and page. `scripts/apply_postcodes.py` had moved most of them to the charity's registered
+postcode; `scripts/apply_meeting_places.py` puts them back and corrects links listed in
+`data/review/london_website_links.csv`. Both can be checked with `--check`. Addresses that no public
+source confirms as a meeting place are listed, without the address, in `data/review/london_address_hidden.csv` and are
+shown like the addresses the register withholds.
 
 Duplicate records: `data/review/london_duplicate_check.csv` lists the 144 pairs of
 nearby records with the same website or a similar name, with a verdict for each.
