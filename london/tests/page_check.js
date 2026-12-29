@@ -209,6 +209,11 @@ const SCAN = () => {
     await page.fill('#q', 'baptist'); await page.waitForTimeout(800);
     const found = await page.evaluate(() => S.rows.length);
     check(found > 0 && found < s.churches, `search narrows the list (${found} for "baptist")`);
+    const redraws = await page.evaluate(async () => { // a key must not wait for the list and map: they are redrawn once, after typing stops
+      const u = update, q = document.getElementById('q'); let n = 0; update = function (...x) { n++; return u.apply(this, x); };
+      try { for (const v of ['m', 'me', 'met', 'meth', 'metho']) { q.value = v; q.dispatchEvent(new Event('input', {bubbles: true})); }
+        const during = n; await new Promise(r => setTimeout(r, 900)); return [during, n, S.rows.length]; } finally { update = u; } });
+    check(redraws[0] === 0 && redraws[1] === 1 && redraws[2] > 0, `typing five letters redraws the list and map once, after the last key (${redraws.join(', ')})`);
     await page.fill('#q', ''); await page.waitForTimeout(600);
     await page.evaluate(() => select(TOP[0].n)); await page.waitForTimeout(500);
     check(await page.evaluate(() => !document.getElementById('card').hidden && document.querySelector('#card h2').textContent === TOP[0].name), 'a church card opens with the church name');

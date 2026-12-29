@@ -8,6 +8,11 @@ function norm(s){s=String(s==null?'':s);let o='';for(const ch of s)o+=s2t[ch]||c
 function toks(s){return norm(s).split(' ').filter(Boolean)}
 function dl(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p2=null,p=Array.from({length:n+1},(_,j)=>j);
   for(let i=1;i<=m;i++){const c=[i];let best=i;for(let j=1;j<=n;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<best)best=v}if(best>2)return 9;p2=p;p=c}return p[n]}
+/* the same words come up in many names, so a word is compared with a search word only once */
+let memo=new Map();
+function wordScore(tk,w){let m=memo.get(tk);if(!m){if(memo.size>40)memo.clear();memo.set(tk,m=new Map())}let s=m.get(w);if(s!==undefined)return s;s=0;
+  const lim=tk.length>=8?2:1,far=Math.abs(tk.length-w.length)>lim;const d1=far?9:dl(tk,w),d2=w.length>tk.length+1?dl(tk,w.slice(0,tk.length)):9;
+  if(d1<=lim)s=1.6-0.3*d1;else if(d2<=lim)s=1.1-0.3*d2;m.set(w,s);return s}
 function tokScore(tk,it){
   if(CJK.test(tk)){const i=it._c.indexOf(tk);if(i<0)return 0;return i===0?4:3}
   let best=0;
@@ -15,9 +20,7 @@ function tokScore(tk,it){
     if(w===tk)return 4;
     if(w.startsWith(tk)){best=Math.max(best,tk.length>=2?3.5:2.5);continue}
     if(tk.length>=3&&w.includes(tk)){best=Math.max(best,2);continue}
-    if(tk.length>=4&&best<1.6){const lim=tk.length>=8?2:1;
-      const d1=dl(tk,w),d2=w.length>tk.length+1?dl(tk,w.slice(0,tk.length)):9;
-      if(d1<=lim)best=Math.max(best,1.6-0.3*d1);else if(d2<=lim)best=Math.max(best,1.1-0.3*d2)}
+    if(tk.length>=4&&best<1.6)best=Math.max(best,wordScore(tk,w))
   }
   if(!best&&tk.length>=4&&it._c.replace(/ /g,'').includes(tk))best=2;
   return best}
@@ -234,7 +237,7 @@ function items(){const out=[];
 SG9.attach({input:inp,items,dynamicHead:'Nearest churches',
   dynamic:q=>{const p=fullPC(q);return p?[{p:1,k:'Near',l:'Churches near '+p.join(' '),s:'Nearest first, with distances',go:()=>nearPC(p)}]:[]},
   label:'Church and place suggestions',placeHead:'Places',churchHead:'Churches',
-  count:q=>{const t=($('#count')||{}).textContent||'';const m=t.match(/^([\d,]+) of/);return m?+m[1].replace(/,/g,''):(/^All/.test(t)?null:null)},
+  count:q=>{if(typeof S.q==='string'&&S.q)return DATA.filter(d=>match(d)).length;const t=($('#count')||{}).textContent||'';const m=t.match(/^([\d,]+) of/);return m?+m[1].replace(/,/g,''):(/^All/.test(t)?null:null)},
   allText:(n,q)=>`Show all ${fmt(n)} churches matching “${esc(q)}” in the list`,
   noneText:q=>`No church or place matches “${esc(q)}”. Try part of a church name, a borough, ward or postcode (e.g. SW18).`,
   showAll:q=>{showList()}});

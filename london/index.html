@@ -1789,6 +1789,10 @@ const passBase=d=>{
   return true};
 const failsOf=d=>{const r=[];for(const k in S.f){if(S.f[k]&&!d._f[k].includes(S.f[k]))r.push(k)}return r};
 /* The long menus under "More filters" are rewritten only while that box is open; opening it brings them up to date. */
+/* Same choices as before: only the counts that changed are rewritten, which is much quicker than building the menu again. */
+function setOpts(sel,h,vals,ns,cur){if(sel._h===h)return;sel._h=h;sel._o=[vals,ns,cur];const o=sel.options;
+  if(o.length!==vals.length+1){sel.innerHTML=h;return}
+  vals.forEach((v,i)=>{const x=o[i+1],t=v+' ('+ns[i]+')',off=!(ns[i]||v===cur);if(x.text!==t)x.textContent=t;if(x.disabled!==off)x.disabled=off})}
 function renderFilterOptions(){
   const shut=!$('#filters').open;
   const cnt={};FILTERS.forEach(f=>cnt[f.k]=new Map());
@@ -1796,7 +1800,7 @@ function renderFilterOptions(){
     FILTERS.forEach(f=>{if(fl.length===1&&fl[0]!==f.k)return;d._f[f.k].forEach(v=>cnt[f.k].set(v,(cnt[f.k].get(v)||0)+1))})});
   document.querySelectorAll('#fgroups select').forEach(sel=>{const f=FILTERS.find(x=>x.k===sel.dataset.f);const cur=S.f[f.k]||'';
     if(shut&&sel.options.length&&!document.getElementById('uxf-'+f.k)){sel.value=cur;sel.classList.toggle('on',!!cur);return}
-    const h=`<option value="">Any</option>`+f.vals.map(v=>{const c=cnt[f.k].get(v)||0;return `<option value="${esc(v)}"${c||v===cur?'':' disabled'}>${esc(v)} (${c})</option>`}).join('');if(sel._h!==h){sel._h=h;sel.innerHTML=h}
+    const ns=f.vals.map(v=>cnt[f.k].get(v)||0),h=`<option value="">Any</option>`+f.vals.map((v,i)=>`<option value="${esc(v)}"${ns[i]||v===cur?'':' disabled'}>${esc(v)} (${ns[i]})</option>`).join('');setOpts(sel,h,f.vals,ns,cur);
     sel.value=cur;sel.classList.toggle('on',!!cur)});
   const chips=Object.entries(S.f).filter(([k,v])=>v).map(([k,v])=>{const f=FILTERS.find(x=>x.k===k);return `<button class="chip" data-chip="${k}" type="button" title="Remove filter">${esc(f.l)}: ${esc(v)} ×</button>`});
   $('#chips').innerHTML=chips.join('');$('#chips').hidden=!chips.length;
@@ -1988,6 +1992,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('.xbtn');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);xtoast(`Downloaded ${lbl}.`)}});
 let XDL=null;if(window.claude&&claude.use){claude.use('downloads').then(d=>{XDL=d;if(!d)document.querySelectorAll('.xbtn[data-x=csv]').forEach(b=>b.hidden=true)}).catch(()=>{document.querySelectorAll('.xbtn[data-x=csv]').forEach(b=>b.hidden=true)})}
 function update(redrawMap=true){
+  if(qTimer){clearTimeout(qTimer);qTimer=0}
   let rows=TOP.filter(d=>match(d)).sort(SORTS[S.sort]);if(S.q&&S.sort!=='near'){const nm=d=>norm(d.name+' '+(d.legal_name||'')).includes(S.q);rows=[...rows.filter(nm),...rows.filter(d=>!nm(d))]}if(!S.keepLim)S.lim=400;S.keepLim=false;S.rows=rows;
   CCACHE={};renderTiles();renderFilterOptions();renderList(rows);renderLegend();
   {const bb=$('#borback');if(bb){bb.hidden=!S.f.bor||S.view!=='map';bb.textContent=S.f.bor?`${S.f.bor} · ← Back to all of London`:''}}
@@ -2011,11 +2016,16 @@ document.addEventListener('click',e=>{
 });
 function resetAll(){S.q='';S.f={};S.scopes.clear();S.hidden.clear();$('#q').value='';update()}
 $('#reset').onclick=resetAll;$('#qclear').onclick=()=>{$('#q').value='';S.q='';update();$('#q').focus()};
-$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#q').value='';S.q='';update()}if(e.key==='Enter'){const f=$('#list .item');if(f)select(f.dataset.n)}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#q').value='';S.q='';update()}if(e.key==='Enter'){qFlush();const f=$('#list .item');if(f)select(f.dataset.n)}});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
 try{if(window.innerWidth>820&&localStorage.getItem('clFilters')==='1')$('#filters').open=true}catch(e){}
 $('#filters').addEventListener('toggle',()=>{try{localStorage.setItem('clFilters',$('#filters').open?'1':'0')}catch(e){}});
-[['#q','q','input'],['#sort','sort','change']].forEach(([s,k,ev])=>$(s).addEventListener(ev,e=>{S[k]=k==='q'?norm(e.target.value.trim()):e.target.value;update()}));
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;update()});
+/* Typing must never wait for the page: the search words are kept at once, and the list and map are redrawn after a short pause.
+   A redraw for new search words leaves the ward colours alone, because they do not depend on the search. */
+let qTimer=0,qOnly=false;
+function qFlush(){if(!qTimer)return;clearTimeout(qTimer);qTimer=0;qOnly=true;try{update()}finally{qOnly=false}}
+$('#q').addEventListener('input',e=>{const v=norm(e.target.value.trim());if(v===S.q)return;S.q=v;clearTimeout(qTimer);qTimer=setTimeout(qFlush,200)});
 function setView(v){S.view=v;$('#shell').dataset.view=v;$('#tableView').hidden=v!=='table';$('#aboutView').hidden=v!=='about';$('#legend').hidden=v!=='map';[['#vMap','map'],['#vTable','table'],['#vAbout','about']].forEach(([s,k])=>{$(s).setAttribute('aria-pressed',k===v);$(s).setAttribute('aria-selected',k===v)});if(v==='about')$('#card').hidden=true;if(v==='map')setTimeout(()=>map.invalidateSize(),50);window.scrollTo(0,0);update()}
 $('#vMap').onclick=()=>setView('map');$('#vTable').onclick=()=>setView('table');$('#vAbout').onclick=()=>setView('about');
 document.querySelectorAll('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.color));
@@ -2142,11 +2152,11 @@ const wLayer=L.geoJSON(WG,{renderer:CANV,style:wstyle,onEachFeature:(f,l)=>{cons
   l.bindTooltip(()=>{const w=WBY[c],m=WM[S.wm];const v=m.key(w);return `<b>${esc(w.n)}</b> · ${esc(w.b)}<br>${esc(m.label)}: ${m.cat?esc(LISA[v][0]):v==null?'–':m.f(v)}${S.wm==='idx'?` · ${rkTxt(w)}`:''}${biv()?(()=>{const m2=WM[S.wm2],v2=m2.key(w);return `<br>${esc(m2.label)}: ${v2==null?'–':m2.f(v2)}<br><i>${esc(bdesc(w))}</i>`})():''}${S.wm==='lang'?`<br>${fmtN(langV(w.b,S.lang,'sp'))} ${esc(S.lang)} speakers in ${esc(w.b)}; ${langV(w.b,S.lang,'nc')} church${langV(w.b,S.lang,'nc')===1?'':'es'} in this index worship in ${esc(S.lang)}`:''}`},{sticky:true,direction:'top'})}});
 const bLines=L.geoJSON(GEO,{pane:'wlines',interactive:false,style:()=>({fill:false,color:cssv('--ink'),weight:1.1,opacity:.55})});
 function wRender(){
-  const on=S.wm!=='off'&&S.view==='map';
-  if(on){WB=WM[S.wm].cat?[]:breaks(WM[S.wm]);if(biv()){BT1=terts(WM[S.wm]);BT2=terts(WM[S.wm2])}if(!map.hasLayer(wLayer)){wLayer.addTo(map);wLayer.bringToBack()}if(!map.hasLayer(bLines))bLines.addTo(map);wLayer.setStyle(wstyle);bLines.setStyle({color:cssv('--ink')})}
+  const on=S.wm!=='off'&&S.view==='map',same=qOnly&&on&&map.hasLayer(wLayer);
+  if(same);else if(on){WB=WM[S.wm].cat?[]:breaks(WM[S.wm]);if(biv()){BT1=terts(WM[S.wm]);BT2=terts(WM[S.wm2])}if(!map.hasLayer(wLayer)){wLayer.addTo(map);wLayer.bringToBack()}if(!map.hasLayer(bLines))bLines.addTo(map);wLayer.setStyle(wstyle);bLines.setStyle({color:cssv('--ink')})}
   else{wLayer.remove();bLines.remove()}
   if(S.pts==='none')mk.remove();else if(!map.hasLayer(mk))mk.addTo(map);
-  wLegend(on);
+  if(!same)wLegend(on);
   if($('#wm')&&$('#wm').value!==S.wm)$('#wm').value=S.wm;
   if($('#wm2')&&$('#wm2').value!==S.wm2)$('#wm2').value=S.wm2;
   $('#wts').hidden=S.wm!=='idx';$('#wlang').hidden=S.wm!=='lang'&&S.wm2!=='lang';$('#wbivn').hidden=!(S.wm2&&!biv());
@@ -2428,7 +2438,7 @@ if(st&&!box.parentNode){const ff=$1('#filters');ff?st.insertBefore(box,ff):st.ap
 
 const _rfo=renderFilterOptions;renderFilterOptions=function(){_rfo();
   MAIN.forEach(k=>{const src=fg&&fg.querySelector(`select[data-f="${k}"]`),dst=$1('#uxf-'+k);if(!src||!dst)return;
-    if(dst._h!==src._h){dst._h=src._h;dst.innerHTML=src._h}dst.value=S.f[k]||'';dst.classList.toggle('on',!!S.f[k])});
+    if(dst._h!==src._h){if(src._o)setOpts(dst,src._h,...src._o);else{dst._h=src._h;dst.innerHTML=src._h}}dst.value=S.f[k]||'';dst.classList.toggle('on',!!S.f[k])});
   /* counts for the preset buttons, ignoring the preset itself */
   const keep=S.f.pre;S.f.pre='';let all=0,pre=0;
   TOP.forEach(d=>{if(!passBase(d))return;if(failsOf(d).length)return;all++;if(d._f.pre[0]===PRE)pre++});
