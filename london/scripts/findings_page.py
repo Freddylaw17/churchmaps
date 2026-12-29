@@ -56,7 +56,25 @@ def check():
         "top 10 gap wards": ["St Dunstan's", "Southall Broadway", "Southall West", "Poplar", "Norwood Green",
                              "Lansbury", "Bromley South", "Hounslow Heath", "Bromley North", "Loxford"],
     }
-    return [f"{k}: page says {want[k]}, data gives {got[k]}" for k in want if want[k] != got[k]]
+    bad = [f"{k}: page says {want[k]}, data gives {got[k]}" for k in want if want[k] != got[k]]
+    # tables typed into findings_body.html that move when a church point moves
+    body = (ROOT / "scripts/findings_body.html").read_text(encoding="utf-8")
+    hid = sum(1 for c in C if c["location_precision"] == "ward_centroid")
+    cells = [f"{hid:,} of {len(C):,} records ({100 * hid / len(C):.1f}%)"]
+    order = sorted(W, key=lambda w: -int(_f(w["rk"])))
+    spend = {}
+    for c in C:
+        if c["rank"] and c["scope"] != "National body":
+            spend[c["wc"]] = spend.get(c["wc"], 0) + _f(c["spend3"])
+    for i in range(5):
+        g = order[round(len(W) * i / 5):round(len(W) * (i + 1) / 5)]
+        p = sum(_f(w["pop"]) for w in g)
+        cells.append(f"<td>{1e4 * sum(_f(w['chc']) for w in g) / p:.2f}</td><td>£{sum(spend.get(w['c'], 0) for w in g) / p:.0f}</td>")
+    top = {w["c"] for w in W if _f(w["rk"]) <= 137}
+    for d in ("Church of England", "Pentecostal", "Catholic", "Baptist", "Methodist"):
+        r = [c for c in C if c["denom_group"] == d]
+        cells.append(f"<td>{d}</td><td>{100 * sum(c['wc'] in top for c in r) / len(r):.1f}%</td>")
+    return bad + [f"findings_body.html lacks {x}" for x in cells if x not in body]
 
 
 def table(head, rows, note=""):
