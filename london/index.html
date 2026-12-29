@@ -2798,7 +2798,8 @@ SORTS.st=(a,b)=>(a._sd??1e9)-(b._sd??1e9)||a.name.localeCompare(b.name);
 {const so=$1('#sort');so.insertAdjacentHTML('beforeend','<option value="st">Sort: nearest to a station</option>')}
 const stIco='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/></svg>';
 const chIco='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="currentColor"/></svg>';
-function nearBlock(d){const nb=LD3near(d,500);NEAR.set(d.n,nb);
+/* a hidden address sits at the centre of its ward, so distances from it would mislead: no block */
+function nearBlock(d){if(d.location_precision==='ward_centroid')return '';const nb=LD3near(d,500);NEAR.set(d.n,nb);
  const st=d._st?`<div class="uxnr" title="${escH((d._st.l.length?d._st.l:d._st.m).join(', '))}">${stIco}<span><b>${escH(d._st.n)}</b> station · ${N(Math.round(d._sd/10)*10)} m, about ${walk(d._sd)} min on foot</span></div>`:(XL.d?'':'<div class="uxnr src">Nearest station: loading…</div>');
  const same=nb.filter(x=>x[1]<15).length;
  const ch=`<div class="uxnr">${chIco}<span><b>${nb.length}</b> other church${nb.length===1?'':'es'} within 500 m${same?`, ${same} at the same address`:''}${nb.length?` · <button type="button" class="lnk" data-near="${escH(d.n)}">Show them</button>`:''}</span></div>`;

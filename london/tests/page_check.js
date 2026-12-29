@@ -117,6 +117,10 @@ const SCAN = () => {
     check(s.list > 0 && s.uxmain > 0, 'church list and main filters are filled');
     check(s.cls <= CLS_BUDGET, `layout shift ${s.cls.toFixed(3)} within ${CLS_BUDGET}`);
 
+    const hid = await page.evaluate(() => { const has = d => { select(d.n); return !!document.querySelector('#card .uxnear'); };
+      return {hidden: has(TOP.find(d => d.location_precision === 'ward_centroid')), shown: has(TOP.find(d => d.location_precision === 'building'))}; });
+    check(!hid.hidden && hid.shown, 'a hidden address shows no station distance or nearby count; a known building does');
+
     // 2. controls
     console.log(`${name}: no attendance estimates`);
     const att = await page.evaluate(() => { const none = TOP.find(d => !d.att), rep = TOP.find(d => d.att);
