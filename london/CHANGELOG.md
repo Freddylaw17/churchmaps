@@ -1,5 +1,9 @@
 # Changelog
 
+## 29 December 2026 (faster search box)
+
+- Typing in the search box no longer waits for the page. The list, map and menus are redrawn once, 0.2 seconds after the last key, and the ward colours are left alone because they do not depend on the search. Results are the same as before.
+
 ## 29 December 2026 (cards with a hidden address)
 
 - Cards for the 1,704 churches whose address is hidden no longer show the nearest station or the number of churches within 500 m. Both were measured from the centre of the ward, not from the church.
