@@ -1,5 +1,9 @@
 # Changelog
 
+## 29 December 2026 (cards with a hidden address)
+
+- Cards for the 1,704 churches whose address is hidden no longer show the nearest station or the number of churches within 500 m. Both were measured from the centre of the ward, not from the church.
+
 ## 28 December 2026 (every other point placed from a church website, read again)
 
 - 178 more records placed from a church website were read again, one by one. 158 now have an address confirmed by the church website (153) or by a public directory of worship places (5). 116 points move more than 1 km, 51 more than 5 km, the furthest 22 km. The words, page and date for each are in `data/review/london_meeting_places.csv`.
