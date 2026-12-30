@@ -35,7 +35,7 @@ def render(city, record, ja=False):
     schema = json.dumps({'@context':'https://schema.org',**ld},ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     rate = '' if public else f'<p><b>{city["card_rate"]} per 10,000 residents.</b> {esc(city["card_basis"].rstrip("."))}.</p>'
     if slug=='london':
-        rate += '<p>Counting all 4,991 directory entries gives 5.67 per 10,000. Use the first figure to compare places where people can go. <a href="/insights/counting-churches/">How the two counts differ</a></p>'
+        rate += '<p>Counting all 4,992 directory entries gives 5.67 per 10,000. Use the first figure to compare places where people can go. <a href="/insights/counting-churches/">How the two counts differ</a></p>'
     source = esc(city['residents_source'] or 'See key facts')
     image = 'https://churchmaps.org/' + ('tokyo/preview.png' if slug == 'tokyo' else f'previews/{slug}.png')
     extras = ''

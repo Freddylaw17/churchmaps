@@ -296976,7 +296976,7 @@
  {
   "rank": null,
   "n": "OSMw562225198",
-  "name": "Hope Community Church (WC2H 9PS)",
+  "name": "Hope Church West End",
   "scope": "No accounts of its own",
   "borough": "Camden",
   "postcode": "WC2H 9PS",
@@ -296990,8 +296990,8 @@
   "vs": "Partly verified",
   "acc_note": "Not found on the charity register. Churches with income under £5,000 a year do not have to register, and some are part of a larger registered church under another name.",
   "vn": [
-   "Listed on Google Maps as “Hope Church West End” (13 reviews, latest review a month ago) (24 Nov 2026). The name differs, so the church may have been renamed or another church may use the building.",
-   "Denomination from its own website (https://hopechurchwestend.co.uk): “Hope Community Church in September 2025. We are part of the Grace Baptist Association and warmly welcome people of all ages and” (read 24 Nov 2026)."
+   "Denomination from its own website (https://hopechurchwestend.co.uk): “Hope Community Church in September 2025. We are part of the Grace Baptist Association and warmly welcome people of all ages and” (read 24 Nov 2026).",
+   "Name, address, service time and the 2025 merger confirmed on the church's own website (https://hopechurchwestend.co.uk) on 30 Dec 2026, after a visitor's correction."
   ],
   "website": "hopechurchwestend.co.uk",
   "denom_group": "Baptist",
@@ -297012,7 +297012,11 @@
    "location",
    "match",
    "source"
-  ]
+  ],
+  "remark": "Formed in September 2025, when Hope Community Church and Mosaic Multicultural Church merged.",
+  "address": "34 Neal Street, London",
+  "services": "Sunday 10:30am",
+  "services_src": "Church website"
  },
  {
   "rank": null,
@@ -357669,5 +357673,43 @@
    "match",
    "source"
   ]
+ },
+ {
+  "rank": null,
+  "n": "WEB001",
+  "name": "The Boathouse Church, Putney",
+  "scope": "No accounts of its own",
+  "remark": "Meets in the school hall. One of the Co-Mission network of churches.",
+  "denom_group": "Independent evangelical",
+  "denomination": "Co-Mission (independent evangelical church-planting network)",
+  "borough": "Wandsworth",
+  "postcode": "SW15 1LY",
+  "lat": 51.46916,
+  "lon": -0.22854,
+  "location_basis": "Meeting place given on the church website (read 2026-12-30); point at the school (OpenStreetMap)",
+  "address": "Oasis Academy Putney, 184 Lower Richmond Road, London",
+  "website": "https://www.theboathousechurch.co.uk/",
+  "services": "Sunday 10:30am",
+  "services_src": "Church website",
+  "spend": null,
+  "src": "web",
+  "source_url": "https://www.theboathousechurch.co.uk/Groups/368837/Our_Location.aspx",
+  "vs": "Partly verified",
+  "vn": [
+   "Added after a visitor reported it missing. Meeting place, service time and network confirmed on the church's own website on 30 Dec 2026."
+  ],
+  "acc_by": {
+   "n": "1139922",
+   "name": "Co-Mission Churches",
+   "why": "The church's website says it operates through The Co-Mission Churches Trust, which files one set of accounts for its churches.",
+   "in_index": true,
+   "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1139922"
+  },
+  "ps": "Worship place (church website)",
+  "pc": 1,
+  "wc": "E05014022",
+  "wn": "Thamesfield",
+  "lg": [],
+  "location_precision": "address"
  }
 ]

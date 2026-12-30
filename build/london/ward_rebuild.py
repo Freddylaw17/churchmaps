@@ -23,7 +23,7 @@ import csv
 import gzip
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +47,7 @@ pop, non, oth = (np.array([int(r[k]) for r in LS]) for k in ("residents", "no_re
 lwi = np.array([wi[r["ward24"]] for r in LS])
 agg = lambda v: np.bincount(lwi, v, nW)
 wpop = agg(pop)
-counted0 = {n: c for n, _, c in B["records"]}
+counted0 = defaultdict(lambda: True, {n: c for n, _, c in B["records"]})  # a church added since then counts
 size = lambda s: 1.0 if not s else min(4.0, max(0.25, (s / 60000) ** 0.5))
 
 
