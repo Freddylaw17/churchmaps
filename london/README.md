@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25258058.svg)](https://doi.org/10.5281/zenodo.25258058)
 
-An interactive map of 4,991 churches in Greater London, set on top of public data
+An interactive map of 4,992 churches in Greater London, set on top of public data
 about the people who live around them: faith, deprivation, language, population
 growth, transport, schools, house prices and crime, ward by ward (684 wards in
 33 boroughs). It includes the Church Presence Gap Index, which ranks wards by how
@@ -32,7 +32,7 @@ and used on its own.
 
 | File | Contents |
 |---|---|
-| `churches.json` | 4,991 churches, 96 fields: name, denomination, borough, ward, address, coordinates and how they were found (`location_basis`), contacts, service times, languages, finances and five-year history (for registered charities), sources. `n` is the id: the charity number for registered charities, `OS…` for OpenStreetMap, `RC…` for Catholic parishes. |
+| `churches.json` | 4,992 churches, 96 fields: name, denomination, borough, ward, address, coordinates and how they were found (`location_basis`), contacts, service times, languages, finances and five-year history (for registered charities), sources. `n` is the id: the charity number for registered charities, `OS…` for OpenStreetMap, `RC…` for Catholic parishes, `WEB…` for churches found only on their own website. |
 | `attendance_reported.json` | Sunday attendance for the 224 churches that publish a figure, with what is counted, the year and the source, keyed by `n`. No estimates. |
 | `donation_history.json` | Donation and reserves trends, keyed by `n`. |
 | `wards.json` | 684 wards with all ward statistics shown on the map. |
@@ -184,6 +184,10 @@ postcode; `scripts/apply_meeting_places.py` puts them back and corrects links li
 `data/review/london_website_links.csv`. Both can be checked with `--check`. Addresses that no public
 source confirms as a meeting place are listed, without the address, in `data/review/london_address_hidden.csv` and are
 shown like the addresses the register withholds.
+
+Corrections from visitors: each one sent through the "Suggest a correction" form is checked on the church's own
+website before it is used, and applied by a dated script such as `scripts/migrations/2026_12_30_visitor_corrections.py`.
+Who sent it is not stored in this repository.
 
 Duplicate records: `data/review/london_duplicate_check.csv` lists the 144 pairs of
 nearby records with the same website or a similar name, with a verdict for each.

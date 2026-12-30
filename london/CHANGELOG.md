@@ -1,5 +1,12 @@
 # Changelog
 
+## 30 December 2026 (first corrections from visitors)
+
+- Hope Community Church (WC2H 9PS) is now called Hope Church West End. It merged with Mosaic Multicultural Church in September 2025. Address and Sunday service time added.
+- The Boathouse Church, Putney, was missing and is now on the map at Oasis Academy Putney, where it meets. Its accounts are part of The Co-Mission Churches Trust.
+- Both were checked on the church's own website on 30 December 2026. The changes are in `scripts/migrations/2026_12_30_visitor_corrections.py`.
+- The map now lists 4,992 churches (was 4,991). 3,222 have a known or probable worship place (was 3,221): one per 2,731 residents (was 2,732). The London planning scenario is 933 places (was 934), or 1,240 by 2041 (was 1,241). Thamesfield ward now counts 5 worship places (was 4). The 50 highest wards and the 25 areas that stay high under every setting are the same.
+
 ## 29 December 2026 (faster search box)
 
 - Typing in the search box no longer waits for the page. The list, map and menus are redrawn once, 0.2 seconds after the last key, and the ward colours are left alone because they do not depend on the search. Results are the same as before.

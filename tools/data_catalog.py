@@ -63,11 +63,11 @@ EXTERNAL_ARTICLES = [
 # London's own counts, from Freddylaw17/london data/churches.csv and data/wards.csv (28 Dec 2026
 # data). They explain why the London card and the London key facts page use different numbers.
 LONDON = {
-    'listings': 4991,          # rows in data/churches.csv
-    'in_wards': 4924,          # sum of wards.csv "ch" (listings placed in one of the 684 wards)
-    'pinned': 3302,            # churches.csv pc == 1: position from a building, address or postcode
+    'listings': 4992,          # rows in data/churches.csv
+    'in_wards': 4925,          # sum of wards.csv "ch" (listings placed in one of the 684 wards)
+    'pinned': 3288,            # churches.csv pc == 1: position from a building, address or postcode
     'ward_centre': 1704,       # churches.csv location_precision == ward_centroid
-    'venues': 3221,            # sum of wards.csv "chc": churches with a known or probable worship place
+    'venues': 3222,            # sum of wards.csv "chc": churches with a known or probable worship place
 }
 
 text = lambda s: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
@@ -409,7 +409,7 @@ def counting_page(rows):
     other = [r for r in rows if not r['same_basis']]
     headline = 'How many churches are there in a city? Why the answer depends on what you count'
     title = headline + ' | ChurchMaps'
-    desc = ('London has 4,991 church listings, 3,221 of them with a known or probable worship place. What each count means, which one '
+    desc = ('London has 4,992 church listings, 3,222 of them with a known or probable worship place. What each count means, which one '
             'ChurchMaps uses where, and how to quote church numbers without mixing them up.')
     quote = (f'ChurchMaps’ London map lists {L["listings"]:,} churches with a public source (December 2026). The {L["venues"]:,} with a known or probable worship place '
              f'give {fmt(lon["card_rate"])} churches per 10,000 residents; all {L["listings"]:,} listings give {fmt(lon["listings_per_10k"])}, '
@@ -435,7 +435,7 @@ def counting_page(rows):
 </ul>
 <h2>How to quote a church number</h2>
 <ol class="steps">
-<li><strong>Say what was counted.</strong> “4,991 churches with a public source in ChurchMaps’ London map”, not “London has 4,991 churches”.</li>
+<li><strong>Say what was counted.</strong> “4,992 churches with a public source in ChurchMaps’ London map”, not “London has 4,992 churches”.</li>
 <li><strong>Give the date and the area.</strong> Lists change; each key facts page and <a href="/data/cities.json">cities.json</a> carry the version and date.</li>
 <li><strong>Give the population and its year</strong> when you quote a rate. Populations on ChurchMaps come from different censuses, registers and estimates.</li>
 <li><strong>Keep the coverage grade.</strong> On partial and low maps the true number of churches is higher than the list.</li>
