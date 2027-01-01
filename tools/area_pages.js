@@ -32,7 +32,7 @@ const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const wr=(f,s)=>{fs.mkdirSync(path.dirname(path.join(ROOT,f)),{recursive:true});fs.writeFileSync(path.join(ROOT,f),s)};
 const plain=s=>String(s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 const slugify=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’`]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-function clip(s,max){s=s.replace(/\s+/g,' ').trim();if(s.length<=max)return s;const c=s.slice(0,max-1);return c.slice(0,c.lastIndexOf(' ')).replace(/[,;:·]$/,'')+'…'}
+function clip(s,max){s=s.replace(/\s+/g,' ').trim();if(s.length<=max)return s;const c=s.slice(0,max);return c.slice(0,c.lastIndexOf(' ')).replace(/[,;:·]$/,'')}
 
 // Template maps on the home page whose data has stable high-gap areas, coverage grade not "public".
 function eligibleMaps(){
@@ -163,7 +163,7 @@ function areaPage(id,g,a,slugs,image){
  const noWalk=dd('No listed church within a 15-minute walk'),onMap=dd('Churches on this map');
  const peers=g.areas.filter(x=>x!==a&&x.b===a.b).sort((x,y)=>x.gr[0]-y.gr[0]);
  const name=a.n+(a.b&&!a.n.includes(a.b)?`, ${a.b}`:'');
- const title=clip(`${a.n}, ${city}: church presence and access`,84)+' | ChurchMaps';
+ const title=clip(`${a.n}, ${city}`,52)+' | ChurchMaps';
  let desc=`${a.n}, ${city}: rank ${a.gr[0]} of ${g.n} ${units} on the Church Presence Gap Index${res?`, ${res} residents`:''}${noWalk?`, ${noWalk.replace(/ of residents$/,'')} with no listed church within a 15-minute walk`:''}.`;
  if(desc.length>160)desc=`${a.n}, ${city}: rank ${a.gr[0]} of ${g.n} ${units} on the Church Presence Gap Index${res?`, ${res} residents`:''}.`;
  desc=clip(desc,160);
@@ -210,7 +210,7 @@ ${g.people.map(a=>{const pg=page.get(a.id);return `<tr><td class="num">${a.rank}
 function indexPage(id,g,slugs,image){
  const city=g.city,units=unitOf(g.gapDef),url=`${SITE}${id}/areas/`,map=`${SITE}${id}/`,d=g.ds.dateModified||'';
  const rows=g.areas.slice().sort((x,y)=>x.gr[0]-y.gr[0]);
- const title=clip(`${city}: ${units} with the largest church presence gap`,84)+' | ChurchMaps';
+ const title=clip(`${city}: high-gap areas`,52)+' | ChurchMaps';
  const desc=clip(`The ${rows.length} ${units} of ${city} that stay in the top fifth of the Church Presence Gap Index under almost every weighting, with residents, rank ranges and churches nearby.`,160);
  const ld={'@context':'https://schema.org','@graph':[
   {'@type':'CollectionPage','@id':url,url,name:title,description:desc,inLanguage:'en',dateModified:d||undefined,isPartOf:{'@id':SITE+'#site'},about:{'@id':map+'#dataset'},

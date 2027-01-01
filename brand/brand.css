@@ -72,6 +72,11 @@ body.cm{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)
 .cm-menu summary::-webkit-details-marker{display:none}
 .cm-menu div{position:absolute;right:0;top:52px;z-index:5;min-width:190px;display:flex;flex-direction:column;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(16,38,63,.16)}
 
+/* Key facts and citation blocks added for search and AI citation (Marine 1.2 tokens). */
+:where(.cm) .seo-keyfacts,:where(.cm) .seo-faq{margin:24px 0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+:where(.cm) .seo-keyfacts h2,:where(.cm) .seo-faq h2{margin-top:0}
+:where(.cm) .seo-h1{font:400 28px/36px var(--display);margin:.4em 0}
+
 /* controls (guide p.11): 6 px corners, 44 px targets */
 :where(.cm) .cm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;box-sizing:border-box;border-radius:var(--r);border:0;background:var(--accent);color:var(--accent-ink);font:700 16px/22px var(--body);text-decoration:none;cursor:pointer}
 :where(.cm) .cm-btn.quiet{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px var(--line)}

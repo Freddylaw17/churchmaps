@@ -66,6 +66,8 @@ def brand(path, html, fonts, header):
     light = 'prefers-color-scheme' not in styles
     # 1. fonts + brand.css, after the page's own styles so equal-weight rules resolve to the brand
     html = html.replace('</head>', fonts.rstrip('\n') + '\n</head>', 1)
+    if 'rel="icon"' not in html.split('</head>', 1)[0]:
+        html = html.replace('</head>', '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">\n</head>', 1)
     # 2. body class
     def body(m):
         tag = m.group(0)

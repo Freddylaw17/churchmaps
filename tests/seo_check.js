@@ -50,7 +50,7 @@ function privacy(f){const h=rd(f);for(const [re,what] of PRIV){const m=h.match(r
 function checkPage(p,{map,generated}){
  const f=p+'index.html',h=rd(f),u=SITE+p,where=f;
  const lang=(h.match(/<html[^>]*\slang="([^"]+)"/)||[])[1];if(!lang)bad(where,'no <html lang>');
- const tr=/<title>([^<]*)<\/title>/,t=meta(h,tr)||(h.match(tr)||[])[1]; // a page whose scripts mention '</head>' before its title still has oneif(!t||t.length<15||t.length>100)bad(where,`title must be 15–100 characters (has ${t?t.length:0})`);
+ const tr=/<title>([^<]*)<\/title>/,t=meta(h,tr)||(h.match(tr)||[])[1]; // a page whose scripts mention '</head>' before its title still has oneif(!t||t.length<15||t.length>65)bad(where,`title must be 15–65 characters (has ${t?t.length:0})`);
  const d=meta(h,/<meta name="description" content="([^"]*)"/);
  if(!d||[...d].length<50||[...d].length>160)bad(where,`meta description must be 50–160 characters (has ${d?[...d].length:0}); og:description can be longer`);
  if(meta(h,/<link rel="canonical" href="([^"]*)"/)!==u)bad(where,'canonical must be '+u);

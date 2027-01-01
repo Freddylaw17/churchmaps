@@ -408,9 +408,9 @@ def counting_page(rows):
     same = [r for r in rows if r['same_basis']]
     other = [r for r in rows if not r['same_basis']]
     headline = 'How many churches are there in a city? Why the answer depends on what you count'
-    title = headline + ' | ChurchMaps'
-    desc = ('London has 4,992 church listings, 3,222 of them with a known or probable worship place. What each count means, which one '
-            'ChurchMaps uses where, and how to quote church numbers without mixing them up.')
+    title = 'How many churches are in a city? | ChurchMaps'
+    desc = ('London has 4,992 church listings and 3,222 with a known or probable worship place. '
+            'How to quote each count without mixing them up.')
     quote = (f'ChurchMaps’ London map lists {L["listings"]:,} churches with a public source (December 2026). The {L["venues"]:,} with a known or probable worship place '
              f'give {fmt(lon["card_rate"])} churches per 10,000 residents; all {L["listings"]:,} listings give {fmt(lon["listings_per_10k"])}, '
              f'using the 2021 Census population of {lon["residents"]:,}.')
@@ -454,9 +454,9 @@ def walking_page(rows):
     rs.sort(key=lambda r: (['broad', 'partial', 'low'].index(r['coverage']), r['walk_no_church_pct']))
     broad = [r for r in rs if r['coverage'] == 'broad']
     headline = 'How many people live more than a 15-minute walk from a listed church?'
-    title = headline + ' | ChurchMaps'
-    desc = ('The share of residents with no listed church within a 15-minute walk, city by city, grouped by how complete each '
-            'list is, with what the figure can and cannot show.')
+    title = 'A 15-minute walk from a listed church | ChurchMaps'
+    desc = ('Share of residents with no listed church within a 15-minute walk, city by city, '
+            'and what that figure can and cannot show.')
     lo, hi = broad[0], broad[-1]
     quote = (f'Among ChurchMaps cities with broad coverage, the share of residents with no listed church within a 15-minute walk '
              f'ranges from {lo["walk_no_church_pct"]:g}% in {lo["name"]} to {hi["walk_no_church_pct"]:g}% in {hi["name"]} '
@@ -490,8 +490,8 @@ def walking_page(rows):
 def insights_page(rows, arts):
     path = '/insights/'
     title = 'Insights: Research from Open Church Data | ChurchMaps'
-    desc = ('Short research articles built from ChurchMaps open data: how to count churches, how cities compare and how '
-            'far residents live from a listed church. Every figure is sourced and can be downloaded.')
+    desc = ('Research from ChurchMaps open data: how to count churches, how cities compare, '
+            'and walking distance to a listed church.')
     items = ''.join(f'<li><a href="{p}"><strong>{esc(h)}</strong></a><br><span class="lead">{esc(d)}</span></li>' for p, h, d in arts)
     facts = ' · '.join(f'<a href="{r["facts_url"].replace(SITE, "")}">{esc(r["name"])}</a>' for r in sorted(rows, key=lambda r: r['name']) if r['facts_url'])
     body = f'''{crumb_html(('ChurchMaps', '/'), ('Insights', '/insights/'))}
@@ -531,8 +531,21 @@ def research_html(s, rows):
 
 
 def sitemap_xml(s, paths, rows):
-    lm = max(PUBLISHED, as_of(rows))
-    urls = '\n'.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{lm}</lastmod></url>' for p in paths)
+    fallback = max(PUBLISHED, as_of(rows))
+    def lastmod(p):
+        rel = p.strip('/') + '/index.html'
+        f = os.path.join(ROOT, rel)
+        if os.path.exists(f):
+            html = open(f, encoding='utf-8').read()
+            dates = re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
+            dates += re.findall(r'<time datetime="(\d{4}-\d{2}-\d{2})"', html)
+            months = {'january':1,'february':2,'march':3,'april':4,'may':5,'june':6,'july':7,'august':8,'september':9,'october':10,'november':11,'december':12}
+            for d, mon, y in re.findall(r'\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (20\d{2})\b', html, re.I):
+                dates.append(f'{y}-{months[mon.lower()]:02d}-{int(d):02d}')
+            if dates:
+                return max(dates)
+        return fallback
+    urls = '\n'.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod></url>' for p in paths)
     return block(s, '  ' + START, '  ' + END, urls, '  <!-- seo_pages:start -->')
 
 

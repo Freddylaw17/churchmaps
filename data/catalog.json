@@ -2849,6 +2849,7 @@
     "name": "Shenzhen, China"
    },
    "dateModified": "2026-12-11",
+   "temporalCoverage": "2026",
    "distribution": [
     {
      "@type": "DataDownload",
@@ -3111,6 +3112,7 @@
     "name": "Tokyo 23 special wards, Japan"
    },
    "dateModified": "2026-12-15",
+   "temporalCoverage": "2026",
    "distribution": [
     {
      "@type": "DataDownload",

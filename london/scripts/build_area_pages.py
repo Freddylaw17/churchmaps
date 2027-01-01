@@ -71,6 +71,7 @@ def page(title, desc, url, body, ld):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ChurchMaps">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="https://churchmaps.org/previews/london.png">
@@ -120,7 +121,7 @@ def build():
                 f"{v['per10k']:.1f} churches per 10,000 people, {den_txt} London's {nb} boroughs. "
                 f"{v['chr']:.0f}% of residents said they were Christian in 2021, down from {v['chr01']:.0f}% in 2001. "
                 f"On the Church Presence Gap Index it ranks {ordinal(v['rk_idx'])} of {nb} (1 = biggest gap).")
-        title = f"Churches in {b}, London: {num(v['pts'])} churches, {len(v['ws'])} wards | ChurchMaps"
+        title = f"{b}, London churches | ChurchMaps"
         top = sorted(v["ws"], key=lambda w: -w["widx"])[:5]
         tops = "".join(f"<li><a href=\"{BASE}#w{w['c']}\">{e(w['n'])}</a>: index {w['widx']:.1f}, "
                        f"rank {w['wrk']} of 684</li>" for w in top)
@@ -170,7 +171,7 @@ Method: <a href="https://github.com/Freddylaw17/churchmaps/tree/main/london">git
         f"<td>{num(B[b]['pop'])}</td><td>{B[b]['per10k']:.1f}</td><td>{B[b]['chr']:.0f}%</td>"
         f"<td>{B[b]['idx']:.1f} ({B[b]['rk_idx']})</td></tr>" for b in by_den)
     url = f"{BASE}borough/"
-    title = f"Churches in London's {nb} boroughs, ranked | ChurchMaps"
+    title = "London borough churches, ranked | ChurchMaps"
     body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{BASE}">London</a> › Boroughs</nav>
 <h1>Churches in London's {nb} boroughs</h1>
 <p class="lead">{e(fact)}</p>
@@ -263,7 +264,7 @@ def facts(B, W, C, by_den, by_idx):
              f"{r_all:.2f} on all {num(len(C))} listed churches, using the Census 2021 population of {num(pop)}. "
              f"Source: Freddy Law, 5000 London Churches and London Data, doi:10.5281/zenodo.25258058.")
     url = f"{BASE}facts/"
-    title = f"London churches: key facts and figures ({upd}) | ChurchMaps"
+    title = "London church key facts | ChurchMaps"
     desc = (f"{num(len(C))} churches in London's {nb} boroughs and {len(W)} wards. {lo[0]} has the fewest per person "
             f"({f1(lo[0])} per 10,000). {chr21:.1f}% of Londoners were Christian in 2021.")
     items = "".join(f"<h2>{e(q)}</h2><p>{e(a_)}</p>" for q, a_ in qa)
@@ -391,7 +392,7 @@ def insight_boroughs(B, W, C):
 <p>No list holds every congregation. Churches in homes, hired halls and other languages are the most often missed, and a borough with many of them will look thinner than it is. Use these figures to choose where to ask, then talk to the churches already there. Every figure can be checked in the <a href="{BASE}data/churches.csv">churches</a> and <a href="{BASE}data/wards.csv">wards</a> files; why the two counts differ is explained in <a href="{INS}counting-churches/">How many churches are there in a city?</a></p>
 {ins_cite(headline, url, upd)}
 <p><a class="btn" href="{BASE}">Open the London map</a><a class="btn alt" href="{BASE}borough/">Borough pages</a><a class="btn alt" href="{INS}">More insights</a></p>"""
-    return page(headline + " | ChurchMaps", short(desc), url, body,
+    return page("London borough church rates | ChurchMaps", short(desc), url, body,
                 ins_ld(url, headline, desc, upd, [{"@type": "Place", "name": "London"}, {"@type": "Thing", "name": "Church density"}]))
 
 
@@ -442,7 +443,7 @@ def insight_languages(C):
 <p>If you serve one of these communities, ask which congregations already worship in its language and whether they appear in any public list. A church that adds its language to its website or to its denomination's directory will be found by the next update. Corrections can be sent from the <a href="{BASE}">London map</a>.</p>
 {ins_cite(headline, url, upd)}
 <p><a class="btn" href="{BASE}">Open the London map</a><a class="btn alt" href="{BASE}findings/">London findings</a><a class="btn alt" href="{INS}">More insights</a></p>"""
-    return page(headline + " | ChurchMaps", short(desc), url, body,
+    return page("London church languages | ChurchMaps", short(desc), url, body,
                 ins_ld(url, headline, desc, upd, [{"@type": "Place", "name": "London"}, {"@type": "Thing", "name": "Languages of worship"}]))
 
 

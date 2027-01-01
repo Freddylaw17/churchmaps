@@ -3192,8 +3192,8 @@
     "dateModified": "2026-12-11",
     "license": "https://opendatacommons.org/licenses/odbl/1-0/",
     "doi": null,
-    "spatial": null,
-    "temporal": null,
+    "spatial": "Shenzhen, China",
+    "temporal": "2026",
     "downloads": [
      {
       "name": "churches.csv",
@@ -3492,7 +3492,7 @@
     "license": "https://opendatacommons.org/licenses/odbl/1-0/",
     "doi": null,
     "spatial": "Tokyo 23 special wards, Japan",
-    "temporal": null,
+    "temporal": "2026",
     "downloads": [
      {
       "name": "tokyo.json",
