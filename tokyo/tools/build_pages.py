@@ -398,7 +398,7 @@ def patch_shell():
          'hasPart': [{'@type': 'WebPage', 'url': BASE + 'facts/', 'name': 'Key facts'}, {'@type': 'WebPage', 'url': BASE + 'ward/', 'name': 'The 23 wards'}, {'@type': 'WebPage', 'url': BASE + 'ja/facts/', 'name': 'データの要点', 'inLanguage': 'ja'}, {'@type': 'WebPage', 'url': BASE + 'ja/ward/', 'name': '23区の一覧', 'inLanguage': 'ja'}]},
         {'@type': 'Dataset', 'name': 'ChurchMaps Tokyo: church listings and ward statistics', 'url': BASE + 'tokyo.json', 'dateModified': REVIEW,
          'description': f'{N} listings ({DIR} from directories or church websites, {REG} from the Tokyo register of religious corporations of {REG_DATE}), {len(S)} service records and statistics for 23 wards. Not a full count of churches.',
-         'spatialCoverage': 'Tokyo 23 special wards, Japan', 'license': 'https://opendatacommons.org/licenses/odbl/1-0/', 'isAccessibleForFree': True, 'creator': {'@type': 'Person', 'name': 'Freddy Law'},
+         'spatialCoverage': 'Tokyo 23 special wards, Japan', 'temporalCoverage': '2026', 'license': 'https://opendatacommons.org/licenses/odbl/1-0/', 'isAccessibleForFree': True, 'creator': {'@type': 'Person', 'name': 'Freddy Law'},
          'distribution': DIST}]}
     s = re.sub(r'<noscript>.*?</noscript>', lambda m: ns, s, count=1, flags=re.S)
     tag = '<script type="application/ld+json" id="ld">' + json.dumps(ld, ensure_ascii=False) + '</script>'
