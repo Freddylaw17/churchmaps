@@ -355,7 +355,7 @@ def ward_page(w):
           'itemListElement': [{'@type': 'ListItem', 'position': j, 'item': {'@type': 'Church', 'name': T(c['name_en'], c['name_ja']), 'alternateName': T(c['name_ja'], c['name_en']),
                                'address': {'@type': 'PostalAddress', 'addressLocality': T(f'{en}, Tokyo', f'東京都{ja}'), 'addressCountry': 'JP', **({'postalCode': c['postcode']} if c.get('postcode') else {})}}}
                               for j, c in enumerate(Lw, 1)]}
-    return page(f'ward/{slug(w)}/', T(f'Churches in {en}, Tokyo: {len(Lw)} listings and ward data | ChurchMaps', f'{ja}のキリスト教会一覧（{len(Lw)}件）と地域データ｜ChurchMaps 東京'),
+    return page(f'ward/{slug(w)}/', T(f'Churches in {en}, Tokyo: {len(Lw)} listings | ChurchMaps', f'{ja}のキリスト教会一覧（{len(Lw)}件）と地域データ｜ChurchMaps 東京'),
                 T(f'{len(Lw)} church listings in {en} ({ja}), {rate(w):.1f} per 100,000 residents; not a full count. Residents, foreign residents, daytime population and 2045 projection.',
                   f'{ja}のキリスト教会{len(Lw)}件（教派・町丁目・礼拝情報）と、人口・外国人住民・昼間人口・2045年推計。全数調査ではありません。'), body, [place, il],
                 [(T('23 wards', '23区'), 'ward/'), (wn(w), None)])

@@ -54,6 +54,8 @@ MONTHS = {
 # Pages rebuilt by london/scripts/build_area_pages.py or hk/scripts/build_area_pages.py.
 # Their --check compares the generator output, so titles and body stay with those scripts.
 CITY_OWNED = re.compile(r"^(london|hk)/(?!index\.html$)")
+# tokyo/tools/build_pages.py rebuilds these and CI diffs the result. Leave titles and descriptions to that script.
+TOKYO_OWNED = re.compile(r"^tokyo/(?!research/)")
 CATALOG_OWNED = re.compile(r"^(compare|insights)/")
 
 
@@ -555,7 +557,7 @@ def unique_meta(pages, by_slug):
         kind = page_kind(rel)
         slug = city_of(rel)
         city = by_slug.get(slug)
-        owned = bool(CITY_OWNED.match(rel) or CATALOG_OWNED.match(rel))
+        owned = bool(CITY_OWNED.match(rel) or TOKYO_OWNED.match(rel) or CATALOG_OWNED.match(rel))
         if rel == "index.html":
             planned[rel] = {"title": title, "desc": desc, "owned": True, "kind": kind}
             continue
@@ -783,7 +785,7 @@ def process(check=False):
         if rel in ("london/scripts/findings_body.html",):
             continue
         h = h.replace(OLD_GH, NEW_GH)
-        if rel in {"index.html", "methods/index.html", "changelog/index.html"} or CITY_OWNED.match(rel) or CATALOG_OWNED.match(rel) or rel.endswith("/data/index.html"):
+        if rel in {"index.html", "methods/index.html", "changelog/index.html"} or CITY_OWNED.match(rel) or TOKYO_OWNED.match(rel) or CATALOG_OWNED.match(rel) or rel.endswith("/data/index.html"):
             if h != orig and not check:
                 wr(rel, h)
             elif h != orig:
@@ -793,7 +795,7 @@ def process(check=False):
             if h != orig and not check:
                 wr(rel, h)
             continue
-        owned = bool(CITY_OWNED.match(rel) or CATALOG_OWNED.match(rel) or rel.endswith("/data/index.html"))
+        owned = bool(CITY_OWNED.match(rel) or TOKYO_OWNED.match(rel) or CATALOG_OWNED.match(rel) or rel.endswith("/data/index.html"))
         h = ensure_favicon(h)
         meta = planned.get(rel)
         if meta and not owned and not re.search(r'<meta http-equiv="refresh"', h, re.I):
