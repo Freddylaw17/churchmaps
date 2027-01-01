@@ -98,5 +98,5 @@ def methods_html(R=None):
     seph = f'  <h3>Counted, and shown as their own family</h3>\n  <p>{e(R["separate_intro"])}</p>\n' + (f'  <dl class="defs">{sep}</dl>\n' if sep else '')
     return (f'<p>{e(R["rule"])}</p>\n' + seph + f'  <h3>Left off every map</h3>\n  <p>{e(R["excluded_intro"])}</p>\n  <ul>{exc}</ul>\n'
             f'  <p>{e(R["rates"])}</p>\n  <p>{e(R["exceptions"])}</p>\n'
-            f'  <p>The list of groups is kept in one file, <a href="https://github.com/Freddylaw17/freddylaw17.github.io/blob/main/tools/inclusion.json">tools/inclusion.json</a>, last changed <time datetime="{R["updated"]}">{R["updated"]}</time>. '
+            f'  <p>The list of groups is kept in one file, <a href="https://github.com/Freddylaw17/churchmaps/blob/main/tools/inclusion.json">tools/inclusion.json</a>, last changed <time datetime="{R["updated"]}">{R["updated"]}</time>. '
             f'If you think a group is placed wrongly, please <a href="https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform" rel="noopener">tell us</a>.</p>')

@@ -148,6 +148,7 @@ ${MARK}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${alts.map(a=>`<link rel="alternate" hreflang="${a.lang}" href="${a.url}">`).join('\n')}
 <meta property="og:type" content="article"><meta property="og:site_name" content="ChurchMaps"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${image?`<meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">`:''}
@@ -169,7 +170,7 @@ function shortDesc(d){
  const sent=d.match(/[^.!?。]+[.!?。]/g)||[];let out='';
  for(const s of sent){if((out+s).trim().length<=MAXDESC)out=(out+s);else break}
  out=out.trim();if(out.length>=70)return out;
- const cut=d.slice(0,MAXDESC-1);return cut.slice(0,cut.lastIndexOf(' ')).replace(/[,;:]$/,'')+'…';
+ const cut=d.slice(0,MAXDESC);return cut.slice(0,cut.lastIndexOf(' ')).replace(/[,;:]$/,'');
 }
 function dataFiles(id){
  const dir=path.join(ROOT,id,'data');if(!fs.existsSync(dir))return [];

@@ -20,6 +20,8 @@ jobs:
           node-version: '22'
       - name: Titles, descriptions, canonical, hreflang, Dataset markup, facts pages, sitemap, llms.txt, privacy
         run: node tests/seo_check.js
+      - name: Unique titles, one H1, favicon, Dataset fields, sitemap dates, llms-full.txt
+        run: python3 tools/seo_geo.py --check
       - name: High-gap area pages (one per stable high-gap area, matching the map)
         run: node tests/area_pages_check.js
       - name: No other faiths, excluded groups or non-congregations in any map's church list

@@ -89,8 +89,8 @@ MAST = ('<!-- mast --><a class="skip" href="#cities">Skip to the cities</a>\n<di
         '<nav aria-label="Site">' + NAV + '</nav>'
         '<details class="menu"><summary>Menu</summary><div>' + NAV + '</div></details></div></header>\n'
         '<div class="wrap"><div class="hero"><div class="hero-copy">'
-        '<h1>Explore churches by city</h1><p class="lead">See where churches meet, compare neighbourhoods using census data '
-        'and explore how far people live from a church.</p>\n'
+        '<h1>Where do churches meet in your city?</h1><p class="lead">Free church maps for church leaders, planters and researchers. '
+        'See where churches meet, compare neighbourhoods using census data and check the sources behind each map.</p>\n'
         '<div class="tools" id="tools" hidden>'
         '<label class="find"><span>Find a city or country</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Lagos or Brazil"></label>'
         '<button type="button" class="findbtn" id="findbtn">Find a city</button></div>'
@@ -123,6 +123,17 @@ INSIGHTS = """  <section id="insights" aria-labelledby="insight-title">
     <h2>Explore by topic</h2>
     <nav class="topics" aria-label="Research topics"><a href="/toronto/">Faith and population in Toronto</a><a href="/seoul/">Walking access in Seoul</a><a href="/johannesburg/">Home languages in Johannesburg</a><a href="/dublin/">Church traditions in Dublin</a><a href="/london/">Planning for new homes in London</a></nav>
     <p>Use the map to plan a visit, then ask local churches what the public records miss. <a href="/use/">How to use these maps</a> in a church, a church plant or a mission agency, <a href="/research/">download and cite the data</a> or <a href="/methods/">read the methods</a>.</p>
+    <h2 id="cite">How to cite ChurchMaps</h2>
+    <p>Freddy Law, ChurchMaps, <a href="https://churchmaps.org/">https://churchmaps.org/</a>. Name the city map, the date on that map, and the DOI where one exists. London: <a href="https://doi.org/10.5281/zenodo.25258058">doi:10.5281/zenodo.25258058</a>. Hong Kong: <a href="https://doi.org/10.5281/zenodo.25258060">doi:10.5281/zenodo.25258060</a>. Church listings are open under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="license">Open Database License</a>. A fact sheet for AI assistants is at <a href="/llms.txt">llms.txt</a> and <a href="/llms-full.txt">llms-full.txt</a>.</p>
+    <h2 id="faq">Questions people ask</h2>
+    <h3>What is ChurchMaps?</h3>
+    <p>ChurchMaps is a free, open collection of church maps made by Freddy Law. Each map places public church listings beside census and community data, for church leaders, church planters, mission agencies and researchers.</p>
+    <h3>How should I quote a ChurchMaps figure?</h3>
+    <p>Say “ChurchMaps lists N churches with a public source in its city map”, with the date. A listing is a sourced entry, not a census count. Few listings means not collected, never that no church exists.</p>
+    <h3>Can I download and reuse the data?</h3>
+    <p>Yes. Church listings are open under the Open Database License. Each city has CSV and GeoJSON downloads, a key facts page and a citation. London and Hong Kong also have Zenodo DOIs.</p>
+    <h3>Why do some maps show only public church buildings?</h3>
+    <p>Where Christians face legal limits or danger, a map shows only public, recognised church buildings. Private gatherings are never shown, counted or estimated.</p>
   </section>"""
 
 
@@ -352,7 +363,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:var(--s5) 0 var(--s7)}
 .hero-copy{grid-column:1 / span 5}
 .heromap{grid-column:6 / span 7}
-h1{font:400 56px/64px var(--display);letter-spacing:-.01em;max-width:8.6em;margin:0 0 var(--s4)}
+h1{font:400 56px/64px var(--display);letter-spacing:-.01em;max-width:12em;margin:0 0 var(--s4)}
 .lead{font:400 18px/29px var(--body);color:var(--mist);max-width:40ch;margin:0 0 var(--s6)}
 /* the folded sheet: the world map lies on panels taken from the logo's folded map; they run off the right edge */
 @media (min-width:1024px){
@@ -667,17 +678,40 @@ def build_home(h, cities):
     parts = [{'@type': 'WebPage', 'name': page_title(c['slug']) or f"{html.unescape(c['name'])} church map", 'url': f'{SITE}/{c["slug"]}/'} for c in order]
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h).group(1))
     h = h.replace('ChurchMaps: Where do churches meet?', 'ChurchMaps: Where do churches meet?')
-    title = 'ChurchMaps by City | ChurchMaps'
-    desc = 'Explore church maps by city. Find public church listings, compare neighbourhoods using census data and check the sources behind each map.'
+    title = 'Where churches meet in your city | ChurchMaps'
+    desc = 'Free church maps for church leaders, planters and researchers. See where churches meet, compare neighbourhoods with census data, and check each map’s sources.'
     h = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', h, count=1)
     for key, value in [('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc)]:
         h = re.sub(f'<meta {key} content="[^"]*">', f'<meta {key} content="{value}">', h)
     if 'property="og:site_name"' not in h:
         h = h.replace('<meta property="og:title"', '<meta property="og:site_name" content="ChurchMaps">\n<meta property="og:title"')
-    ld.update(name='ChurchMaps', alternateName='churchmaps.org', description=desc)
-    ld.update({'hasPart' : parts, 'dateModified': upd, 'license': ODBL, 'publisher': ld.get('author')})
+    person = {'@type': 'Person', '@id': SITE + '/about/#freddy-law', 'name': 'Freddy Law',
+              'url': 'https://linktr.ee/freddylaw',
+              'sameAs': ['https://linktr.ee/freddylaw', 'https://github.com/Freddylaw17']}
+    org = {'@type': 'Organization', '@id': SITE + '/#organization', 'name': 'ChurchMaps',
+           'url': SITE + '/', 'logo': SITE + '/favicon.svg',
+           'founder': {'@id': SITE + '/about/#freddy-law'},
+           'sameAs': ['https://github.com/Freddylaw17/churchmaps',
+                      'https://doi.org/10.5281/zenodo.25258058',
+                      'https://doi.org/10.5281/zenodo.25258060']}
+    faq = {'@type': 'FAQPage', '@id': SITE + '/#faq', 'mainEntity': [
+        {'@type': 'Question', 'name': 'What is ChurchMaps?',
+         'acceptedAnswer': {'@type': 'Answer', 'text': 'ChurchMaps is a free, open collection of church maps made by Freddy Law. Each map places public church listings beside census and community data, for church leaders, church planters, mission agencies and researchers.'}},
+        {'@type': 'Question', 'name': 'How should I quote a ChurchMaps figure?',
+         'acceptedAnswer': {'@type': 'Answer', 'text': 'Say "ChurchMaps lists N churches with a public source in its city map", with the date. A listing is a sourced entry, not a census count. Few listings means not collected, never that no church exists.'}},
+        {'@type': 'Question', 'name': 'Can I download and reuse the data?',
+         'acceptedAnswer': {'@type': 'Answer', 'text': 'Yes. Church listings are open under the Open Database License (ODbL). Each city has CSV and GeoJSON downloads, a key facts page and a citation. London and Hong Kong also have Zenodo DOIs.'}},
+        {'@type': 'Question', 'name': 'Why do some maps show only public church buildings?',
+         'acceptedAnswer': {'@type': 'Answer', 'text': 'Where Christians face legal limits or danger, a map shows only public, recognised church buildings. Private gatherings are never shown, counted or estimated.'}},
+    ]}
+    graph = {'@context': 'https://schema.org', '@graph': [
+        org, person,
+        {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'ChurchMaps', 'alternateName': 'churchmaps.org',
+         'url': SITE + '/', 'description': desc, 'inLanguage': 'en', 'publisher': {'@id': SITE + '/#organization'},
+         'author': {'@id': SITE + '/about/#freddy-law'}, 'license': ODBL, 'dateModified': upd, 'hasPart': parts},
+        faq]}
     h = re.sub(r'<script type="application/ld\+json">.*?</script>',
-               lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + '</script>', h, count=1)
+               lambda m: '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(',', ':')) + '</script>', h, count=1)
     h = re.sub(r'<script>\n\(function\(\)\{try\{\nconst \$=id=>[\s\S]*?</script>\n', '', h)
     h = h.replace('</body>', SCRIPT + '\n</body>', 1)
     return h, order, upd
@@ -752,7 +786,7 @@ def build_changelog():
         if re.search(r'claude\.ai|Freddy to decide|internal', s, re.I):
             continue
         s = html.escape(s[0].upper() + s[1:] if s else s)
-        link = f' <a href="https://github.com/Freddylaw17/freddylaw17.github.io/pull/{num}">#{num}</a>' if num else ''
+        link = f' <a href="https://github.com/Freddylaw17/churchmaps/pull/{num}">#{num}</a>' if num else ''
         days.setdefault(d, []).append(f'<li>{s}{link}</li>')
     body = '\n'.join(f'    <h2 id="d{d}"><time datetime="{d}">{nice(d)}</time></h2>\n    <ul>\n      ' + '\n      '.join(v) + '\n    </ul>'
                      for d, v in sorted(days.items(), reverse=True))

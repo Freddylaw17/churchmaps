@@ -61,6 +61,7 @@ def page(title, desc, url, body, ld):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ChurchMaps 教會地圖">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="https://churchmaps.org/previews/hk.png">
@@ -103,8 +104,9 @@ def build():
         fact_en = (f"{en} has {cnt} churches and about {num(v['pop25'])} residents (2025 estimate): "
                    f"{v['per10k']:.2f} churches per 10,000 people, {rk_en} of Hong Kong's 18 districts. "
                    f"About {v['out15']:.1f}% of residents live more than 15 minutes' walk from any church.")
-        title = f"Churches in {en}, Hong Kong · {zh}教會 | ChurchMaps"
-        desc = short(fact_zh, 60) + " " + short(fact_en, 150)
+        title = f"{en}, Hong Kong · {zh} | ChurchMaps"
+        desc = (f"{zh}有 {cnt} 間教會，每萬人 {v['per10k']:.2f} 間。"
+                f"{en} has {cnt} churches, {v['per10k']:.2f} per 10,000 people.")
         trs = "".join(
             f"<tr><td>{e(c.get('n') or '')}<br>{e(c.get('e') or '')}</td><td>{e(c.get('den') or ' '.join(FAM.get(c.get('f'), ('', ''))) or TRAD.get(c.get('t'), ''))}</td>"
             f"<td>{e(c.get('a') or '')}</td><td>{e(mtr(c.get('mt')))}</td></tr>"
@@ -148,7 +150,7 @@ def build():
     fe = (f"Of Hong Kong's 18 districts, {lo[2]} has the fewest churches per 10,000 people ({lo[4]['per10k']:.2f}) "
           f"and {hi[2]} the most ({hi[4]['per10k']:.2f}).")
     url = f"{BASE}district/"
-    title = "Churches in Hong Kong's 18 districts · 香港十八區教會數目 | ChurchMaps"
+    title = "Hong Kong 18 districts · 香港十八區 | ChurchMaps"
     body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{BASE}">Hong Kong 香港</a> › Districts 十八區</nav>
 <h1>香港十八區教會 · Churches in Hong Kong's 18 districts</h1>
 <p class="lead">{e(fz)}</p><p>{e(fe)}</p>
@@ -158,7 +160,9 @@ def build():
 <p class="note">Figures as of {e(asof)}. Sources and method: <a href="https://github.com/Freddylaw17/churchmaps/tree/main/hk">github.com/Freddylaw17/churchmaps/tree/main/hk</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": f"{fz} {fe}",
           "inLanguage": ["en", "zh-Hant-HK"], "dateModified": rev, "isPartOf": {"@type": "WebSite", "name": "ChurchMaps 教會地圖", "url": "https://churchmaps.org/"}}
-    out["district/index.html"] = page(title, f"{fz} {fe}", url, body, ld)
+    meta_desc = (f"{lo[1]}每萬人教會最少（{lo[4]['per10k']:.2f}），{hi[1]}最多（{hi[4]['per10k']:.2f}）。"
+                 f"{lo[2]} has the fewest churches per person; {hi[2]} the most.")
+    out["district/index.html"] = page(title, meta_desc, url, body, ld)
     out["facts/index.html"] = facts(J, D, CH, order, FAM, asof, rev)
     return out
 
@@ -216,7 +220,7 @@ def facts(J, D, CH, order, FAM, asof, rev):
          "Address Lookup Service. Open data under the ODbL."),
     ]
     url = f"{BASE}facts/"
-    title = f"香港教會數據重點 · Hong Kong churches: key facts ({asof}) | ChurchMaps"
+    title = "Hong Kong key facts · 香港教會數據 | ChurchMaps"
     desc = (f"香港 {num(n)} 間教會；{lo[0]}每萬人教會最少（{D[lo[0]]['per10k']:.2f}）。"
             f"{num(n)} churches in Hong Kong; {en_(lo[0])} has the fewest per person ({D[lo[0]]['per10k']:.2f} per 10,000).")
     items = "".join(f"<h2>{e(q)}</h2><p>{e(a_)}</p>" for q, a_ in qa)
