@@ -155,6 +155,15 @@ const SCAN = () => {
     check(/Within 500 m of/.test(nearS.chips) && !/Rank/.test(nearS.chips) && /filters were cleared/.test(nearS.toast), 'the other filter is cleared and a message says so');
     await page.evaluate(() => { S.near = null; S.f = {}; update(); const c = document.querySelector('#card .cx, #card .close'); c && c.click(); });
 
+    console.log(`${name}: one look for every church dot, hollow where the address is withheld`);
+    const dots = await page.evaluate(() => { const c = {solid: 0, hollow: 0, other: 0}, looks = new Set(), ink = cssv('--ink'), bg = cssv('--bg');
+      const of = m => { if (!m.options.icon) return [m.options.fillColor, m.options.color, m.options.fillOpacity]; const e = new DOMParser().parseFromString(m.options.icon.options.html, 'text/html').querySelector('rect'); return [e.getAttribute('fill'), e.getAttribute('stroke'), +e.getAttribute('fill-opacity')]; };
+      mk.eachLayer(m => { const [f, k, o] = of(m); if (f === ink && k === bg) { c.solid++; looks.add(o); } else if (f === bg && k === ink && o === 1) c.hollow++; else c.other++; });
+      return {...c, looks: looks.size, mode: dMode(), hid: DATA.filter(d => d.location_precision === 'ward_centroid').length, all: DATA.length, key: (document.querySelector('.uxdk') || {}).textContent || ''}; });
+    check(dots.mode === 'small' && dots.other === 0 && dots.looks === 1 && dots.solid === dots.all - dots.hid, `all ${dots.solid} churches with a map point share one solid dot`);
+    check(dots.hollow === dots.hid && dots.hid > 0, `all ${dots.hollow} churches with a withheld address are hollow`);
+    check(/Address withheld: shown at the centre of its ward/.test(dots.key), 'the legend explains the hollow dot');
+
     console.log(`${name}: with a filter on, the legend says what the colours count`);
     const sc = await page.evaluate(async () => { const g = () => (document.getElementById('uxscope') || {}).textContent || '', w = () => new Promise(f => setTimeout(f, 250)), col = () => JSON.stringify(WD.slice(0, 40).map(wcol)); const r = {none: g(), c0: col()};
       S.f = {lang: 'Cantonese'}; update(); await w(); r.idx = g(); r.n = S.rows.length; r.c1 = col(); S.wm = 'chr'; update(); await w(); r.chr = g(); S.f = {}; S.wm = 'idx'; update(); await w(); r.after = g(); return r; });
