@@ -1515,7 +1515,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 <div><label class="lbl" for="wunit">Show figures for</label><select id="wunit"><option value="ward">684 wards</option><option value="bor">33 boroughs (residents-weighted)</option></select></div>
 <label class="chk"><input type="checkbox" id="wrob"> Outline the 25 robust wards</label>
 <div><label class="lbl" for="wpts">Church points</label><select id="wpts"><option value="all">All 4,992 church points</option><option value="conf">Known or probable worship places only</option><option value="new">Founded in 2000 or later (54 with a known year)</option><option value="none">Hide church points</option></select></div>
-<div><label class="lbl" for="wdot">Church dot style</label><select id="wdot"><option value="auto">Automatic: small dark dots when wards are coloured</option><option value="colour">Coloured by the legend (denomination, etc.)</option><option value="small">Small dark dots, sized by rank</option><option value="mono">Larger dark dots, sized by rank</option><option value="faint">Small grey dots</option></select></div>
+<div><label class="lbl" for="wdot">Church dot style</label><select id="wdot"><option value="auto">Small dark dots, shown when zoomed in</option><option value="colour">Coloured by the legend (denomination, etc.)</option><option value="small">Small dark dots, shown at every zoom</option><option value="mono">Larger dark dots, sized by rank</option><option value="faint">Small grey dots</option></select></div>
 <div class="hint" style="margin:0">Point at a ward to see its name. Tap it for its numbers and a button to show its whole borough. <a href="#" onclick="setView('about');return false">How the data and the index are built</a></div>
 </div></details>
 <details class="filters ldata" id="xlay"><summary><span>Map layers: transport, housing, Christian education, satellite</span></summary><div class="fbody">
@@ -1838,7 +1838,7 @@ function renderList(rows){
   $('#count').textContent=rows.length===TOP.length?`All ${TOP.length.toLocaleString()} churches`:`${rows.length.toLocaleString()} of ${TOP.length.toLocaleString()} churches`;
   const ac=activeCount();$('#fcount').textContent=ac?ac+' on':'';$('#reset').hidden=!(ac||S.q);$('#qclear').hidden=!S.q;
   const shown=rows.slice(0,S.lim);
-  $('#list').innerHTML=shown.map(d=>{const col=colorOf(S.color,COLORS[S.color].key(d));const w=d.spend?Math.max(2,Math.sqrt(d.spend/maxSpend)*100):0;
+  $('#list').innerHTML=shown.map(d=>{const col=listCol(d);const w=d.spend?Math.max(2,Math.sqrt(d.spend/maxSpend)*100):0;
   return `<button class="item${S.sel===d.n?' sel':''}" data-n="${d.n}" role="listitem"><span class="rk" title="Rank among London churches by average yearly spend">${d.rank!=null?'<small class="ilb">rank</small>':''}${d.rank??'–'}</span><span style="min-width:0"><span class="nm${d.hx?' hx':''}"><i class="dot" style="background:${col}"></i>${d.hx?HXF:''}${hl(d.name)}</span><span class="sub" style="display:block">${hl([d.dg==='Not stated in sources checked'?'':(d.denomination||d.dg),d.borough,d.founded?('est. '+(d.founded<1000?'c. ':'')+d.founded):''].filter(Boolean).concat(S.q&&d.pastor&&norm(d.pastor).includes(S.q.split(/\s+/)[0])?['Minister: '+d.pastor]:[]).join(' · '))}</span><span class="bar" style="display:block"><i style="width:${w}%;background:${col}"></i></span></span>${d.spend?`<span class="mn" title="Average yearly spend, ${d.spend3_yrs||''}">${fmtM(d.spend3??d.spend)}<small class="ilb">${d.spend3!=null?'avg spend/yr':'spend/yr'}</small></span>`:`<span class="mn na">${d.scope===NOACC?'no accounts':'£0'}</span>`}</button>`}).join('')+(rows.length>shown.length?`<button type="button" class="more" id="more">Show ${Math.min(400,rows.length-shown.length)} more (${(rows.length-shown.length).toLocaleString()} not shown)</button>`:'')||'<p class="empty" style="padding:8px 18px">No churches match. Try fewer words, or clear the filters.</p>';
 }
 // map
@@ -1940,7 +1940,7 @@ function refill(n){if(S.sel!==n||$('#card').hidden)return;const f=$('#card').con
 function select(n,fly=true){
   let d=DATA.find(x=>x.n===n);if(!d&&(d=DATA.find(x=>(x.merged_ids||[]).includes(n))))n=d.n;S.sel=n;if(!d){$('#card').hidden=true;return}
   try{history.replaceState(null,'','#c'+encodeURIComponent(n))}catch(e){}
-  const col=colorOf(S.color,COLORS[S.color].key(d));
+  const col=listCol(d);
   const giving=d.giving!=null?Math.round(d.giving*100)+'%':'–';
   const fy=d.founded?((d.founded<1000?'c. ':'')+d.founded):'Not yet verified';
   if(!d._full)loadCards(boroughFile(d)).then(()=>refill(n),()=>{const w=$('#cardwait');if(w&&S.sel===n){w.innerHTML='The rest of this record did not load. <button type="button" class="reset">Try again</button>';w.querySelector('button').onclick=()=>select(n,false)}});
@@ -2018,7 +2018,7 @@ document.addEventListener('click',e=>{
   if(t.matches('.close')){S.sel=null;$('#card').hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}update();return}
   if(t.dataset.copy){navigator.clipboard?.writeText(t.dataset.copy).then(()=>{t.textContent='Copied'},()=>{t.textContent='Select text'});return}
   if(t.dataset.s){S.scopes.has(t.dataset.s)?S.scopes.delete(t.dataset.s):S.scopes.add(t.dataset.s);update();return}
-  if(t.closest('#colorBy')&&t.dataset.k){S.color=t.dataset.k;S.hidden.clear();if(S.color==='cofe')S.hidden.add('Not Church of England');if(S.color==='pent')S.hidden.add('Not Pentecostal');try{localStorage.setItem('clColor',S.color)}catch(e){}document.querySelectorAll('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.color));update();return}
+  if(t.closest('#colorBy')&&t.dataset.k){S.hidden.clear();if(t.dataset.k==='one'){S.color='denom';setDot('auto')}else{S.color=t.dataset.k;setDot('colour')}if(S.color==='cofe')S.hidden.add('Not Church of England');if(S.color==='pent')S.hidden.add('Not Pentecostal');try{localStorage.setItem('clColor',S.color)}catch(e){}paintCby();update();return}
   if(t.tagName==='TH'){const k=t.dataset.k;if(S.tsort===k)S.tdir=-(S.tdir||1);else{S.tsort=k;S.tdir=['name','dg','scope','borough','pastor','rank','founded'].includes(k)?1:-1}update();return}
   if(t.closest('.lgtog')){S.legOpen=!S.legOpen;try{localStorage.setItem('clLegend',S.legOpen?'1':'0')}catch(e){}update();return}
   if(t.dataset.c!=null&&t.closest('#legend')){S.hidden.has(t.dataset.c)?S.hidden.delete(t.dataset.c):S.hidden.add(t.dataset.c);update();return}
@@ -2038,7 +2038,7 @@ function qFlush(){if(!qTimer)return;clearTimeout(qTimer);qTimer=0;qOnly=true;try
 $('#q').addEventListener('input',e=>{const v=norm(e.target.value.trim());if(v===S.q)return;S.q=v;clearTimeout(qTimer);qTimer=setTimeout(qFlush,200)});
 function setView(v){S.view=v;$('#shell').dataset.view=v;$('#tableView').hidden=v!=='table';$('#aboutView').hidden=v!=='about';$('#legend').hidden=v!=='map';[['#vMap','map'],['#vTable','table'],['#vAbout','about']].forEach(([s,k])=>{$(s).setAttribute('aria-pressed',k===v);$(s).setAttribute('aria-selected',k===v)});if(v==='about')$('#card').hidden=true;if(v==='map')setTimeout(()=>map.invalidateSize(),50);window.scrollTo(0,0);update()}
 $('#vMap').onclick=()=>setView('map');$('#vTable').onclick=()=>setView('table');$('#vAbout').onclick=()=>setView('about');
-document.querySelectorAll('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.color));
+paintCby();
 const setTb=()=>document.documentElement.style.setProperty('--tb',$('.topbar').offsetHeight+'px');setTb();addEventListener('resize',setTb);
 bootUpdate();
 const h=location.hash.match(/^#c(.+)$/);if(h)select(decodeURIComponent(h[1]));
@@ -2048,7 +2048,10 @@ new MutationObserver(()=>{bLayer.setStyle({color:cssv('--land-line'),fillColor:c
 
 
 
-function dMode(){const m=S.dot||'auto';return m==='auto'?(S.wm&&S.wm!=='off'?'small':'colour'):m}
+function paintCby(){const on=dMode()==='colour'?S.color:'one';document.querySelectorAll('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===on)))}
+function setDot(v){S.dot=v;const e=document.getElementById('wdot');if(e)e.value=v;if(v!=='colour')S.hidden.clear()}
+function listCol(d){return dMode()==='colour'?colorOf(S.color,COLORS[S.color].key(d)):cssv('--ink')}
+function dMode(){const m=S.dot||'auto';return m==='auto'?'small':m}/* one dark dot unless the reader picks colours */
 function wScale(r){const m=dMode();if(m==='faint')return 2.4;if(m==='small')return Math.max(2,Math.min(5,r*.4));return S.wm&&S.wm!=='off'?Math.max(2.4,r*.6):r}
 function dotW(){const m=dMode();return m==='faint'||m==='small'?.4:1.5}
 function dotCol(d){const m=dMode();return m==='colour'?colorOf(S.color,COLORS[S.color].key(d)):m==='mono'||m==='small'?cssv('--ink'):cssv('--muted')}
@@ -2235,8 +2238,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#card .close')){S.wse
  $('#wrob').onchange=e=>{S.wrob=e.target.checked;wRender()};
  $('#wpts').onchange=e=>{S.pts=e.target.value;update()};
  {const c=$('#wsch');c.value=S.scheme;c.onchange=()=>{S.scheme=c.value;S.whl=null;try{localStorage.setItem('ldSch',S.scheme)}catch(x){}wRender();if(S.wsel)wardCard(S.wsel)}}
- $('#wdot').onchange=e=>{S.dot=e.target.value;try{localStorage.setItem('ldDot',S.dot)}catch(x){}update()};
- try{const v=localStorage.getItem('ldDot');if(v){S.dot=v;$('#wdot').value=v}}catch(x){}
+ /* colours are a choice for this visit, never remembered: an old saved choice would bring coloured dots back with no sign why */
+ $('#wdot').onchange=e=>{S.dot=e.target.value;if(S.dot!=='colour')S.hidden.clear();try{S.dot==='colour'?localStorage.removeItem('ldDot'):localStorage.setItem('ldDot',S.dot)}catch(x){}update();paintCby()};
+ try{const v=localStorage.getItem('ldDot');if(v==='colour')localStorage.removeItem('ldDot');else if(v){S.dot=v;$('#wdot').value=v}}catch(x){}
  $('#wcm').onchange=e=>{S.cm=e.target.value;wtUpd()};
  $('#wsz').onchange=e=>{S.sz=e.target.checked;wtUpd()};
  {const l=$('#wlg');l.innerHTML=LGD.langs.map(x=>`<option>${esc(x)}</option>`).join('');l.value=S.lang;l.onchange=()=>{S.lang=l.value;update()}}
@@ -2413,7 +2417,7 @@ const nPre=TOP.filter(d=>d._f.pre[0]===PRE).length;
 
 /* ---------- 3. Quieter default dots (Index and Top 1000) ---------- */
 COLORS.one={label:'One colour',key:()=>'Church',cats:['Church']};CAT_COL.one=['--accent'];
-{const cb=$1('#colorBy');if(cb)cb.insertAdjacentHTML('afterbegin',`<button data-k="one" aria-pressed="false">One colour</button>`)}
+{const cb=$1('#colorBy');if(cb)cb.insertAdjacentHTML('afterbegin',`<button data-k="one" aria-pressed="false">One dark colour</button>`)}
 let storedColor=null;try{storedColor=localStorage.getItem('clColor')}catch(e){}
 if(CFG.quiet&&!storedColor)S.color='one';
 
@@ -2488,7 +2492,7 @@ const curOf=e=>e.type==='checkbox'?e.checked:e.value;
 const C0=CFG.quiet?'one':'denom';
 function snap(){const o={};const qv=($1('#q')||{}).value||'';if(qv&&!/\b[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{1,2}\b/i.test(qv))o.q=qv;/* a full postcode is not kept in the link */
   const f={};for(const k in S.f)if(S.f[k])f[k]=S.f[k];if(Object.keys(f).length)o.f=f;
-  if(S.scopes.size)o.s=[...S.scopes];if(S.color!==C0)o.c=S.color;if(S.hidden.size)o.h=[...S.hidden];
+  if(S.scopes.size)o.s=[...S.scopes];if(S.color!==C0&&dMode()==='colour')o.c=S.color;if(S.hidden.size)o.h=[...S.hidden];
   if(S.sort&&S.sort!=='name'&&S.sort!=='near')o.o=S.sort;if(S.view&&S.view!=='map')o.v=S.view;
   if(moved&&!S.geo){const c=map.getCenter();o.m=[+map.getZoom().toFixed(2),+c.lat.toFixed(4),+c.lng.toFixed(4)]}
   if(S.sel)o.n=S.sel;if(S.wsel)o.w=S.wsel;
@@ -2512,15 +2516,16 @@ function apply(o){
   S.f={};if(o.f)for(const k in o.f)S.f[k]=o.f[k];
   S.scopes=new Set(o.s||[]);if(o.c&&COLORS[o.c])S.color=o.c;S.hidden=new Set(o.h||[]);
   if(o.o){S.sort=o.o;const s=$1('#sort');if(s)s.value=o.o}
-  $a('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.color)));
+  paintCby();
   if(o.x)CTL.forEach(e=>{if(!(e.id in o.x))return;if(e.type==='checkbox')e.checked=!!o.x[e.id];else e.value=o.x[e.id];
     e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
-  setView(o.v||'map');
+  if(o.h&&o.h.length&&dMode()!=='colour'){setDot('colour');S.hidden=new Set(o.h);update()}/* a link that hides groups needs the legend that brings them back */
+  paintCby();setView(o.v||'map');
   if(o.n)select(String(o.n),!o.m);else if(o.w&&typeof wardCard==='function')wardCard(o.w);
   if(o.m){moved=true;const go=()=>map.setView([o.m[1],o.m[2]],o.m[0],{animate:false});go();setTimeout(go,150);setTimeout(go,700)}
 }
 function readHash(){const h=location.hash;if(!/^#v-[0-9a-v]+$/.test(h))return null;try{return JSON.parse(dec(h.slice(3)))}catch(e){return null}}
-$a('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.color)));
+paintCby();
 const first=readHash();
 if(first){apply(first);last=location.hash}else{if(CFG.preset)S.f.pre=PRE;bootUpdate()}
 ready=true;

@@ -163,6 +163,13 @@ const SCAN = () => {
     check(dots.mode === 'small' && dots.other === 0 && dots.looks === 1 && dots.solid === dots.all - dots.hid, `all ${dots.solid} churches with a map point share one solid dot`);
     check(dots.hollow === dots.hid && dots.hid > 0, `all ${dots.hollow} churches with a withheld address are hollow`);
     check(/Address withheld: shown at the centre of its ward/.test(dots.key), 'the legend explains the hollow dot');
+    const plain = await page.evaluate(async () => { const w = () => new Promise(f => setTimeout(f, 400)), n = () => { const c = new Set(); mk.eachLayer(m => { if (!m.options.icon) c.add(m.options.fillColor); }); return c.size; }, r = {}, wm = document.getElementById('wm'), was = wm.value;
+      wm.value = 'off'; wm.dispatchEvent(new Event('change', {bubbles: true})); await w(); r.off = n();
+      document.querySelector('#colorBy [data-k="denom"]').click(); await w(); r.denom = n(); {const L = document.getElementById('uxleg'), shut = L.classList.contains('uxleg-off'), t = document.querySelector('button[aria-controls="uxleg"]'); if (shut) { t.click(); await w(); } r.legend = getComputedStyle(document.getElementById('legend')).display !== 'none'; if (shut) { t.click(); await w(); }} r.saved = localStorage.getItem('ldDot');
+      document.querySelector('#colorBy [data-k="one"]').click(); await w(); r.one = n(); wm.value = was; wm.dispatchEvent(new Event('change', {bubbles: true})); await w(); return r; });
+    check(plain.off === 2, 'with ward colours off the dots stay dark or hollow');
+    check(plain.denom > 5 && plain.legend, 'picking Denomination colours them and shows the colour legend');
+    check(plain.one === 2 && plain.saved !== 'colour', '"One dark colour" turns that off, and coloured dots are not remembered for the next visit');
 
     console.log(`${name}: with a filter on, the legend says what the colours count`);
     const sc = await page.evaluate(async () => { const g = () => (document.getElementById('uxscope') || {}).textContent || '', w = () => new Promise(f => setTimeout(f, 250)), col = () => JSON.stringify(WD.slice(0, 40).map(wcol)); const r = {none: g(), c0: col()};
