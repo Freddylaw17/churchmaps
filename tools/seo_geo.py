@@ -364,7 +364,7 @@ def complete_dataset(ds, city):
             if files:
                 ds["distribution"] = files
         ds.setdefault("url", city["map_url"])
-        ds.setdefault("publisher", {"@id": ORG_ID})
+        ds["publisher"] = {"@type": "Organization", "@id": ORG_ID, "name": "ChurchMaps", "url": SITE}
     return ds
 
 

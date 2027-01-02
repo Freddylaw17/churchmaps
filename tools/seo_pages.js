@@ -186,6 +186,7 @@ function patchMap(p,id,lb,files){
   return s===plain?m:a+esc(s)+c});
  h=h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(m,j)=>{let o;try{o=JSON.parse(j)}catch(e){return m}
   const g=o['@graph']||[o];const ds=g.find(x=>x['@type']==='Dataset');if(!ds)return m;
+  ds.publisher={"@type":"Organization","@id":"https://churchmaps.org/#organization","name":"ChurchMaps","url":"https://churchmaps.org/"};
   ds.distribution=files.map(x=>({'@type':'DataDownload',name:x.name,encodingFormat:x.fmt,contentUrl:x.url}));
   ds.subjectOf={'@type':'WebPage',url:SITE+p+'facts/'};
   if(!ds.keywords)ds.keywords=['churches','church map','church planting','mission','census','open data'];
