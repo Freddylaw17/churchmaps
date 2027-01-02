@@ -4,6 +4,8 @@
 
 - Every church with a map point now has the same solid dark dot. Churches without accounts of their own used to be paler, which the legend did not explain.
 - The 1,704 churches whose address is withheld are hollow again. The legend said so, but over coloured wards they were drawn solid, as if the centre of the ward were where they meet.
+- Dots stay dark when ward colours are turned off. They used to switch to denomination colours by themselves.
+- Coloured dots appear only when a reader picks "Colour the map by" or "Coloured by the legend", and are no longer remembered for the next visit. "One dark colour" turns them off. The dots in the church list follow the map.
 - The legend shows a sample of each kind of dot and says that size follows yearly spending, not attendance.
 
 ## 30 December 2026 (first corrections from visitors)
