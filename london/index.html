@@ -1145,8 +1145,11 @@ body{margin:0}
 .ldx .wlegend.uxbar button.wi.on{outline:2px solid var(--ink);outline-offset:-2px;z-index:1}
 .uxends{display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-1);color:var(--muted);margin-top:3px}
 .uxends b{color:var(--ink);font-weight:600}
-.uxdk{display:flex;align-items:center;gap:6px;font-size:var(--fs-1);color:var(--muted);margin-top:6px}
-.uxdk i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--bg),0 0 0 2.5px var(--line);flex:none}
+.uxdk{display:grid;gap:4px;font-size:var(--fs-1);color:var(--muted);margin-top:6px}
+.uxdk i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--bg),0 0 0 2.5px var(--line);flex:none;margin:.35em 3px 0}
+.uxdk>div{display:flex;align-items:flex-start;gap:6px}
+.uxdk i.ho{background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink)}
+.uxdk i.br{box-shadow:none;outline:1.5px dashed var(--muted);outline-offset:1px}
 .uxxl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:var(--shadow);font-size:var(--fs-1);line-height:1.6;max-height:28vh;overflow:auto}
 .uxxl b{font-weight:600}
 .uxsym{display:inline-block;vertical-align:-1px;margin:0 3px 0 6px}
@@ -1882,10 +1885,12 @@ function renderMap(rows){
     if(d.location_precision==='ward_centroid'&&!sel){opt.fillOpacity=0;opt.weight=Math.max(dotW(),1.2)}
     /* contact address from the charity register: it may be an office or a home, not where the church meets (sample audit, 26 Dec 2026) */
     if(/^charity register/i.test(d.location_basis||'')&&!sel){opt.dashArray='3 3';opt.weight=Math.max(dotW(),1.4)}
+    /* over coloured wards every church is the same solid dark dot; a withheld address is a dark ring with a pale middle */
+    if(dMode()==='small'&&!sel){const hide=d.location_precision==='ward_centroid',bg=cssv('--bg');
+      Object.assign(opt,hide?{radius:Math.max(3,rad(d)),color:col,weight:1.4,fillColor:bg,fillOpacity:1}:{color:bg,weight:1.2,fillOpacity:.9})}
     let m;
-    if(d.scope==='Single church'){m=L.circleMarker(jit(d),{...opt,renderer:CANV})}
-    else if(d.scope===NOACC){m=L.circleMarker(jit(d),{...opt,renderer:CANV,fillOpacity:sel?.6:(dMode()==='colour'?.12:dotOp()*.5),weight:sel?3:(dMode()==='colour'?1.6:dotW()),dashArray:null})}
-    else{const r=rad(d);const html=`<svg width="${2*r+4}" height="${2*r+4}" viewBox="0 0 ${2*r+4} ${2*r+4}">${d.scope==='National body'?`<rect x="${r+2-r*0.72}" y="${r+2-r*0.72}" width="${r*1.44}" height="${r*1.44}" transform="rotate(45 ${r+2} ${r+2})" fill="${col}" fill-opacity="${opt.fillOpacity}" stroke="${opt.color}" stroke-width="${opt.weight}"/>`:`<rect x="2" y="2" width="${2*r}" height="${2*r}" rx="4" fill="${col}" fill-opacity="${opt.fillOpacity}" stroke="${opt.color}" stroke-width="${opt.weight}"/>`}</svg>`;
+    if(d.scope==='Single church'||d.scope===NOACC){m=L.circleMarker(jit(d),{...opt,renderer:CANV})}
+    else{const r=rad(d);const html=`<svg width="${2*r+4}" height="${2*r+4}" viewBox="0 0 ${2*r+4} ${2*r+4}">${d.scope==='National body'?`<rect x="${r+2-r*0.72}" y="${r+2-r*0.72}" width="${r*1.44}" height="${r*1.44}" transform="rotate(45 ${r+2} ${r+2})" fill="${opt.fillColor}" fill-opacity="${opt.fillOpacity}" stroke="${opt.color}" stroke-width="${opt.weight}"/>`:`<rect x="2" y="2" width="${2*r}" height="${2*r}" rx="4" fill="${opt.fillColor}" fill-opacity="${opt.fillOpacity}" stroke="${opt.color}" stroke-width="${opt.weight}"/>`}</svg>`;
       m=L.marker(jit(d),{icon:L.divIcon({className:'',html,iconSize:[2*r+4,2*r+4],iconAnchor:[r+2,r+2]})})}
     m.bindTooltip(`<b${d.hx?' class="hx"':''}>${d.hx?'⚑ ':''}${d.rank?d.rank+'. ':''}${esc(d.name)}</b><br>${d.spend!=null?fmt(d.spend)+' spent':d.scope===NOACC?'No accounts of its own':'No accounts filed yet'} · ${esc(d.denom_group||'Denomination not yet verified')}${d.subt&&!/not recorded|not stated|not confirmed|No network|No affiliation|not specified/i.test(d.subt)?' › '+esc(d.subt):''}`,{direction:'top',offset:[0,-6]});
     m.on('click',()=>select(d.n));m.addTo(mk);
@@ -1895,7 +1900,7 @@ function renderLegend(){
   const m=COLORS[S.color];
   const hv=S.hidden;S.hidden=new Set();const base=TOP.filter(d=>match(d));S.hidden=hv;const cnt={};base.forEach(d=>{const k=m.key(d);cnt[k]=(cnt[k]||0)+1});
   const items=m.cats.filter(c=>cnt[c]||S.hidden.has(c)).map(c=>{const n=cnt[c]||0;return `<button class="it${S.hidden.has(c)?' off':''}" data-c="${esc(c)}" aria-pressed="${!S.hidden.has(c)}"><i class="dot" style="background:${colorOf(S.color,c)}"></i>${esc(c)} <span style="color:var(--muted)">${n}</span></button>`}).join('');
-  const nh=S.hidden.size;$('#legend').classList.toggle('shut',!S.legOpen);if(!S.legOpen){$('#legend').innerHTML=`<button type="button" class="lgtog" aria-expanded="false">Legend${nh?` <span class="nh">(${nh} hidden)</span>`:''} <span class="chev">▲</span></button>`}else $('#legend').innerHTML=`<button type="button" class="lgtog" aria-expanded="true">${esc(m.label)}${S.f.bor?` <span class="nh">in ${esc(S.f.bor)}</span>`:''} <span class="nh">· tap to hide</span> <span class="chev">▼ Hide legend</span></button><div class="items">${items}</div><div class="size"><div class="szlbl">Bigger circle = higher rank (by average yearly spend over 3 years). Faint ring = no accounts of its own, not ranked. Dashed outline = placed at its charity register contact address, which may not be where it meets. Hollow = address withheld, shown at the centre of its ward</div><div class="szrow"><span class="szb"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Top 10</span><span class="szb"><svg width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>11–50</span><span class="szb"><svg width="23" height="23" aria-hidden="true"><circle cx="11.5" cy="11.5" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>51–100</span><span class="szb"><svg width="19" height="19" aria-hidden="true"><circle cx="9.5" cy="9.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>101–250</span><span class="szb"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>251–500</span><span class="szb"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>501–1000</span></div><div class="szlbl"><i class="shape"></i> single <i class="shape m"></i> multi-site <i class="shape n"></i> national body</div></div>`;
+  const nh=S.hidden.size;$('#legend').classList.toggle('shut',!S.legOpen);if(!S.legOpen){$('#legend').innerHTML=`<button type="button" class="lgtog" aria-expanded="false">Legend${nh?` <span class="nh">(${nh} hidden)</span>`:''} <span class="chev">▲</span></button>`}else $('#legend').innerHTML=`<button type="button" class="lgtog" aria-expanded="true">${esc(m.label)}${S.f.bor?` <span class="nh">in ${esc(S.f.bor)}</span>`:''} <span class="nh">· tap to hide</span> <span class="chev">▼ Hide legend</span></button><div class="items">${items}</div><div class="size"><div class="szlbl">Bigger circle = higher rank (by average yearly spend over 3 years). Dashed outline = placed at its charity register contact address, which may not be where it meets. Hollow = address withheld, shown at the centre of its ward</div><div class="szrow"><span class="szb"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Top 10</span><span class="szb"><svg width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>11–50</span><span class="szb"><svg width="23" height="23" aria-hidden="true"><circle cx="11.5" cy="11.5" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>51–100</span><span class="szb"><svg width="19" height="19" aria-hidden="true"><circle cx="9.5" cy="9.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>101–250</span><span class="szb"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>251–500</span><span class="szb"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>501–1000</span></div><div class="szlbl"><i class="shape"></i> single <i class="shape m"></i> multi-site <i class="shape n"></i> national body</div></div>`;
 }
 function spark(h){
   if(!h||h.length<2)return '<p class="empty">No 5-year history on the register.</p>';
@@ -2577,11 +2582,7 @@ function syncDots(){const want=dotsWanted();if(want&&!map.hasLayer(mk))mk.addTo(
   zh.hidden=want||S.pts==='none'||!wardsOn()||S.view!=='map';{const t=want?'Each dot is a church. Tap one for its details.':'Zoom in, or tap “Show churches”, to see church points.',e=$1('#zoomnote');if(e&&e.textContent!==t)e.textContent=t}RT.classList.toggle('ldsmall',dMode()==='small');legendExtras()}
 map.on('zoomend',()=>{if(map.getZoom()<ZMIN-1)forceDots=false;syncDots()});
 const _wr=wRender;wRender=function(){const r=_wr.apply(this,arguments);syncDots();return r};
-/* small dark dots get a light halo so they read on every ward colour */
 const _rm=renderMap;renderMap=function(rows){const r=_rm.apply(this,arguments);
-  if(dMode()==='small'){const halo=cssv('--bg'),ink=cssv('--ink');const srt=[...rows].sort((a,b)=>(b.spend??-1)-(a.spend??-1));let i=0;
-    mk.eachLayer(m=>{const d=srt[i++];if(!m.setStyle||m.options.icon)return;if(d&&S.sel===d.n)return;
-      m.setStyle({color:halo,weight:1.2,fillColor:ink,fillOpacity:d&&d.scope===NOACC?.45:.9})})}
   /* shaped markers are buttons: give each its church name */
   {const srt=[...rows].sort((a,b)=>(b.spend??-1)-(a.spend??-1));let i=0;mk.eachLayer(m=>{const d=srt[i++];if(!d||!m.options.icon)return;const lab=d.name;const set=()=>{if(m._icon){m._icon.setAttribute('aria-label',lab);m._icon.setAttribute('title',lab)}};set();m.on('add',set)})}
   syncDots();return r};
@@ -2632,7 +2633,7 @@ function paintKey(){const m=WM[S.wm]||{},on=S.wm&&S.wm!=='off',el=$1('#wlegend')
   document.querySelectorAll('.ckey').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
 function legendExtras(){const el=$1('#wlegend');if(!el)return;let dk=el.querySelector('.uxdk');
   const show=S.view==='map'&&S.pts!=='none'&&map.hasLayer(mk)&&dMode()==='small';
-  if(show&&!dk){el.insertAdjacentHTML('beforeend','<div class="uxdk"><i></i>Church (dark dot). Hover or tap for its name. Hollow dot: address withheld, shown at the centre of its ward. Broken outline: placed at its charity register contact address, which may not be where it meets.</div>')}
+  if(show&&!dk){el.insertAdjacentHTML('beforeend','<div class="uxdk"><div><i></i>Church. Hover or tap for its name. Bigger dot: higher yearly spending, not more people</div><div><i class="ho"></i>Address withheld: shown at the centre of its ward, not where it meets</div><div><i class="br"></i>Broken outline: placed at its charity register contact address, which may not be where it meets</div></div>')}
   if(!show&&dk)dk.remove();
   /* the church colour legend only matters when dots are coloured */
   const cl=$1('#legend');if(cl)cl.style.display=(S.view==='map'&&map.hasLayer(mk)&&dMode()==='colour')?'':'none'}

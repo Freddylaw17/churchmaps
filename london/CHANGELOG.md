@@ -1,5 +1,11 @@
 # Changelog
 
+## 2 January 2027 (one look for church dots)
+
+- Every church with a map point now has the same solid dark dot. Churches without accounts of their own used to be paler, which the legend did not explain.
+- The 1,704 churches whose address is withheld are hollow again. The legend said so, but over coloured wards they were drawn solid, as if the centre of the ward were where they meet.
+- The legend shows a sample of each kind of dot and says that size follows yearly spending, not attendance.
+
 ## 30 December 2026 (first corrections from visitors)
 
 - Hope Community Church (WC2H 9PS) is now called Hope Church West End. It merged with Mosaic Multicultural Church in September 2025. Address and Sunday service time added.
