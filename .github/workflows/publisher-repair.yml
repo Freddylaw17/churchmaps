@@ -4,15 +4,65 @@ on:
     branches: [seo-dataset-publisher-20270102]
     paths: ['.github/workflows/publisher-repair.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  audit:
+  repair:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
       - run: |
-          git grep -n -E 'publisher|#organization' -- '*.py' '*.js' ':!**/d.js' | cut -c1-145 | head -80
-          git grep -ilE 'churchmaps\.org/(>|%3e|&gt;)|href=["'\'']/?(>|%3e|&gt;)' -- '*.html' '*.md' '*.js' '*.txt' | head -50
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re,collections
+          P={'@type':'Organization','@id':'https://churchmaps.org/#organization','name':'ChurchMaps','url':'https://churchmaps.org/'}
+          def edit(path,old,new):
+              p=Path(path)
+              s=p.read_text()
+              assert old in s,path
+              p.write_text(s.replace(old,new))
+          edit('tools/seo_geo.py','ds.setdefault("publisher", {"@id": ORG_ID})','ds["publisher"] = {"@type": "Organization", "@id": ORG_ID, "name": "ChurchMaps", "url": SITE}')
+          edit('tools/seo_pages.js',"if(!ds)return m;","if(!ds)return m;\n  ds.publisher="+json.dumps(P, separators=(',',':'))+";")
+          stats=collections.Counter()
+          samples={}
+          targets=set('/london/borough/croydon/ /london/methodology/ /kinshasa/fr/facts/ /bucharest/ro/facts/ /havana/es/facts/ /madrid/facts/ /madrid/es/facts/ /prague/facts/ /milan/it/facts/ /santiago/es/facts/ /lima/es/facts/ /jerusalem/he/facts/ /warsaw/pl/facts/ /athens/el/facts/ /brussels/fr/facts/ /helsinki/fi/facts/ /niamey/fr/facts/ /caracas/es/facts/ /cairo/facts/ /copenhagen/da/facts/ /almaty/ru/facts/ /oslo/no/facts/ /istanbul/tr/facts/ /moscow/ru/facts/ /cairo/ar/facts/ /kyiv/uk/facts/ /jerusalem/ar/facts/ /mexico-city/es/facts/ /bogota/es/facts/ /stockholm/sv/facts/ /jakarta/id/facts/ /helsinki/facts/ /casablanca/fr/facts/ /amsterdam/nl/facts/ /geneva/fr/facts/ /amsterdam/ /geneva/ /havana/es/ /hk/district/eastern/ /hk/district/islands/ /hk/district/tsuen-wan/ /hk/district/tuen-mun/ /hk/district/wan-chai/ /jakarta/ /london/borough/city-of-london/ /london/borough/enfield/ /london/borough/hackney/ /london/borough/havering/ /london/borough/lewisham/ /london/borough/redbridge/ /london/borough/sutton/ /mumbai/ /sao-paulo/ /sydney/areas/ /tunis/fr/churches/ /tunis/fr/facts/'.split())
+          incoming=collections.defaultdict(set)
+          import html,urllib.parse as u
+          site='https://churchmaps.org'
+          for p in Path('.').rglob('*.html'):
+              s=p.read_text()
+              if '<html' not in s.lower():continue
+              path='/'+str(p).removesuffix('index.html')
+              for val in re.findall(r'''(?:href|src|action)\s*=\s*["']([^"']{1,250})["']''',s,re.I):
+                  val=html.unescape(val)
+                  if u.unquote(val).strip() in ('>','/>',site+'/>'):print('BADLINK',p,val)
+                  if val.startswith(site):val=val[len(site):]
+                  if val.startswith('/') and val.split('#')[0] in targets:incoming[val.split('#')[0]].add(path)
+              def sub(m):
+                  try:o=json.loads(m[1])
+                  except ValueError:return m[0]
+                  changed=False
+                  for d in o.get('@graph',[o]) if isinstance(o,dict) else o:
+                      if not isinstance(d,dict) or d.get('@type')!='Dataset':continue
+                      pub=d.get('publisher')
+                      k=str(pub)[:105]
+                      stats[k]+=1;samples[k]=str(p)
+                      if pub and pub!=P and (pub.get('@id') in (P['@id'],site+'/#site') or pub.get('name')=='ChurchMaps'):
+                          d['publisher']=P
+                          changed=True
+                  if changed:
+                      assert json.dumps(o,ensure_ascii=False,separators=(',',':')).replace(json.dumps(P,separators=(',',':')),json.dumps(pub,separators=(',',':'))) == m[1] or '\n' not in m[1],p
+                      return m[0].replace(m[1],json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+                  return m[0]
+              new=re.sub(r'<script type="application/ld\+json">(.*?)</script>',sub,s,flags=re.S)
+              if new!=s:p.write_text(new)
+          print('STATS',stats,samples)
+          print('INCOMING',sorted((len(incoming[t]-{t}),t) for t in targets))
+          PY
+          git diff --shortstat
           python3 tools/seo_geo.py --check
+          node tests/seo_check.js
+          python3 tools/data_catalog.py --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am 'Define ChurchMaps as the publisher in Dataset structured data and generators'
+          git push origin HEAD:seo-dataset-publisher-20270102
